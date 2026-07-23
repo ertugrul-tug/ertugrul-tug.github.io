@@ -133,13 +133,29 @@
       .qedy-phase-body h5 { margin: 0 0 4px; color: #f2f2f2; font-size: 17px; }
       .qedy-phase-body p { margin: 0; color: #b7c2c4; font-size: 14px; }
 
+      .qedy-team-grid {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 30px;
+        margin-top: 30px;
+      }
       .qedy-team-card {
+        width: 320px;
         text-align: center;
         padding: 34px 20px;
         border: 1px solid rgba(65, 180, 190, 0.3);
         border-radius: 10px;
-        margin-bottom: 20px;
       }
+      .qedy-team-photo {
+        width: 200px;
+        height: 200px;
+        border-radius: 32%;
+        overflow: hidden;
+        margin: 0 auto 18px;
+        border: 3px solid #41b4be;
+      }
+      .qedy-team-photo img { width: 100%; height: 100%; object-fit: cover; }
       .qedy-team-card span { color: #41b4be; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
       .qedy-team-card h4 { color: #f2f2f2; margin-top: 8px; font-size: 22px; }
 
@@ -485,18 +501,20 @@
                     </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-lg-5 offset-lg-1">
-                    <div class="qedy-team-card">
-                        <span>Co-founder & Lead Developer</span>
-                        <h4>Ertuğrul T.</h4>
+            <div class="qedy-team-grid">
+                <div class="qedy-team-card">
+                    <div class="qedy-team-photo">
+                        <img src="assets/images/first-trainer.jpg" alt="Ertuğrul T.">
                     </div>
+                    <span>Co-founder &amp; Lead Developer</span>
+                    <h4>Ertuğrul T.</h4>
                 </div>
-                <div class="col-lg-5">
-                    <div class="qedy-team-card">
-                        <span>Co-founder & Lead Project Manager</span>
-                        <h4>Zelda T.</h4>
+                <div class="qedy-team-card">
+                    <div class="qedy-team-photo">
+                        <img src="assets/images/second-trainer.jpg" alt="Zelda T.">
                     </div>
+                    <span>Co-founder &amp; Lead Project Manager</span>
+                    <h4>Zelda T.</h4>
                 </div>
             </div>
         </div>
