@@ -546,17 +546,18 @@
   /* ---------- Sectors ---------- */
   .sector-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
     margin-top: 46px;
   }
   .sector-card {
     position: relative;
     border-radius: 4px;
-    padding: 24px 22px;
+    padding: 20px 16px;
     color: #fff;
     overflow: hidden;
     border: 1px solid rgba(255,255,255,0.08);
+    min-width: 0;
   }
   .sector-card::after {
     content: '';
@@ -567,24 +568,25 @@
   }
   .sector-id {
     font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.2em;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
     opacity: 0.85;
   }
-  .sector-card h4 { margin: 6px 0 2px; font-size: 19px; }
-  .sector-card .sector-material { font-size: 12.5px; opacity: 0.8; margin-bottom: 12px; }
-  .sector-card p { font-size: 13.5px; color: rgba(255,255,255,0.85); margin: 0 0 14px; }
+  .sector-card h4 { margin: 6px 0 2px; font-size: 16.5px; line-height: 1.2; }
+  .sector-card .sector-material { font-size: 11px; opacity: 0.8; margin-bottom: 10px; }
+  .sector-card p { font-size: 12.5px; color: rgba(255,255,255,0.85); margin: 0 0 14px; }
   .sector-boss {
     font-family: var(--font-mono);
-    font-size: 11.5px;
+    font-size: 10.5px;
     letter-spacing: 0.04em;
     border-top: 1px solid rgba(255,255,255,0.18);
     padding-top: 10px;
     display: flex;
-    justify-content: space-between;
-    gap: 8px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
   }
-  .sector-boss b { font-family: var(--font-display); font-size: 13px; }
+  .sector-boss b { font-family: var(--font-display); font-size: 13.5px; }
   .sector-fe { background: linear-gradient(160deg, #8c6040 0%, #3a2a1c 100%); }
   .sector-cu { background: linear-gradient(160deg, #3f8fc4 0%, #163449 100%); }
   .sector-si { background: linear-gradient(160deg, #90b6cc 0%, #37505e 100%); color: #0e1a20; }
@@ -685,6 +687,9 @@
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
   .reveal.in { opacity: 1; transform: translateY(0); }
 
+  @media (max-width: 1040px) {
+    .sector-grid { grid-template-columns: repeat(3, 1fr); }
+  }
   @media (max-width: 900px) {
     .about-grid { grid-template-columns: 1fr; }
     .nav-links { display: none; }
@@ -706,6 +711,10 @@
     .phase { grid-template-columns: 1fr; gap: 8px; }
     .phase-badge { width: fit-content; padding: 5px 14px; }
     section { padding: 72px 0; }
+    .sector-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 420px) {
+    .sector-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -842,6 +851,18 @@
     <p class="section-lede reveal">Hazır bir oyun motoru kullanılmadı — sıfırdan yazılmış render kodundan, deterministik seed'lerle yeniden üretilebilir gerçek kareler.</p>
     <div class="gallery">
       <figure class="reveal">
+        <img src="assets/images/qedy/boss-encounter.png" alt="Kaynakçı Overseer ile karşılaşma, telegraf ve Entropi barı görünür">
+        <figcaption>Sektör Fe — Kaynakçı telegrafı, Entropi %78</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="assets/images/qedy/hangar-liftoff.png" alt="Hangardan kalkış anı, kapılar açık, iniş takımı çekiliyor">
+        <figcaption>Hangar — kilitli kalkış sekansı</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="assets/images/qedy/void-mining.png" alt="Yıkılabilir asteroit alanı, döküntü ve cevher külçeleri">
+        <figcaption>Void — yıkılabilir asteroit ve mıknatıslı cevher</figcaption>
+      </figure>
+      <figure class="reveal">
         <img src="assets/images/qedy/dogfight-flight.png" alt="Dogfight: serbest 3D uçuş sahnesi">
         <figcaption>Dogfight — açık uzay serbest uçuş</figcaption>
       </figure>
@@ -860,10 +881,6 @@
       <figure class="reveal">
         <img src="assets/images/qedy/automation-raid.png" alt="Fabrikaya düşman baskını, mermiler havada">
         <figcaption>Üs savunması — fabrikaya baskın</figcaption>
-      </figure>
-      <figure class="reveal">
-        <img src="assets/images/qedy/combat-room-fe.png" alt="Sektör Fe dövüş odası">
-        <figcaption>Sektör Fe — Kaynakçı, Demir Overseer</figcaption>
       </figure>
       <figure class="reveal">
         <img src="assets/images/qedy/combat-room-cu.png" alt="Sektör Cu dövüş odası">
