@@ -181,6 +181,63 @@
         transition: transform 0.35s ease;
       }
       .qedy-gallery figure:hover img { transform: scale(1.06); }
+      .qedy-gallery img { cursor: zoom-in; }
+
+      .qedy-lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        background: rgba(4, 8, 12, 0.94);
+        align-items: center;
+        justify-content: center;
+      }
+      .qedy-lightbox.active { display: flex; }
+      .qedy-lightbox-img {
+        max-width: 88vw;
+        max-height: 82vh;
+        object-fit: contain;
+        border-radius: 6px;
+        box-shadow: 0 10px 50px rgba(0, 0, 0, 0.6);
+        cursor: zoom-out;
+      }
+      .qedy-lightbox-close,
+      .qedy-lightbox-prev,
+      .qedy-lightbox-next {
+        position: absolute;
+        background: rgba(20, 54, 57, 0.8);
+        color: #41b4be;
+        border: 1px solid rgba(65, 180, 190, 0.4);
+        border-radius: 50%;
+        width: 46px;
+        height: 46px;
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .qedy-lightbox-close:hover,
+      .qedy-lightbox-prev:hover,
+      .qedy-lightbox-next:hover { background: #143639; }
+      .qedy-lightbox-close { top: 24px; right: 24px; }
+      .qedy-lightbox-prev { left: 24px; top: 50%; transform: translateY(-50%); }
+      .qedy-lightbox-next { right: 24px; top: 50%; transform: translateY(-50%); }
+      .qedy-lightbox-caption {
+        position: absolute;
+        bottom: 28px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        color: #cfd8d9;
+        font-size: 14px;
+      }
+      @media (max-width: 700px) {
+        .qedy-lightbox-prev { left: 8px; }
+        .qedy-lightbox-next { right: 8px; }
+        .qedy-lightbox-close { top: 8px; right: 8px; }
+      }
       .qedy-gallery figcaption {
         padding: 10px 14px;
         font-size: 13px;
@@ -550,6 +607,63 @@
 
     <!-- Global Init -->
     <script src="assets/js/custom.js"></script>
+
+    <!-- ***** Lightbox ***** -->
+    <div class="qedy-lightbox" id="qedy-lightbox">
+      <button class="qedy-lightbox-close" id="qedy-lightbox-close" aria-label="Kapat">&times;</button>
+      <button class="qedy-lightbox-prev" id="qedy-lightbox-prev" aria-label="Önceki">&#10094;</button>
+      <img class="qedy-lightbox-img" id="qedy-lightbox-img" src="" alt="">
+      <button class="qedy-lightbox-next" id="qedy-lightbox-next" aria-label="Sonraki">&#10095;</button>
+      <div class="qedy-lightbox-caption" id="qedy-lightbox-caption"></div>
+    </div>
+    <script>
+      (function () {
+        var images = Array.prototype.slice.call(document.querySelectorAll('.qedy-gallery img'));
+        var lightbox = document.getElementById('qedy-lightbox');
+        var lightboxImg = document.getElementById('qedy-lightbox-img');
+        var lightboxCaption = document.getElementById('qedy-lightbox-caption');
+        var currentIndex = 0;
+
+        function show(index) {
+          currentIndex = (index + images.length) % images.length;
+          var figure = images[currentIndex].closest('figure');
+          var caption = figure ? figure.querySelector('figcaption') : null;
+          lightboxImg.src = images[currentIndex].src;
+          lightboxImg.alt = images[currentIndex].alt || '';
+          lightboxCaption.textContent = caption ? caption.textContent : '';
+        }
+
+        function open(index) {
+          show(index);
+          lightbox.classList.add('active');
+        }
+
+        function close() {
+          lightbox.classList.remove('active');
+          lightboxImg.src = '';
+        }
+
+        images.forEach(function (img, index) {
+          img.addEventListener('click', function () { open(index); });
+        });
+
+        lightboxImg.addEventListener('click', close);
+        document.getElementById('qedy-lightbox-close').addEventListener('click', close);
+        document.getElementById('qedy-lightbox-prev').addEventListener('click', function () { show(currentIndex - 1); });
+        document.getElementById('qedy-lightbox-next').addEventListener('click', function () { show(currentIndex + 1); });
+
+        lightbox.addEventListener('click', function (event) {
+          if (event.target === lightbox) close();
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (!lightbox.classList.contains('active')) return;
+          if (event.key === 'Escape') close();
+          else if (event.key === 'ArrowLeft') show(currentIndex - 1);
+          else if (event.key === 'ArrowRight') show(currentIndex + 1);
+        });
+      })();
+    </script>
 
   </body>
 </html>
