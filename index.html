@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="description" content="Q.E.D.Y. — terk edilmiş bir yıldızlararası dökümhanede geçen bir Action-Automation-Roguelike. Kuantize Entropi, 5 Overseer boss'u, otomasyon ve 3D uzay uçuşu.">
+<meta name="description" content="Q.E.D.Y. — twin-stick çatışma, otomasyon ve kesintisiz 3D yörünge uçuşunu birleştiren retro-endüstriyel Action-Automation-Roguelike.">
 <meta name="author" content="Qedy Studios">
 <meta name="theme-color" content="#0b0f18">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230b0f18'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='34' font-weight='700' fill='%2368eee1' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
@@ -713,6 +713,34 @@
     section { padding: 72px 0; }
     .sector-grid { grid-template-columns: repeat(2, 1fr); }
   }
+  .system-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 920px;
+    margin: 28px auto 0;
+  }
+  .system-strip span {
+    border: 1px solid var(--border);
+    background: rgba(6, 12, 18, 0.82);
+    color: var(--text-dim);
+    font: 600 11px/1 var(--font-mono);
+    letter-spacing: 0.09em;
+    padding: 9px 12px;
+    text-transform: uppercase;
+  }
+  .system-strip b { color: var(--accent-warm); font-weight: 600; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
   @media (max-width: 420px) {
     .sector-grid { grid-template-columns: 1fr; }
   }
@@ -733,7 +761,7 @@
       <li><a href="#gallery">Görüntüler</a></li>
       <li><a href="#sectors">Sektörler</a></li>
       <li><a href="#roadmap">Yol Haritası</a></li>
-      <li><a href="https://github.com/ertugrul-tug/Project-QEDY" target="_blank" rel="noopener" class="nav-cta">GitHub</a></li>
+      <li><a href="#roadmap" class="nav-cta">Geliştirme</a></li>
     </ul>
     <button class="nav-toggle" id="nav-toggle" aria-label="Menüyü aç">☰</button>
   </div>
@@ -750,7 +778,14 @@
     <p class="hero-motto-en">They thought they could break the rules. Entropy is inevitable.</p>
     <div class="hero-actions">
       <a href="#about" class="btn">Oyunu Keşfet</a>
-      <a href="https://github.com/ertugrul-tug/Project-QEDY" target="_blank" rel="noopener" class="btn ghost">Kaynak Kodu</a>
+      <a href="#roadmap" class="btn ghost">Geliştirme Durumu</a>
+    </div>
+    <div class="system-strip" aria-label="Öne çıkan sistemler">
+      <span>QAOS <b>0—10</b></span>
+      <span>Yörünge <b>Açık Dünya</b></span>
+      <span>6 Dev Gemi</span>
+      <span>3D Takip Savaşları</span>
+      <span>Zero-GC Havuzlar</span>
     </div>
   </div>
   <div class="hero-scroll">Kaydır<div class="chevron">▾</div></div>
@@ -762,9 +797,9 @@
     <h2 class="section-title reveal">Terk edilmiş bir dökümhanede <em>yeniden ateşlen</em></h2>
     <div class="about-grid">
       <div class="about-copy reveal">
-        <p>Sen, devasa bir endüstriyel tersane gezegeninin yörüngesinde terk edilmiş bir gemide uyanan yalnız bir mühendislik birimisin. <strong>Kuantize Entropi</strong> — geçen zaman ve büyüyen otomasyonla birlikte yükselen, %100'de sektörü çöküşe sürükleyen yerel bir tehdit sayacı — üstünde tik tik işliyor.</p>
-        <p>Odaları temizle, eski üretim hatlarını kendi fabrikana bağla ve beş temalı sektörün her birinde bekleyen bir <strong>Overseer</strong>'ı yen. Her boss düşüşü hem sektör entropisini sıfırlar hem de bir <strong>Kuantum Gemi Parçası</strong> bırakır — hangardaki bozuk gemini onarıp dökümhaneden gerçek bir kaçış uçuşuyla kurtulmak için gereken beş parçadan biri.</p>
-        <p>Q.E.D.Y., yüksek tempolu <strong>twin-stick çatışmayı</strong>, oda tabanlı <strong>keşfi</strong>, temizlenen bölgelerde kurulan <strong>otomasyon ağlarını</strong> ve hangardan hangara uçulan tam bir <strong>3D uzay sekansını</strong> tek bir döngüde birleştiriyor. .NET 8 ve Raylib-cs üstünde, sıfırdan, hazır bir motor kullanılmadan geliştiriliyor.</p>
+        <p>Yttrotantalite hiper-sürücüden çıktığı anda ana motorları parçalanır. Tersane gezegeninin yörüngesinde sürüklenen ana gemide uyanır; köprüyü geri alır, gerçek otomasyon ağıyla hangara güç taşır ve ilk keşif uçuşuna çıkarsın.</p>
+        <p>Beş sektör gemisi, tek ve kesintisiz bir <strong>3D yörünge haritasında</strong> ana geminin çevresine dağılmıştır. Açık enerji kalkanlı hangarlara fiziksel olarak yaklaş, içeri uç, 2D roguelike baskınını başlat ve ganimetini kaybetmeden geri çekilmek için hangara dön.</p>
+        <p>Q.E.D.Y.; yüksek tempolu <strong>twin-stick çatışmayı</strong>, oda tabanlı <strong>keşfi</strong>, üretim hatlarına dayalı <strong>otomasyonu</strong> ve momentumlu <strong>3D uzay uçuşunu</strong> tek bir döngüde birleştiriyor. .NET 8 ve Raylib-cs üzerinde, hazır bir oyun motoru olmadan geliştiriliyor.</p>
         <div class="tech-badges" style="margin-top:28px;">
           <span>.NET 8</span>
           <span>Raylib-cs</span>
@@ -780,12 +815,12 @@
           <div class="panel-head">Çekirdek Döngü</div>
           <div class="panel-body" style="padding-top:8px;">
             <ol class="loop-list">
-              <li><strong>Keşfet</strong> — yeni bir oda aç.</li>
-              <li><strong>Temizle</strong> — odayı düşmanlardan arındır.</li>
-              <li><strong>Otomatikleştir</strong> — kaynak noktalarını üretim hattına bağla.</li>
-              <li><strong>Savun</strong> — üssü artan entropiye karşı koru.</li>
-              <li><strong>Overseer'ı yen</strong> — sektörün Kuantum Gemi Parçasını kazan.</li>
-              <li><strong>Onar &amp; kaç</strong> — gemiyi tamamla, dökümhaneden uç.</li>
+              <li><strong>Hazırlan</strong> — Yttrotantalite'de ekipmanını üret ve kuşan.</li>
+              <li><strong>Uç</strong> — yörüngede hedef gemiyi bul, asteroitlerden cevher çıkar.</li>
+              <li><strong>Sız</strong> — enerji kalkanlı hangardan sektöre giriş yap.</li>
+              <li><strong>Temizle</strong> — odaları, dalgaları ve Overseer'ı aş.</li>
+              <li><strong>Otomatikleştir</strong> — kaynakları bantlar ve makinelerle işle.</li>
+              <li><strong>Çıkar</strong> — ganimeti koru ya da Qaos'un peşine düşmesine hazır ol.</li>
             </ol>
           </div>
         </div>
@@ -801,9 +836,9 @@
     <p class="section-lede reveal">Aşağıdaki her sistem oyun içinde çalışan, kendi smoke-test'iyle doğrulanmış gerçek koddur — kavramsal bir liste değil.</p>
     <div class="feature-grid">
       <div class="feature-card reveal">
-        <span class="feature-tag">TEHDIT</span>
-        <h4>Kuantize Entropi</h4>
-        <p>Zaman ve aktif fabrika binalarıyla yükselen sektör başına bir tehdit sayacı. %70/%90'da alarm, %100'de roguelike çöküş — odalar düşman eline geri döner.</p>
+        <span class="feature-tag">RİSK</span>
+        <h4>Qaos Seviyesi</h4>
+        <p>Her sektör koşusunun şiddetini 0—10 arasında seç. Daha yüksek Qaos daha sert bir baskın ve çıkarışta Qaos × 2 kadar 3D takip gemisi demek.</p>
       </div>
       <div class="feature-card reveal">
         <span class="feature-tag">BOSS</span>
@@ -817,8 +852,8 @@
       </div>
       <div class="feature-card reveal">
         <span class="feature-tag">TEHLIKE</span>
-        <h4>Void Çukurları &amp; Menfezler</h4>
-        <p>Odalara serpiştirilmiş boşluk çukurları düşerse hasar verir; düşman dalgaları artık kapıda değil, menfezlerden kademeli olarak sahaya sürülür.</p>
+        <h4>Fiziksel Tehlikeler</h4>
+        <p>Void çukurları oyuncu ve düşmanları merkeze çeker; menfezler dalgaları kademeli biçimde sahaya sürer. Dash yalnızca hız değil, hayatta kalma aracıdır.</p>
       </div>
       <div class="feature-card reveal">
         <span class="feature-tag">FABRIKA</span>
@@ -827,18 +862,28 @@
       </div>
       <div class="feature-card reveal">
         <span class="feature-tag">UZAY</span>
-        <h4>Hangardan Hangara Uçuş</h4>
-        <p>Kilitli kalkış, açık uzayda parçalanabilir asteroit alanı ve mıknatıslı cevher toplama, ardından hedef hangara otomatik yanaşma — quaternion tabanlı tam 3D kontrol.</p>
+        <h4>Kesintisiz Yörünge Dünyası</h4>
+        <p>Tersane gezegeni, Yttrotantalite ve beş sektör gemisi aynı uzayda. Momentumlu quaternion uçuşu, hyper-cruise, fiziksel çarpışmalar ve yalnızca açık hangardan yanaşma.</p>
       </div>
       <div class="feature-card reveal">
         <span class="feature-tag">İLERLEME</span>
-        <h4>Gemi Onarımı</h4>
-        <p>Overseer'lardan kazanılan Kuantum Gemi Parçaları koşudan bağımsız kalıcı bir onarım hattını besler — beşinci aşama gerçek sona açılan kaçışı başlatır.</p>
+        <h4>Journal &amp; Kalıcı İlerleme</h4>
+        <p>Ana ve yan görevler sabit dizilerde izlenir; cevher, üretim ve sektör ilerlemesi kayda alınır. İlk Fe çıkarışı yeni sektör işaretlerini açar.</p>
       </div>
       <div class="feature-card reveal">
         <span class="feature-tag">MİMARİ</span>
         <h4>Sıfır-GC Havuzlama</h4>
         <p>Mermi, parçacık, düşman, asteroit — hemen hemen her dinamik varlık sabit kapasiteli struct dizilerinde yaşar. Karede yeni nesne yok.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-tag">KOKPİT</span>
+        <h4>Retro-Industrial HUD</h4>
+        <p>Yapay ufuk, hedef retikülü, hız, gövde ve koordinatlar ayrı bir okunaklı HUD katmanında; dünya görüntüsü VHS/CRT işleminden geçer.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-tag">TAKİP</span>
+        <h4>3D Pursuit Encounter</h4>
+        <p>Sektörden ganimetle çıkışın sonucu yörüngede devam eder. Takip dronları momentum miraslı lazerlerle saldırır; güvenli liman ana geminin hangarıdır.</p>
       </div>
     </div>
   </div>
@@ -848,70 +893,70 @@
   <div class="container">
     <span class="eyebrow reveal">Görüntüler</span>
     <h2 class="section-title reveal">Oyun içi <em>gerçek kareler</em></h2>
-    <p class="section-lede reveal">Hazır bir oyun motoru kullanılmadı — sıfırdan yazılmış render kodundan, deterministik seed'lerle yeniden üretilebilir gerçek kareler.</p>
+    <p class="section-lede reveal">Motor içi 2D ve 3D sahnelerden alınmış geliştirme görüntüleri. Arayüz ve görsel efektler üretim boyunca yenilenmeye devam ediyor.</p>
     <div class="gallery">
       <figure class="reveal">
-        <img src="assets/images/qedy/boss-encounter.png" alt="Kaynakçı Overseer ile karşılaşma, telegraf ve Entropi barı görünür">
-        <figcaption>Sektör Fe — Kaynakçı telegrafı, Entropi %78</figcaption>
+        <img loading="lazy" src="assets/images/qedy/boss-encounter.png" alt="Kaynakçı Overseer ile twin-stick çatışma">
+        <figcaption>Sektör Fe — Kaynakçı karşılaşması</figcaption>
       </figure>
       <figure class="reveal">
-        <img src="assets/images/qedy/combat-loop.gif" alt="Boss telegrafı, Entropi barı ve dinamik ışıklandırma canlı">
+        <img loading="lazy" src="assets/images/qedy/combat-loop.gif" alt="Boss telegrafı ve dinamik ışıklandırmalı çatışma">
         <figcaption>Sektör Fe — canlı boss karşılaşması</figcaption>
       </figure>
       <figure class="reveal">
-        <img src="assets/images/qedy/quad-weapon-loop.gif" alt="4 silah yuvası da doluyken bir dalgaya karşı sürekli ateş, ekran mermi dolu">
+        <img loading="lazy" src="assets/images/qedy/quad-weapon-loop.gif" alt="Dört silah yuvasıyla yoğun twin-stick çatışma">
         <figcaption>Sektör Si — 4 silah birden, her yer mermi</figcaption>
       </figure>
       <figure class="reveal">
-        <img src="assets/images/qedy/entropic-prime.png" alt="Entropik Prime, Faz 2 halka deseni">
+        <img loading="lazy" src="assets/images/qedy/entropic-prime.png" alt="Entropik Prime, ikinci faz halka saldırısı">
         <figcaption>Sektör Ti — Entropik Prime, Faz 2</figcaption>
       </figure>
       <figure class="reveal">
-        <img src="assets/images/qedy/void-pit.png" alt="Void çukuru tehlikesi, oyuncu kenarında">
-        <figcaption>Void çukuru — düşerse hasar verir</figcaption>
+        <img loading="lazy" src="assets/images/qedy/void-pit.png" alt="Oyuncuyu ve düşmanları çeken Void çukuru">
+        <figcaption>Void çukuru — çekim alanı tehlikesi</figcaption>
       </figure>
       <figure class="reveal">
-        <img src="assets/images/qedy/automation-factory.png" alt="Karmaşık otomasyon/fabrika kurulumu">
+        <img loading="lazy" src="assets/images/qedy/automation-factory.png" alt="Bantlar ve makinelerden oluşan otomasyon ağı">
         <figcaption>Sektör Fe — otomasyon ağı</figcaption>
       </figure>
       <figure class="reveal">
-        <img src="assets/images/qedy/automation-raid.png" alt="Fabrikaya düşman baskını, mermiler havada">
+        <img loading="lazy" src="assets/images/qedy/automation-raid.png" alt="Otomasyon hattı çevresinde çatışma">
         <figcaption>Üs savunması — fabrikaya baskın</figcaption>
       </figure>
       <figure class="reveal">
-        <img src="assets/images/qedy/ship-repair.png" alt="Hangarda kısmen onarılmış gemi, 3/5 aşama">
+        <img loading="lazy" src="assets/images/qedy/ship-repair.png" alt="Yttrotantalite hangarında gemi onarımı">
         <figcaption>Hangar — Gemi Onarımı (3/5 aşama)</figcaption>
       </figure>
       <figure class="reveal">
-        <img src="assets/images/qedy/crafting-ui.png" alt="Yeniden tasarlanan Üretim Terminali arayüzü">
+        <img loading="lazy" src="assets/images/qedy/crafting-ui.png" alt="Retro-endüstriyel üretim terminali arayüzü">
         <figcaption>Yeni arayüz — Üretim Terminali</figcaption>
       </figure>
       <figure class="reveal">
-        <img src="assets/images/qedy/hangar-liftoff.png" alt="Hangardan kalkış anı, kapılar açık, iniş takımı çekiliyor">
-        <figcaption>Hangar — kilitli kalkış sekansı</figcaption>
+        <img loading="lazy" src="assets/images/qedy/hangar-liftoff.png" alt="Shuttle'ın enerji kalkanlı açık hangardan kalkışı">
+        <figcaption>Yttrotantalite — açık hangardan kalkış</figcaption>
       </figure>
       <figure class="reveal">
-        <img src="assets/images/qedy/flight-loop.gif" alt="Hangardan kalkış ve açık uzay uçuşu animasyonu">
-        <figcaption>Hangar → Void — canlı kalkış döngüsü</figcaption>
+        <img loading="lazy" src="assets/images/qedy/flight-loop.gif" alt="Üçüncü şahıs kalkış ve açık uzay uçuşu">
+        <figcaption>Hangar → Yörünge — kalkış döngüsü</figcaption>
       </figure>
       <figure class="reveal">
-        <img src="assets/images/qedy/launching.gif" alt="Kilitli hangardan kalkış, asteroit alanından geçiş ve hedef hangara otomatik yanaşmayı kapsayan tam sektörler arası geçiş animasyonu">
-        <figcaption>Sektörler arası geçiş — kalkıştan otomatik yanaşmaya</figcaption>
+        <img loading="lazy" src="assets/images/qedy/launching.gif" alt="Hangar kalkışı ve asteroit alanında uçuş">
+        <figcaption>Yörünge uçuşu — kalkış ve yaklaşma</figcaption>
       </figure>
       <figure class="reveal">
-        <img src="assets/images/qedy/void-mining.png" alt="Yıkılabilir asteroit alanı, döküntü ve cevher külçeleri">
+        <img loading="lazy" src="assets/images/qedy/void-mining.png" alt="Parçalanabilir asteroitler ve cevher külçeleri">
         <figcaption>Void — yıkılabilir asteroit ve mıknatıslı cevher</figcaption>
       </figure>
       <figure class="reveal">
-        <img src="assets/images/qedy/void-mining-loop.gif" alt="Asteroit parçalanması ve cevher mıknatıslama animasyonu">
+        <img loading="lazy" src="assets/images/qedy/void-mining-loop.gif" alt="Asteroit parçalama ve cevher toplama">
         <figcaption>Void — canlı asteroit madenciliği</figcaption>
       </figure>
       <figure class="reveal">
-        <img src="assets/images/qedy/dogfight-flight.png" alt="Dogfight: serbest 3D uçuş sahnesi">
-        <figcaption>Dogfight — açık uzay serbest uçuş</figcaption>
+        <img loading="lazy" src="assets/images/qedy/dogfight-flight.png" alt="Kokpit HUD'u ile serbest 3D yörünge uçuşu">
+        <figcaption>Orbital World — kokpit uçuşu</figcaption>
       </figure>
       <figure class="reveal">
-        <img src="assets/images/qedy/combat-room-cu.png" alt="Sektör Cu dövüş odası">
+        <img loading="lazy" src="assets/images/qedy/combat-room-cu.png" alt="Sektör Cu dövüş odası">
         <figcaption>Sektör Cu — Kovan Çekirdeği, Bakır Overseer</figcaption>
       </figure>
     </div>
@@ -922,13 +967,13 @@
   <div class="container">
     <span class="eyebrow reveal">Yörünge</span>
     <h2 class="section-title reveal">5 temalı <em>sektör</em>, 5 Overseer</h2>
-    <p class="section-lede reveal">Her sektörün kendi rastgele oda haritası, kendi düşman roster'ı, kendi ham materyali ve kendi durum-makineli boss'u vardır. Sektörler arası geçiş gerçek bir 3D serbest-uçuş sahnesi üzerinden yapılır.</p>
+    <p class="section-lede reveal">Yttrotantalite ve beş sektör gemisi tersane gezegeninin çevresindeki tek 3D açık dünyada yer alır. Her geminin uzaya açık enerji kalkanlı hangarı, kendine özgü silueti, materyali ve 2D baskın haritası vardır.</p>
     <div class="sector-grid">
       <div class="sector-card sector-fe reveal">
         <div class="sector-id">SEKTÖR FE</div>
         <h4>İskelet Kesim ve Hurdalık</h4>
-        <div class="sector-material">Ham Demir · Ana üs, otomasyon ekonomisinin kurulduğu tek sektör</div>
-        <p>Paslanmış hurda ve eski üretim bantları arasında ilk fabrika ağını kur.</p>
+        <div class="sector-material">Ham Demir · İlk açık sektör</div>
+        <p>Brutalist sektör gemisine uç, hangardan sız ve ilk kalıcı onarım hammaddesini çıkar.</p>
         <div class="sector-boss"><span>OVERSEER</span><b>Kaynakçı</b></div>
       </div>
       <div class="sector-card sector-cu reveal">
@@ -967,7 +1012,7 @@
   <div class="container">
     <span class="eyebrow reveal">Durum</span>
     <h2 class="section-title reveal">Geliştirme <em>durumu</em></h2>
-    <p class="section-lede reveal">Ayrıntılı faz listesi ve tamamlanma ölçütleri için depodaki ROADMAP.md dosyasına bakabilirsin.</p>
+    <p class="section-lede reveal">Aşağıdaki özet, oynanabilir sistemlerin güncel durumunu gösterir. Proje aktif geliştirme aşamasındadır.</p>
     <div class="roadmap">
       <div class="phase reveal">
         <div class="phase-badge phase-done">FAZ 0</div>
@@ -991,7 +1036,7 @@
       </div>
       <div class="phase reveal">
         <div class="phase-badge phase-done">FAZ 5</div>
-        <div class="phase-body"><h5>Üs Savunması ve Sistemlerin Birleşmesi</h5><p>Bina sağlığı/hasarı, düşman↔otomasyon hedef seçimi, otonom taret, anında tamir, Kuantize Entropi tehdit sayacı ve 5 Overseer boss karşılaşması artık gerçek. Arka planda zamanlayıcılı baskın hâlâ kapsam dışı.</p></div>
+        <div class="phase-body"><h5>Sistemlerin Birleşmesi</h5><p>Bina sağlığı, otomasyon hedefleri, taretler, Qaos katmanları ve beş Overseer karşılaşması aynı koşu ekonomisine bağlandı.</p></div>
       </div>
       <div class="phase reveal">
         <div class="phase-badge phase-partial">FAZ 6</div>
@@ -999,19 +1044,19 @@
       </div>
       <div class="phase reveal">
         <div class="phase-badge phase-partial">FAZ 7</div>
-        <div class="phase-body"><h5>İlk Oynanabilir Dikey Dilim</h5><p>Baştan sona oynanabilir bir döngü artık var: keşif → otomasyon → savunma → boss → gemi onarımı → gerçek son. Öğretici ipuçları ve kontrol yeniden eşleme bekliyor.</p></div>
+        <div class="phase-body"><h5>Oynanabilir Dikey Dilim</h5><p>Sinematik çöküş, Yttrotantalite içi organik eğitim, gerçek kablo bulmacası, hangar kalkışı ve ilk Fe görevi tek akışta oynanabilir.</p></div>
       </div>
       <div class="phase reveal">
         <div class="phase-badge phase-partial">FAZ 8</div>
-        <div class="phase-body"><h5>İçerik, Denge ve Yayına Hazırlık</h5><p>Release build ve platform paketleme tamam. Erişilebilirlik ayarları ve öğretici bekliyor.</p></div>
+        <div class="phase-body"><h5>İçerik, Denge ve Yayına Hazırlık</h5><p>Journal, birleşik retro HUD, girdi cihazına göre Xbox/PlayStation/klavye ipuçları ve kayıt doğrulamaları eklendi; denge ve erişilebilirlik çalışmaları sürüyor.</p></div>
       </div>
       <div class="phase reveal">
         <div class="phase-badge phase-done">FAZ 9</div>
-        <div class="phase-body"><h5>Bölüm 2 — Yörünge Genişlemesi</h5><p>5 sektörlü harita, uçuş tabanlı sektör geçişi, sektöre özel ham materyal ekonomisi tamam. Arka plan üretim özeti UI'ı bekliyor.</p></div>
+        <div class="phase-body"><h5>Bölüm 2 — Yörünge Açık Dünyası</h5><p>Tersane gezegeni, altı dev gemi, parçalanabilir asteroid kuşakları, ilerlemeye bağlı waypoint'ler ve enerji kalkanı içi yanaşma tamam.</p></div>
       </div>
       <div class="phase reveal">
-        <div class="phase-badge phase-partial">FAZ 10</div>
-        <div class="phase-body"><h5>Bölüm 3 — Büyük Kuşatma ve Dogfight</h5><p>Dogfight tamamen elden geçirildi: kilitli kalkış, yıkılabilir asteroit alanı, mıknatıslı toplama, otomatik yanaşma. Gezegensel alarm story-event'i ve kruvazör dalga yöneticisi henüz bağlı değil.</p></div>
+        <div class="phase-badge phase-done">FAZ 10</div>
+        <div class="phase-body"><h5>Bölüm 3 — Ağır Uçuş ve Takip</h5><p>Üçüncü şahıs kalkış, kokpit kamerası, hyper-cruise, çarpışma çözümü, Newtonian lazerler ve Qaos tabanlı sıfır-GC takip filoları tamam.</p></div>
       </div>
       <div class="phase reveal">
         <div class="phase-badge phase-todo">FAZ 11</div>
@@ -1027,10 +1072,10 @@
 
 <section id="call-to-action" class="cta alt">
   <div class="container">
-    <span class="eyebrow reveal" style="justify-content:center;">Katkı</span>
-    <h2 class="reveal">Kaynak kodunu incele, gelişime katkı sağla</h2>
-    <p class="reveal">Proje tamamen açık kaynak geliştiriliyor. Mimari haritası, sistem API referansı ve yol haritası GitHub deposunda.</p>
-    <a href="https://github.com/ertugrul-tug/Project-QEDY" target="_blank" rel="noopener" class="btn reveal">Repoyu Aç</a>
+    <span class="eyebrow reveal" style="justify-content:center;">Geliştirme Sinyali</span>
+    <h2 class="reveal">Yörüngedeki çalışma devam ediyor</h2>
+    <p class="reveal">Q.E.D.Y. şu anda özel geliştirme aşamasında. Yeni sistemler, görsel günlükler ve oynanış görüntüleri bu sayfada paylaşılacak.</p>
+    <a href="https://github.com/ertugrul-tug" target="_blank" rel="noopener" class="btn reveal">Geliştiriciyi Takip Et</a>
   </div>
 </section>
 
@@ -1056,7 +1101,7 @@
 <footer>
   <div class="container footer-inner">
     <span>© 2026 Qedy Studios</span>
-    <a href="https://github.com/ertugrul-tug/Project-QEDY" target="_blank" rel="noopener">Project Q.E.D.Y. — GitHub'da</a>
+    <a href="https://github.com/ertugrul-tug" target="_blank" rel="noopener">Qedy Studios · Geliştirici Profili</a>
   </div>
 </footer>
 
