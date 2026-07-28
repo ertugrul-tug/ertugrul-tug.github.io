@@ -40,6 +40,19 @@
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
 
+  html, body {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  input, textarea {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    user-select: text;
+  }
+
   body {
     margin: 0;
     background: var(--bg);
@@ -1347,6 +1360,8 @@
     var ringColor = 0x114552;   // Player.cs inner ring: rgb(17,69,82)
     var coreColor = 0x85faf4;   // Player.cs core dot: rgb(133,250,244)
     var boltColor = 0x70efe5;   // WeaponInventorySystem unequipped-knuckle glow
+    var footColor = 0x0e1c28;
+    var gunColors = [0xf2c14e, 0xe2483d, 0x3fd7c7, 0x8a5cf6]; // per-slot weapon colors, left to right
 
     var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -1382,16 +1397,25 @@
     core.position.z = 8;
     unit.add(core);
 
+    // --- Feet: two big rectangular blocks planted below the body along its own Z axis ---
+    var footMat = new THREE.MeshStandardMaterial({ color: footColor, metalness: 0.3, roughness: 0.6 });
+    var footGeo = new THREE.BoxGeometry(8 * SCALE, 5 * SCALE, 8);
+    [-9, 9].forEach(function (fx) {
+      var foot = new THREE.Mesh(footGeo, footMat);
+      foot.position.set(fx * SCALE, 18 * SCALE, -4);
+      unit.add(foot);
+    });
+
     scene.add(unit);
 
     // --- 4 arms: reused segment meshes reposition every frame (same trick as the bolts below) ---
     var armMat = new THREE.MeshStandardMaterial({ color: bodyColor, metalness: 0.2, roughness: 0.4 });
-    var handMat = new THREE.MeshStandardMaterial({ color: 0x0b121d, metalness: 0.5, roughness: 0.4 });
     var segGeo = new THREE.CylinderGeometry(3 * SCALE, 3 * SCALE, 1, 8);
     var handGeo = new THREE.CylinderGeometry(4.5 * SCALE, 4.5 * SCALE, 6, 12);
 
     var SLOTS = [-1.5, -0.5, 0.5, 1.5];
-    var arms = SLOTS.map(function (slotOffset) {
+    var arms = SLOTS.map(function (slotOffset, slotIndex) {
+      var handMat = new THREE.MeshStandardMaterial({ color: gunColors[slotIndex], metalness: 0.35, roughness: 0.35, emissive: gunColors[slotIndex], emissiveIntensity: 0.15 });
       var upper = new THREE.Mesh(segGeo, armMat);
       var lower = new THREE.Mesh(segGeo, armMat);
       var hand = new THREE.Mesh(handGeo, handMat);
@@ -1409,16 +1433,17 @@
     }
 
     function layoutArms(ux, uy, aimX, aimY) {
+      // Fingers bunched close together and short, like a hand resting on the round head — not splayed limbs.
       var perpX = -aimY, perpY = aimX;
       for (var i = 0; i < arms.length; i++) {
         var arm = arms[i];
         var so = arm.slotOffset;
-        var shoulderX = ux + perpX * so * 14 * SCALE - aimX * 3 * SCALE;
-        var shoulderY = uy + perpY * so * 14 * SCALE - aimY * 3 * SCALE;
-        var elbowX = ux + perpX * so * 19 * SCALE + aimX * 9 * SCALE;
-        var elbowY = uy + perpY * so * 19 * SCALE + aimY * 9 * SCALE;
-        var handX = ux + perpX * so * 19 * SCALE + aimX * 24 * SCALE;
-        var handY = uy + perpY * so * 19 * SCALE + aimY * 24 * SCALE;
+        var shoulderX = ux + perpX * so * 14 * SCALE - aimX * 2 * SCALE;
+        var shoulderY = uy + perpY * so * 14 * SCALE - aimY * 2 * SCALE;
+        var elbowX = ux + perpX * so * 17 * SCALE + aimX * 10 * SCALE;
+        var elbowY = uy + perpY * so * 17 * SCALE + aimY * 10 * SCALE;
+        var handX = ux + perpX * so * 17 * SCALE + aimX * 24 * SCALE;
+        var handY = uy + perpY * so * 17 * SCALE + aimY * 24 * SCALE;
         placeSegment(arm.upper, shoulderX, shoulderY, 3, elbowX, elbowY);
         placeSegment(arm.lower, elbowX, elbowY, 3, handX, handY);
         arm.hand.position.set(handX, handY, 5);
@@ -1428,25 +1453,51 @@
     }
 
     // Laser bolts + impact rings pool (fixed arrays, reused — mirrors the game's pooled projectiles)
+    var BOLT_SPEED = 1500;  // px/sec travel speed
+    var BOLT_LEN = 15;      // visual streak length of the traveling bolt
     var MAX_BOLTS = 16;
     var bolts = [];
-    var boltGeo = new THREE.CylinderGeometry(1.8, 1.8, 1, 6);
+    // Tapered shard instead of a plain rod, so each bolt reads as an energy round, not a laser pointer.
+    var boltGeo = new THREE.CylinderGeometry(0.6, 2.4, BOLT_LEN, 6);
     for (var i = 0; i < MAX_BOLTS; i++) {
       var mat = new THREE.MeshBasicMaterial({ color: boltColor, transparent: true, opacity: 0 });
       var mesh = new THREE.Mesh(boltGeo, mat);
       mesh.visible = false;
       scene.add(mesh);
-      bolts.push({ mesh: mesh, life: 0, duration: 1 });
+      bolts.push({ mesh: mesh, active: false, x: 0, y: 0, dirX: 1, dirY: 0, traveled: 0, maxDist: 0, color: boltColor, seed: Math.random() * 10 });
     }
 
     var impactGeo = new THREE.RingGeometry(1, 6, 16);
+    var flashGeo = new THREE.CircleGeometry(4, 16);
     var impacts = [];
-    for (var j = 0; j < 4; j++) {
+    for (var j = 0; j < 8; j++) {
       var imat = new THREE.MeshBasicMaterial({ color: coreColor, transparent: true, opacity: 0, side: THREE.DoubleSide });
       var imesh = new THREE.Mesh(impactGeo, imat);
       imesh.visible = false;
       scene.add(imesh);
-      impacts.push({ mesh: imesh, life: 0, duration: 1 });
+      var fmat = new THREE.MeshBasicMaterial({ color: coreColor, transparent: true, opacity: 0, side: THREE.DoubleSide });
+      var fmesh = new THREE.Mesh(flashGeo, fmat);
+      fmesh.visible = false;
+      scene.add(fmesh);
+      impacts.push({ mesh: imesh, flash: fmesh, life: 0, duration: 1 });
+    }
+
+    function spawnImpact(x, y, color) {
+      var islot = null;
+      for (var ii = 0; ii < impacts.length; ii++) { if (impacts[ii].life <= 0) { islot = impacts[ii]; break; } }
+      if (!islot) return;
+      islot.mesh.visible = true;
+      islot.mesh.material.color.setHex(color);
+      islot.mesh.material.opacity = 0.9;
+      islot.mesh.position.set(x, y, 0);
+      islot.mesh.scale.set(1, 1, 1);
+      islot.flash.visible = true;
+      islot.flash.material.color.setHex(color);
+      islot.flash.material.opacity = 0.85;
+      islot.flash.position.set(x, y, 1);
+      islot.flash.scale.set(1, 1, 1);
+      islot.life = 1;
+      islot.duration = 0.4;
     }
 
     function unitPosition() {
@@ -1481,30 +1532,33 @@
       hint.classList.add('hide');
       aimAt(x, y);
       recoil = 1;
+
+      var p = unitPosition();
+      var range = Math.hypot(x - p.x, y - p.y) || 1;
+      var dirX = targetAimX, dirY = targetAimY;
+      var dirAngle = Math.atan2(dirY, dirX) - Math.PI / 2;
+
       for (var m = 0; m < arms.length; m++) {
         var slot = null;
-        for (var b = 0; b < bolts.length; b++) { if (bolts[b].life <= 0) { slot = bolts[b]; break; } }
+        for (var b = 0; b < bolts.length; b++) { if (!bolts[b].active) { slot = bolts[b]; break; } }
         if (!slot) continue;
         var hx = arms[m].handX, hy = arms[m].handY;
-        var dx = x - hx, dy = y - hy;
-        var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        var gunColor = gunColors[m % gunColors.length];
+        slot.active = true;
+        slot.x = hx;
+        slot.y = hy;
+        slot.dirX = dirX;
+        slot.dirY = dirY;
+        slot.traveled = 0;
+        slot.maxDist = range;
+        slot.color = gunColor;
+        slot.seed = Math.random() * 10;
         slot.mesh.visible = true;
+        slot.mesh.material.color.setHex(gunColor);
         slot.mesh.material.opacity = 0.95;
-        slot.mesh.scale.set(1, dist, 1);
-        slot.mesh.position.set(hx + dx / 2, hy + dy / 2, 6);
-        slot.mesh.rotation.z = Math.atan2(dy, dx) - Math.PI / 2;
-        slot.life = 1;
-        slot.duration = 0.14;
-      }
-      var islot = null;
-      for (var ii = 0; ii < impacts.length; ii++) { if (impacts[ii].life <= 0) { islot = impacts[ii]; break; } }
-      if (islot) {
-        islot.mesh.visible = true;
-        islot.mesh.material.opacity = 0.9;
-        islot.mesh.position.set(x, y, 0);
-        islot.mesh.scale.set(1, 1, 1);
-        islot.life = 1;
-        islot.duration = 0.4;
+        slot.mesh.rotation.z = dirAngle;
+        slot.mesh.position.set(hx, hy, 6);
+        slot.mesh.scale.set(1, 1, 1);
       }
     }
 
@@ -1531,10 +1585,24 @@
 
       for (var b = 0; b < bolts.length; b++) {
         var bo = bolts[b];
-        if (bo.life > 0) {
-          bo.life -= dt / bo.duration;
-          bo.mesh.material.opacity = Math.max(0, bo.life) * 0.95;
-          if (bo.life <= 0) bo.mesh.visible = false;
+        if (bo.active) {
+          var step = BOLT_SPEED * dt;
+          bo.traveled += step;
+          if (bo.traveled >= bo.maxDist) {
+            var overshoot = bo.traveled - bo.maxDist;
+            bo.x += bo.dirX * (step - overshoot);
+            bo.y += bo.dirY * (step - overshoot);
+            bo.active = false;
+            bo.mesh.visible = false;
+            spawnImpact(bo.x, bo.y, bo.color);
+          } else {
+            bo.x += bo.dirX * step;
+            bo.y += bo.dirY * step;
+            bo.mesh.position.set(bo.x, bo.y, 6);
+            // energy-shard shimmer: pulses thickness as it flies, unlike a static laser line
+            var pulse = 1 + Math.sin(performance.now() * 0.025 + bo.seed) * 0.25;
+            bo.mesh.scale.set(pulse, 1, pulse);
+          }
         }
       }
       for (var ii2 = 0; ii2 < impacts.length; ii2++) {
@@ -1544,7 +1612,9 @@
           var k = 1 - Math.max(0, im.life);
           im.mesh.scale.set(1 + k * 5, 1 + k * 5, 1);
           im.mesh.material.opacity = Math.max(0, im.life) * 0.9;
-          if (im.life <= 0) im.mesh.visible = false;
+          im.flash.scale.set(1 + k * 2.5, 1 + k * 2.5, 1);
+          im.flash.material.opacity = Math.max(0, 1 - k * 3) * 0.85;
+          if (im.life <= 0) { im.mesh.visible = false; im.flash.visible = false; }
         }
       }
 
@@ -1553,6 +1623,11 @@
     }
     tick();
   })();
+</script>
+
+<script>
+  document.addEventListener('contextmenu', function (event) { event.preventDefault(); });
+  document.addEventListener('selectstart', function (event) { event.preventDefault(); });
 </script>
 
 </body>
