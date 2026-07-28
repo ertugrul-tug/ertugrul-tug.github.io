@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="description" content="Q.E.D.Y. — twin-stick çatışma, otomasyon ve kesintisiz 3D yörünge uçuşunu birleştiren retro-endüstriyel Action-Automation-Roguelike.">
+<meta name="description" content="Q.E.D.Y. — Qaos risk kadranıyla oynanan sektör baskınları, Yttrotantalite ana gemi hub'ı ve kesintisiz 3D orbital açık dünyayı birleştiren Action-Automation-Roguelike.">
 <meta name="author" content="Qedy Studios">
 <meta name="theme-color" content="#0b0f18">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230b0f18'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='34' font-weight='700' fill='%2368eee1' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
@@ -47,6 +47,7 @@
     font-family: var(--font-body);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
 
   body::before {
@@ -72,7 +73,7 @@
 
   a { color: var(--accent); text-decoration: none; }
 
-  img { max-width: 100%; display: block; }
+  img, video { max-width: 100%; display: block; }
 
   .container {
     max-width: 1180px;
@@ -119,6 +120,7 @@
     z-index: 1;
     padding: 100px 0;
     border-bottom: 1px solid var(--border-soft);
+    perspective: 1400px;
   }
   section:last-of-type { border-bottom: none; }
   section.alt { background: linear-gradient(180deg, var(--bg-alt), var(--bg)); }
@@ -201,7 +203,7 @@
   .nav-links {
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 26px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -329,6 +331,7 @@
     gap: 16px;
     flex-wrap: wrap;
   }
+  .btn.play svg { width: 15px; height: 15px; }
   .hero-scroll {
     position: absolute;
     bottom: 34px;
@@ -348,7 +351,34 @@
   }
   @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 
-  /* ---------- About ---------- */
+  /* ---------- Trailer ---------- */
+  .trailer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 24px;
+    margin-top: 46px;
+  }
+  .trailer-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .trailer-card video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    display: block;
+  }
+  .trailer-meta {
+    padding: 16px 18px;
+    border-top: 1px solid var(--border-soft);
+  }
+  .trailer-meta h4 { font-size: 16px; margin-bottom: 6px; }
+  .trailer-meta p { margin: 0; font-size: 13px; color: var(--text-dim); }
+  .trailer-meta .eyebrow { margin-bottom: 8px; }
+
+  /* ---------- About / Story ---------- */
   .about-grid {
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
@@ -422,16 +452,27 @@
     background: rgba(120, 214, 255, 0.05);
   }
 
-  .stat-readout { display: grid; gap: 14px; margin-top: 4px; }
-  .stat-row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    font-family: var(--font-mono);
-    font-size: 13px;
+  /* ---------- Chapters (Bölümler) ---------- */
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+    margin-top: 46px;
   }
-  .stat-row .k { color: var(--text-faint); letter-spacing: 0.06em; text-transform: uppercase; }
-  .stat-row .v { color: var(--accent); font-weight: 600; }
+  .chapter-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 22px 20px;
+  }
+  .chapter-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--accent-warm);
+  }
+  .chapter-card h4 { font-size: 17px; margin: 8px 0 10px; }
+  .chapter-card p { font-size: 13.5px; color: var(--text-dim); margin: 0; }
 
   /* ---------- Features ---------- */
   .feature-grid {
@@ -683,9 +724,18 @@
   .footer-inner a { color: var(--text-dim); }
   .footer-inner a:hover { color: var(--accent); }
 
-  /* ---------- Reveal ---------- */
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
-  .reveal.in { opacity: 1; transform: translateY(0); }
+  /* ---------- Reveal (3D scroll animation) ---------- */
+  .reveal {
+    opacity: 0;
+    transform: perspective(1000px) translateY(26px) rotateX(-8deg);
+    transform-origin: 50% 100%;
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.8,.2,1);
+  }
+  .reveal.in { opacity: 1; transform: perspective(1000px) translateY(0) rotateX(0deg); }
+  .reveal.tilt-left { transform-origin: 0% 100%; transform: perspective(900px) rotateY(14deg) translateX(-18px); }
+  .reveal.tilt-left.in { transform: perspective(900px) rotateY(0deg) translateX(0); }
+  .reveal.tilt-right { transform-origin: 100% 100%; transform: perspective(900px) rotateY(-14deg) translateX(18px); }
+  .reveal.tilt-right.in { transform: perspective(900px) rotateY(0deg) translateX(0); }
 
   @media (max-width: 1040px) {
     .sector-grid { grid-template-columns: repeat(3, 1fr); }
@@ -732,6 +782,35 @@
   }
   .system-strip b { color: var(--accent-warm); font-weight: 600; }
 
+  /* ---------- Companion turret overlay ---------- */
+  #companion-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 60;
+  }
+  .companion-hint {
+    position: fixed;
+    right: 26px;
+    bottom: 168px;
+    z-index: 61;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    background: rgba(6, 12, 18, 0.6);
+    border: 1px solid var(--border-soft);
+    padding: 6px 10px;
+    border-radius: 3px;
+    pointer-events: none;
+    opacity: 0.85;
+    transition: opacity 0.4s ease;
+  }
+  .companion-hint.hide { opacity: 0; }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after {
@@ -739,6 +818,11 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+    #companion-canvas, .companion-hint { display: none; }
+  }
+
+  @media (max-width: 760px) {
+    #companion-canvas, .companion-hint { display: none; }
   }
 
   @media (max-width: 420px) {
@@ -748,6 +832,9 @@
 </head>
 <body>
 
+<canvas id="companion-canvas" aria-hidden="true"></canvas>
+<div class="companion-hint" id="companion-hint">Nöbetçi ünite &middot; sayfaya tıkla</div>
+
 <nav class="nav">
   <div class="nav-inner">
     <a href="#top" class="logo">
@@ -756,12 +843,12 @@
     </a>
     <ul class="nav-links">
       <li><a href="#top">Ana Sayfa</a></li>
-      <li><a href="#about">Oyun</a></li>
-      <li><a href="#features">Sistemler</a></li>
-      <li><a href="#gallery">Görüntüler</a></li>
+      <li><a href="#trailer">Fragman</a></li>
+      <li><a href="#story">Hikaye</a></li>
+      <li><a href="#systems">Sistemler</a></li>
+      <li><a href="#gallery">Galeri</a></li>
       <li><a href="#sectors">Sektörler</a></li>
-      <li><a href="#roadmap">Yol Haritası</a></li>
-      <li><a href="#roadmap" class="nav-cta">Geliştirme</a></li>
+      <li><a href="#devlog" class="nav-cta">Gelişim Kaydı</a></li>
     </ul>
     <button class="nav-toggle" id="nav-toggle" aria-label="Menüyü aç">☰</button>
   </div>
@@ -777,59 +864,116 @@
     <p class="hero-motto">Yttrotantalite'yi onar. <span class="accent">Riski</span> seç, ödülü kazan.</p>
     <p class="hero-motto-en">Repair the Yttrotantalite. Choose the risk, earn the reward.</p>
     <div class="hero-actions">
-      <a href="#about" class="btn">Oyunu Keşfet</a>
-      <a href="#roadmap" class="btn ghost">Geliştirme Durumu</a>
+      <a href="#trailer" class="btn play">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Fragmanı İzle
+      </a>
+      <a href="#story" class="btn ghost">Oyunu Keşfet</a>
     </div>
     <div class="system-strip" aria-label="Öne çıkan sistemler">
       <span>QAOS <b>0—10</b></span>
       <span>Yörünge <b>Açık Dünya</b></span>
       <span>6 Dev Gemi</span>
-      <span>3D Takip Savaşları</span>
+      <span>3D Pursuit Muharebesi</span>
+      <span>Sinematik Fragman</span>
       <span>Zero-GC Havuzlar</span>
     </div>
   </div>
   <div class="hero-scroll">Kaydır<div class="chevron">▾</div></div>
 </header>
 
-<section id="about">
+<section id="trailer">
   <div class="container">
-    <span class="eyebrow reveal">Oyun Hakkında</span>
-    <h2 class="section-title reveal">Terk edilmiş bir dökümhanede <em>yeniden ateşlen</em></h2>
-    <div class="about-grid">
-      <div class="about-copy reveal">
-        <p>Yttrotantalite hiper-sürücüden çıktığı anda ana motorları parçalanır. Tersane gezegeninin yörüngesinde sürüklenen ana gemide uyanır; köprüyü geri alır, gerçek otomasyon ağıyla hangara güç taşır ve ilk keşif uçuşuna çıkarsın.</p>
-        <p>Beş sektör gemisi, tek ve kesintisiz bir <strong>3D yörünge haritasında</strong> ana geminin çevresine dağılmıştır. Açık enerji kalkanlı hangarlara fiziksel olarak yaklaş, içeri uç, 2D roguelike baskınını başlat ve ganimetini kaybetmeden geri çekilmek için hangara dön.</p>
-        <p>Q.E.D.Y.; yüksek tempolu <strong>twin-stick çatışmayı</strong>, oda tabanlı <strong>keşfi</strong>, üretim hatlarına dayalı <strong>otomasyonu</strong> ve momentumlu <strong>3D uzay uçuşunu</strong> tek bir döngüde birleştiriyor. .NET 8 ve Raylib-cs üzerinde, hazır bir oyun motoru olmadan geliştiriliyor.</p>
-        <div class="tech-badges" style="margin-top:28px;">
-          <span>.NET 8</span>
-          <span>Raylib-cs</span>
-          <span>Veri Odaklı İçerik (JSON)</span>
-          <span>2D Twin-Stick Combat</span>
-          <span>3D Serbest Uçuş</span>
-          <span>Otomasyon Simülasyonu</span>
-          <span>Sıfır-GC Havuzlama</span>
+    <span class="eyebrow reveal">Fragman</span>
+    <h2 class="section-title reveal">Motor içinden <em>gerçek</em> kayıt</h2>
+    <p class="section-lede reveal">Her iki video da motorun kendi deterministik export aracıyla (<code>--export-trailer-video</code>) üretildi — sahte pazarlama plakası yok; gerçek düşman AI'ı, dört silahlı loadout, dash, boss telegrafı ve otomasyon taretleri canlı simüle ediliyor.</p>
+    <div class="trailer-grid">
+      <div class="trailer-card reveal tilt-left">
+        <video controls preload="metadata" poster="assets/images/qedy/dogfight-flight.png">
+          <source src="assets/videos/qedy-gameplay-trailer.mp4" type="video/mp4">
+        </video>
+        <div class="trailer-meta">
+          <span class="eyebrow" style="font-size:11px;">Ana Kurgu</span>
+          <h4>Gameplay Trailer</h4>
+          <p>Yttrotantalite'den kalkış, orbital uçuş, sektör baskını ve Qaos takip filosunu tek akışta gösteren tam kurgu.</p>
         </div>
       </div>
-      <div class="reveal">
-        <div class="panel">
-          <div class="panel-head">Çekirdek Döngü</div>
-          <div class="panel-body" style="padding-top:8px;">
-            <ol class="loop-list">
-              <li><strong>Hazırlan</strong> — Yttrotantalite'de ekipmanını üret ve kuşan.</li>
-              <li><strong>Uç</strong> — yörüngede hedef gemiyi bul, asteroitlerden cevher çıkar.</li>
-              <li><strong>Sız</strong> — enerji kalkanlı hangardan sektöre giriş yap.</li>
-              <li><strong>Temizle</strong> — odaları, dalgaları ve Overseer'ı aş.</li>
-              <li><strong>Otomatikleştir</strong> — kaynakları bantlar ve makinelerle işle.</li>
-              <li><strong>Çıkar</strong> — ganimeti koru ya da Qaos'un peşine düşmesine hazır ol.</li>
-            </ol>
-          </div>
+      <div class="trailer-card reveal tilt-right">
+        <video controls preload="metadata" poster="assets/images/qedy/combat-room-cu.png">
+          <source src="assets/videos/qedy-gameplay-trailer-epic2d.mp4" type="video/mp4">
+        </video>
+        <div class="trailer-meta">
+          <span class="eyebrow" style="font-size:11px;">Alternatif Kurgu</span>
+          <h4>Epic 2D Cut</h4>
+          <p>2D twin-stick çatışmaya, boss karşılaşmalarına ve fabrika savunmasına ağırlık veren daha yoğun tempolu kurgu.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="features" class="alt">
+<section id="story" class="alt">
+  <div class="container">
+    <span class="eyebrow reveal">Oyun Hakkında</span>
+    <h2 class="section-title reveal">Terk edilmiş bir dökümhanede <em>yeniden ateşlen</em></h2>
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p>Yttrotantalite hiper-sürücüden çıktığı anda ana motorları parçalanır — gerçek zamanlı 3D açılış sinematiği bu felaketi ve ardından gelen blackout'u tek kesintisiz kamera akışında oynatır. Köprüsü karanlık ana gemide uyanırsın; onu geri almalı, gerçek bir otomasyon ağıyla hangara güç taşımalı ve ilk keşif uçuşuna çıkmalısın.</p>
+        <p>Beş sektör gemisi, tek ve kesintisiz bir <strong>3D yörünge haritasında</strong> Yttrotantalite'nin çevresine dağılmıştır. Her koşudan önce o sektörün <strong>Qaos</strong> seviyesini (0—10 risk/ödül kadranı) kendin ayarlarsın; açık enerji kalkanlı hangarlara fiziksel olarak yaklaş, içeri uç, 2D roguelike baskınını başlat ve ganimetini kaybetmeden geri çekilmek için Yttrotantalite'ye dön.</p>
+        <p>Q.E.D.Y.; yüksek tempolu <strong>twin-stick çatışmayı</strong>, oda tabanlı <strong>keşfi</strong>, ana gemide kurulan <strong>fiziksel otomasyonu</strong> ve momentumlu <strong>3D uzay uçuşunu</strong> tek bir döngüde birleştiriyor. .NET 8 ve Raylib-cs üzerinde, hazır bir oyun motoru olmadan geliştiriliyor.</p>
+        <div class="tech-badges" style="margin-top:28px;">
+          <span>.NET 8</span>
+          <span>Raylib-cs</span>
+          <span>Veri Odaklı İçerik (JSON)</span>
+          <span>2D Twin-Stick Combat</span>
+          <span>3D Serbest Uçuş</span>
+          <span>Fiziksel Otomasyon</span>
+          <span>Sıfır-GC Havuzlama</span>
+        </div>
+      </div>
+      <div class="reveal tilt-right">
+        <div class="panel">
+          <div class="panel-head">Çekirdek Döngü</div>
+          <div class="panel-body" style="padding-top:8px;">
+            <ol class="loop-list">
+              <li><strong>Hazırlan</strong> — Yttrotantalite'de ekipmanını üret, kuşan ve bir sektörün Qaos seviyesini seç.</li>
+              <li><strong>Uç</strong> — tek kesintisiz 3D orbital dünyada hedef sektör gemisine yönel, asteroit madenciliği yap.</li>
+              <li><strong>Sız</strong> — enerji kalkanlı hangardan sektöre giriş yap.</li>
+              <li><strong>Temizle</strong> — odaları, dalgaları ve sektörün Overseer'ını aş.</li>
+              <li><strong>Otomatikleştir</strong> — kaynakları Yttrotantalite'nin bantları ve makineleriyle işle.</li>
+              <li><strong>Çıkar</strong> — ganimeti koru ya da seçtiğin Qaos'un doğurduğu takip filosuyla yüzleş.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter-grid" style="margin-top:64px;">
+      <div class="chapter-card reveal">
+        <span class="chapter-num">BÖLÜM 1</span>
+        <h4>Uyanış</h4>
+        <p>Hyperdrive felaketi, Yttrotantalite'nin karanlık köprüsünde organik bir öğreticiyle ilk kablo hattının kurulması ve hangarın açılması.</p>
+      </div>
+      <div class="chapter-card reveal">
+        <span class="chapter-num">BÖLÜM 2</span>
+        <h4>Kuantum Genişlemesi</h4>
+        <p>Qaos risk kadranıyla dört sektör gemisine çıkarım koşuları; ana gemide kesintisiz arka plan üretimi.</p>
+      </div>
+      <div class="chapter-card reveal">
+        <span class="chapter-num">BÖLÜM 3</span>
+        <h4>Büyük Kuşatma</h4>
+        <p>Sektör Ti'nin düşüşüyle tetiklenen gezegensel alarm; Yttrotantalite'yi yok etmeye gelen yörünge filosuyla açık uzay muharebesi.</p>
+      </div>
+      <div class="chapter-card reveal">
+        <span class="chapter-num">BÖLÜM 4</span>
+        <h4>Yüzeye İniş</h4>
+        <p>Gezegen çekirdeğinin hacklenmesi, makro otomasyon ve kendi Dretnot'unu inşa edip bu sistemden çıkış bileti dökme.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="systems">
   <div class="container">
     <span class="eyebrow reveal">Sistemler</span>
     <h2 class="section-title reveal">Ne <em>çalışıyor</em>, şu an</h2>
@@ -838,12 +982,22 @@
       <div class="feature-card reveal">
         <span class="feature-tag">RİSK</span>
         <h4>Qaos Seviyesi</h4>
-        <p>Her sektör koşusunun şiddetini 0—10 arasında seç. Daha yüksek Qaos daha sert bir baskın ve çıkarışta Qaos × 2 kadar 3D takip gemisi demek.</p>
+        <p>Her sektör koşusunun şiddetini 0—10 arasında seç. Aynı formül hem Sektör Seç'teki önizlemeyi hem gerçek savaş ölçeklemesini üretir — düşman/boss gücü VE kaynak/nadir materyal/Kuantum Parça verimi birlikte artar.</p>
       </div>
       <div class="feature-card reveal">
         <span class="feature-tag">BOSS</span>
         <h4>5 Overseer, 5 Desen</h4>
         <p>Her sektörün kendi durum-makineli boss'u: telegraflı saldırılar, faz geçişleri ve ezberlenmesi gereken benzersiz kalıplar — Kaynakçı'dan Entropik Prime'a.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-tag">ANA GEMİ</span>
+        <h4>Yttrotantalite Hub'ı</h4>
+        <p>Otomasyon, Teknoloji Ağacı ve gemi onarımı artık sektörlerde değil, ana geminin kendi Bridge/Factory/Engineering/Hangar yerleşiminde — sektörler saf çıkarım zindanı.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-tag">EKONOMİ</span>
+        <h4>Fiziksel Kaynak Ağı</h4>
+        <p>Cevher, materyal, silah ve modüller aynı 3×4 fiziksel envanterde; mekik kargosu ayrı bir 3×4 grid olarak dock olunca açılır. Üretim önce çantanı, sonra gemideki depoları tüketir.</p>
       </div>
       <div class="feature-card reveal">
         <span class="feature-tag">ATMOSFER</span>
@@ -856,11 +1010,6 @@
         <p>Void çukurları oyuncu ve düşmanları merkeze çeker; menfezler dalgaları kademeli biçimde sahaya sürer. Dash yalnızca hız değil, hayatta kalma aracıdır.</p>
       </div>
       <div class="feature-card reveal">
-        <span class="feature-tag">FABRIKA</span>
-        <h4>Veri Odaklı Otomasyon</h4>
-        <p>Maden, bant, ayırıcı, birleştirici, üretici ve otonom taret — hepsi JSON tarifleriyle beslenen, saldırı altında hasar alabilen gerçek bir üretim ağı.</p>
-      </div>
-      <div class="feature-card reveal">
         <span class="feature-tag">UZAY</span>
         <h4>Kesintisiz Yörünge Dünyası</h4>
         <p>Tersane gezegeni, Yttrotantalite ve beş sektör gemisi aynı uzayda. Momentumlu quaternion uçuşu, hyper-cruise, fiziksel çarpışmalar ve yalnızca açık hangardan yanaşma.</p>
@@ -868,7 +1017,7 @@
       <div class="feature-card reveal">
         <span class="feature-tag">İLERLEME</span>
         <h4>Journal &amp; Kalıcı İlerleme</h4>
-        <p>Ana ve yan görevler sabit dizilerde izlenir; cevher, üretim ve sektör ilerlemesi kayda alınır. İlk Fe çıkarışı yeni sektör işaretlerini açar.</p>
+        <p>Ana ve yan görevler sabit dizilerde izlenir; Kuantum Gemi Parçaları koşudan bağımsız kalıcı gemi onarımına dönüşür. İlk Fe çıkarışı yeni sektör işaretlerini açar.</p>
       </div>
       <div class="feature-card reveal">
         <span class="feature-tag">MİMARİ</span>
@@ -883,13 +1032,18 @@
       <div class="feature-card reveal">
         <span class="feature-tag">TAKİP</span>
         <h4>3D Pursuit Encounter</h4>
-        <p>Sektörden ganimetle çıkışın sonucu yörüngede devam eder. Takip dronları momentum miraslı lazerlerle saldırır; güvenli liman ana geminin hangarıdır.</p>
+        <p>Sektörden ganimetle çıkışın sonucu yörüngede devam eder. Seçtiğin Qaos seviyesi kadar takip dronu momentum miraslı lazerlerle saldırır; güvenli liman ana geminin hangarıdır.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-tag">SİNEMATİK</span>
+        <h4>Deterministik Fragman Sistemi</h4>
+        <p>Sabit kamera planı kataloğu hem açılış sinematiğini hem bu sayfadaki fragmanları üretir — motorun kendi export aracıyla gerçek oynanıştan kayıt alınır, önceden render edilmiş sahte sahne yok.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="gallery">
+<section id="gallery" class="alt">
   <div class="container">
     <span class="eyebrow reveal">Görüntüler</span>
     <h2 class="section-title reveal">Oyun içi <em>gerçek kareler</em></h2>
@@ -917,19 +1071,19 @@
       </figure>
       <figure class="reveal">
         <img loading="lazy" src="assets/images/qedy/automation-factory.png" alt="Bantlar ve makinelerden oluşan otomasyon ağı">
-        <figcaption>Sektör Fe — otomasyon ağı</figcaption>
+        <figcaption>Yttrotantalite — otomasyon ağı</figcaption>
       </figure>
       <figure class="reveal">
         <img loading="lazy" src="assets/images/qedy/automation-raid.png" alt="Otomasyon hattı çevresinde çatışma">
-        <figcaption>Üs savunması — fabrikaya baskın</figcaption>
+        <figcaption>Fabrika savunması — otonom taret ateşi</figcaption>
       </figure>
       <figure class="reveal">
         <img loading="lazy" src="assets/images/qedy/ship-repair.png" alt="Yttrotantalite hangarında gemi onarımı">
-        <figcaption>Hangar — Gemi Onarımı (3/5 aşama)</figcaption>
+        <figcaption>Hangar — Gemi Onarımı (Kuantum Parça ile)</figcaption>
       </figure>
       <figure class="reveal">
         <img loading="lazy" src="assets/images/qedy/crafting-ui.png" alt="Retro-endüstriyel üretim terminali arayüzü">
-        <figcaption>Yeni arayüz — Üretim Terminali</figcaption>
+        <figcaption>Yttrotantalite — Üretim Terminali</figcaption>
       </figure>
       <figure class="reveal">
         <img loading="lazy" src="assets/images/qedy/hangar-liftoff.png" alt="Shuttle'ın enerji kalkanlı açık hangardan kalkışı">
@@ -945,11 +1099,11 @@
       </figure>
       <figure class="reveal">
         <img loading="lazy" src="assets/images/qedy/void-mining.png" alt="Parçalanabilir asteroitler ve cevher külçeleri">
-        <figcaption>Void — yıkılabilir asteroit ve mıknatıslı cevher</figcaption>
+        <figcaption>Asteroid alanı — yıkılabilir kaya ve mıknatıslı cevher</figcaption>
       </figure>
       <figure class="reveal">
         <img loading="lazy" src="assets/images/qedy/void-mining-loop.gif" alt="Asteroit parçalama ve cevher toplama">
-        <figcaption>Void — canlı asteroit madenciliği</figcaption>
+        <figcaption>Asteroid alanı — canlı madencilik</figcaption>
       </figure>
       <figure class="reveal">
         <img loading="lazy" src="assets/images/qedy/dogfight-flight.png" alt="Kokpit HUD'u ile serbest 3D yörünge uçuşu">
@@ -963,7 +1117,7 @@
   </div>
 </section>
 
-<section id="sectors" class="alt">
+<section id="sectors">
   <div class="container">
     <span class="eyebrow reveal">Yörünge</span>
     <h2 class="section-title reveal">5 temalı <em>sektör</em>, 5 Overseer</h2>
@@ -1001,70 +1155,54 @@
         <div class="sector-id">SEKTÖR TI</div>
         <h4>Kuru Havuz ve Ağır Montaj</h4>
         <div class="sector-material">Ham Titanyum</div>
-        <p>Erimiş metaller ve devasa portal vinçler — entropiyle hızlanan final tehdidi.</p>
+        <p>Erimiş metaller ve devasa portal vinçler — Qaos'la hızlanan final tehdidi.</p>
         <div class="sector-boss"><span>OVERSEER</span><b>Entropik Prime</b></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="roadmap">
+<section id="devlog" class="alt">
   <div class="container">
     <span class="eyebrow reveal">Durum</span>
-    <h2 class="section-title reveal">Geliştirme <em>durumu</em></h2>
+    <h2 class="section-title reveal">Gelişim <em>kaydı</em></h2>
     <p class="section-lede reveal">Aşağıdaki özet, oynanabilir sistemlerin güncel durumunu gösterir. Proje aktif geliştirme aşamasındadır.</p>
     <div class="roadmap">
       <div class="phase reveal">
-        <div class="phase-badge phase-done">FAZ 0</div>
-        <div class="phase-body"><h5>Teknik Başlangıç İskeleti</h5><p>.NET 8 + Raylib-cs kurulumu, temel game loop, hareket.</p></div>
+        <div class="phase-badge phase-done">TEMEL</div>
+        <div class="phase-body"><h5>Çekirdek Oyun Döngüsü</h5><p>.NET 8 + Raylib-cs kurulumu, sabit-tick otomasyon çalıştırıcısı, tam gamepad/klavye-fare desteği.</p></div>
       </div>
       <div class="phase reveal">
-        <div class="phase-badge phase-done">FAZ 1</div>
-        <div class="phase-body"><h5>Sağlam Oyun Çekirdeği</h5><p><code>Game</code> sınıfı, girdi anlık görüntüsü, sabit-tick çalıştırıcı, kamera.</p></div>
+        <div class="phase-badge phase-done">COMBAT</div>
+        <div class="phase-body"><h5>Twin-Stick Çatışma</h5><p>Silah/düşman/hasar/dash/upgrade döngüsü, düşman telegraf ışıkları ve isabet geri bildirimiyle tam çalışır durumda.</p></div>
       </div>
       <div class="phase reveal">
-        <div class="phase-badge phase-done">FAZ 2</div>
-        <div class="phase-body"><h5>Twin-Stick Combat</h5><p>Silah/düşman/hasar/dash/upgrade döngüsü, düşman telegraf ışıkları ve isabet geri bildirimiyle birlikte tam çalışır durumda.</p></div>
+        <div class="phase-badge phase-done">HUB</div>
+        <div class="phase-body"><h5>Yttrotantalite Ana Gemi</h5><p>Otomasyon/Teknoloji Ağacı/gemi onarımı ana gemiye taşındı; asimetrik Bridge/Factory/Engineering/Hangar yerleşimi ve organik uyanış öğreticisi tamam.</p></div>
       </div>
       <div class="phase reveal">
-        <div class="phase-badge phase-partial">FAZ 3</div>
-        <div class="phase-body"><h5>Oda Sistemi ve Keşif</h5><p>Maze üretimi, checkpoint ağı, minimap, void çukurları ve menfez-tabanlı dalga spawn'ı tamam.</p></div>
+        <div class="phase-badge phase-done">RİSK</div>
+        <div class="phase-body"><h5>Qaos Risk/Ödül Sistemi</h5><p>0—10 seviye kadranı, canlı önizleme, düşman/boss ölçekleme ve extraction-pursuit filosu tamam.</p></div>
       </div>
       <div class="phase reveal">
-        <div class="phase-badge phase-partial">FAZ 4</div>
-        <div class="phase-body"><h5>Otomasyon Temeli</h5><p>Maden/bant/depo/ayırıcı/birleştirici/üretici + Teknoloji Ağacı tamam; debug görünümü hâlâ bekliyor.</p></div>
+        <div class="phase-badge phase-done">UZAY</div>
+        <div class="phase-body"><h5>Tek Parça Orbital Açık Dünya</h5><p>Tersane gezegeni, Yttrotantalite ve beş sektör gemisi aynı 3D uzayda; asteroid madenciliği, istasyon hull çarpışması, VHS/CRT post-process tamam.</p></div>
       </div>
       <div class="phase reveal">
-        <div class="phase-badge phase-done">FAZ 5</div>
-        <div class="phase-body"><h5>Sistemlerin Birleşmesi</h5><p>Bina sağlığı, otomasyon hedefleri, taretler, Qaos katmanları ve beş Overseer karşılaşması aynı koşu ekonomisine bağlandı.</p></div>
+        <div class="phase-badge phase-partial">İÇERİK</div>
+        <div class="phase-body"><h5>Silahlar, Modüller ve Roguelike İlerleme</h5><p>Çekirdek (silah/modül/crafting/envanter) ve Gemi Onarımı meta-ilerlemesi tamam; nadirlik ve sinerji itemleri bekliyor.</p></div>
       </div>
       <div class="phase reveal">
-        <div class="phase-badge phase-partial">FAZ 6</div>
-        <div class="phase-body"><h5>Silahlar, Modüller ve Roguelike İlerleme</h5><p>Silah/modül/crafting/envanter çekirdeği tamam; Gemi Onarımı meta-ilerlemesi eklendi. Nadirlik ve sinerji etiketleri bekliyor.</p></div>
+        <div class="phase-badge phase-partial">SUNUM</div>
+        <div class="phase-body"><h5>Sinematik ve Fragman</h5><p>Gerçek zamanlı açılış sinematiği ve deterministik fragman export sistemi tamam; ara-sahne anlatımı ve bölüm geçiş sunumu bekliyor.</p></div>
       </div>
       <div class="phase reveal">
-        <div class="phase-badge phase-partial">FAZ 7</div>
-        <div class="phase-body"><h5>Oynanabilir Dikey Dilim</h5><p>Sinematik çöküş, Yttrotantalite içi organik eğitim, gerçek kablo bulmacası, hangar kalkışı ve ilk Fe görevi tek akışta oynanabilir.</p></div>
+        <div class="phase-badge phase-todo">KUŞATMA</div>
+        <div class="phase-body"><h5>Bölüm 3 — Büyük Kuşatma</h5><p>Açık uzay muharebe alt sistemi hazır; gezegensel alarm story-event'i ve kruvazör dalga yöneticisi henüz bağlı değil.</p></div>
       </div>
       <div class="phase reveal">
-        <div class="phase-badge phase-partial">FAZ 8</div>
-        <div class="phase-body"><h5>İçerik, Denge ve Yayına Hazırlık</h5><p>Journal, birleşik retro HUD, girdi cihazına göre Xbox/PlayStation/klavye ipuçları ve kayıt doğrulamaları eklendi; denge ve erişilebilirlik çalışmaları sürüyor.</p></div>
-      </div>
-      <div class="phase reveal">
-        <div class="phase-badge phase-done">FAZ 9</div>
-        <div class="phase-body"><h5>Bölüm 2 — Yörünge Açık Dünyası</h5><p>Tersane gezegeni, altı dev gemi, parçalanabilir asteroid kuşakları, ilerlemeye bağlı waypoint'ler ve enerji kalkanı içi yanaşma tamam.</p></div>
-      </div>
-      <div class="phase reveal">
-        <div class="phase-badge phase-done">FAZ 10</div>
-        <div class="phase-body"><h5>Bölüm 3 — Ağır Uçuş ve Takip</h5><p>Üçüncü şahıs kalkış, kokpit kamerası, hyper-cruise, çarpışma çözümü, Newtonian lazerler ve Qaos tabanlı sıfır-GC takip filoları tamam.</p></div>
-      </div>
-      <div class="phase reveal">
-        <div class="phase-badge phase-todo">FAZ 11</div>
+        <div class="phase-badge phase-todo">FİNAL</div>
         <div class="phase-body"><h5>Bölüm 4 — Yüzeye İniş ve Dretnot İnşası</h5><p>Henüz başlamadı.</p></div>
-      </div>
-      <div class="phase reveal">
-        <div class="phase-badge phase-todo">FAZ 12</div>
-        <div class="phase-body"><h5>Tam Sürüm İçerik, Denge ve Yayın</h5><p>Henüz başlamadı.</p></div>
       </div>
     </div>
   </div>
@@ -1113,6 +1251,7 @@
   <div class="lightbox-caption" id="lightbox-caption"></div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
   // Mobile nav toggle
   (function () {
@@ -1141,7 +1280,7 @@
     sections.forEach(function (section) { observer.observe(section); });
   })();
 
-  // Scroll reveal
+  // Scroll reveal (3D tilt-in)
   (function () {
     var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
     if (!('IntersectionObserver' in window)) {
@@ -1201,6 +1340,198 @@
       else if (event.key === 'ArrowLeft') show(currentIndex - 1);
       else if (event.key === 'ArrowRight') show(currentIndex + 1);
     });
+  })();
+
+  // ---------- Companion turret: fixed-corner 3D unit that fires at click point ----------
+  (function () {
+    if (typeof THREE === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(max-width: 760px)').matches) return;
+
+    var canvas = document.getElementById('companion-canvas');
+    var hint = document.getElementById('companion-hint');
+    var accent = 0x68eee1;
+    var accentWarm = 0xffcd52;
+
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    var scene = new THREE.Scene();
+    // Orthographic camera mapped 1:1 to CSS pixels, origin top-left, Y down (matches screen space).
+    var camera = new THREE.OrthographicCamera(0, window.innerWidth, 0, window.innerHeight, -1000, 1000);
+    camera.position.z = 500;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+    var key = new THREE.DirectionalLight(0xffffff, 0.9);
+    key.position.set(120, -200, 300);
+    scene.add(key);
+    var rim = new THREE.PointLight(accent, 1.1, 400);
+    rim.position.set(0, 0, 160);
+    scene.add(rim);
+
+    // --- Build the turret out of primitives (no external model needed) ---
+    var unit = new THREE.Group();
+
+    var baseMat = new THREE.MeshStandardMaterial({ color: 0x14202a, metalness: 0.4, roughness: 0.55 });
+    var hullMat = new THREE.MeshStandardMaterial({ color: 0x1c2f3a, metalness: 0.5, roughness: 0.4 });
+    var accentMat = new THREE.MeshStandardMaterial({ color: accent, emissive: accent, emissiveIntensity: 0.6, metalness: 0.2, roughness: 0.3 });
+    var barrelMat = new THREE.MeshStandardMaterial({ color: 0x0d1620, metalness: 0.7, roughness: 0.3 });
+
+    var base = new THREE.Mesh(new THREE.CylinderGeometry(34, 40, 14, 8), baseMat);
+    base.rotation.x = Math.PI / 2;
+    unit.add(base);
+
+    var pedestal = new THREE.Mesh(new THREE.CylinderGeometry(16, 20, 30, 8), hullMat);
+    pedestal.rotation.x = Math.PI / 2;
+    pedestal.position.z = 18;
+    unit.add(pedestal);
+
+    var eye = new THREE.Mesh(new THREE.RingGeometry(9, 12, 16), accentMat);
+    eye.position.z = 34;
+    unit.add(eye);
+
+    // Rotating turret head (aims at click point)
+    var head = new THREE.Group();
+    head.position.z = 30;
+    var hull = new THREE.Mesh(new THREE.BoxGeometry(30, 20, 20), hullMat);
+    head.add(hull);
+    var visor = new THREE.Mesh(new THREE.BoxGeometry(10, 6, 22), accentMat);
+    visor.position.set(0, 6, 4);
+    head.add(visor);
+
+    var barrelGeo = new THREE.CylinderGeometry(2.6, 2.6, 30, 8);
+    var barrelL = new THREE.Mesh(barrelGeo, barrelMat);
+    barrelL.rotation.x = Math.PI / 2;
+    barrelL.position.set(-7, -2, 24);
+    head.add(barrelL);
+    var barrelR = barrelL.clone();
+    barrelR.position.x = 7;
+    head.add(barrelR);
+
+    unit.add(head);
+    scene.add(unit);
+
+    var muzzles = [barrelL, barrelR];
+
+    // Laser bolts pool (zero-allocation-ish: fixed array, reused)
+    var MAX_BOLTS = 12;
+    var bolts = [];
+    var boltGeo = new THREE.CylinderGeometry(1.6, 1.6, 1, 6);
+    for (var i = 0; i < MAX_BOLTS; i++) {
+      var mat = new THREE.MeshBasicMaterial({ color: accentWarm, transparent: true, opacity: 0 });
+      var mesh = new THREE.Mesh(boltGeo, mat);
+      mesh.visible = false;
+      scene.add(mesh);
+      bolts.push({ mesh: mesh, life: 0, duration: 1 });
+    }
+
+    var impactGeo = new THREE.RingGeometry(1, 6, 16);
+    var impacts = [];
+    for (var j = 0; j < MAX_BOLTS; j++) {
+      var imat = new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0, side: THREE.DoubleSide });
+      var imesh = new THREE.Mesh(impactGeo, imat);
+      imesh.visible = false;
+      scene.add(imesh);
+      impacts.push({ mesh: imesh, life: 0, duration: 1 });
+    }
+
+    function unitPosition() {
+      return { x: window.innerWidth - 110, y: window.innerHeight - 130 };
+    }
+
+    function resize() {
+      var w = window.innerWidth, h = window.innerHeight;
+      renderer.setSize(w, h);
+      camera.right = w;
+      camera.bottom = h;
+      camera.updateProjectionMatrix();
+      var p = unitPosition();
+      unit.position.set(p.x, p.y, 0);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    var targetYaw = 0, currentYaw = 0;
+    var recoil = 0;
+
+    function aimAt(x, y) {
+      var p = unitPosition();
+      targetYaw = Math.atan2(x - p.x, 260);
+      targetYaw = Math.max(-1.15, Math.min(1.15, targetYaw));
+    }
+
+    function fireAt(x, y) {
+      hint.classList.add('hide');
+      var p = unitPosition();
+      aimAt(x, y);
+      recoil = 1;
+      for (var m = 0; m < muzzles.length; m++) {
+        var slot = null;
+        for (var b = 0; b < bolts.length; b++) { if (bolts[b].life <= 0) { slot = bolts[b]; break; } }
+        if (!slot) continue;
+        var muzzleWorld = new THREE.Vector3();
+        muzzles[m].getWorldPosition(muzzleWorld);
+        var dx = x - muzzleWorld.x, dy = y - muzzleWorld.y;
+        var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        slot.mesh.visible = true;
+        slot.mesh.material.opacity = 0.95;
+        slot.mesh.scale.set(1, dist, 1);
+        slot.mesh.position.set(muzzleWorld.x + dx / 2, muzzleWorld.y + dy / 2, muzzleWorld.z);
+        slot.mesh.rotation.z = Math.atan2(dy, dx) - Math.PI / 2;
+        slot.life = 1;
+        slot.duration = 0.16;
+      }
+      var islot = null;
+      for (var ii = 0; ii < impacts.length; ii++) { if (impacts[ii].life <= 0) { islot = impacts[ii]; break; } }
+      if (islot) {
+        islot.mesh.visible = true;
+        islot.mesh.material.opacity = 0.9;
+        islot.mesh.position.set(x, y, 0);
+        islot.mesh.scale.set(1, 1, 1);
+        islot.life = 1;
+        islot.duration = 0.4;
+      }
+    }
+
+    document.addEventListener('click', function (event) {
+      if (event.target.closest('a, button, .lightbox')) return;
+      fireAt(event.clientX, event.clientY);
+    });
+
+    var clock = new THREE.Clock();
+    function tick() {
+      var dt = Math.min(clock.getDelta(), 0.05);
+
+      currentYaw += (targetYaw - currentYaw) * Math.min(1, dt * 10);
+      head.rotation.y = currentYaw;
+      var idleBob = Math.sin(performance.now() * 0.0016) * 0.05;
+      unit.rotation.z = idleBob * 0.15;
+      head.position.z = 30 - recoil * 6;
+      recoil = Math.max(0, recoil - dt * 6);
+
+      for (var b = 0; b < bolts.length; b++) {
+        var bo = bolts[b];
+        if (bo.life > 0) {
+          bo.life -= dt / bo.duration;
+          bo.mesh.material.opacity = Math.max(0, bo.life) * 0.95;
+          if (bo.life <= 0) bo.mesh.visible = false;
+        }
+      }
+      for (var ii2 = 0; ii2 < impacts.length; ii2++) {
+        var im = impacts[ii2];
+        if (im.life > 0) {
+          im.life -= dt / im.duration;
+          var k = 1 - Math.max(0, im.life);
+          im.mesh.scale.set(1 + k * 5, 1 + k * 5, 1);
+          im.mesh.material.opacity = Math.max(0, im.life) * 0.9;
+          if (im.life <= 0) im.mesh.visible = false;
+        }
+      }
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(tick);
+    }
+    tick();
   })();
 </script>
 
