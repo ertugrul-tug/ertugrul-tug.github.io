@@ -1332,7 +1332,10 @@
     });
   })();
 
-  // ---------- Companion turret: fixed-corner 3D unit that fires at click point ----------
+  // ---------- Companion: fixed-corner 3D twin of our 2D four-armed engineer unit ----------
+  // Mirrors Player.cs (round body: outer teal disc, dark inner ring, bright core) and
+  // WeaponInventorySystem.DrawMountedArmAndWeapon (4 arms fanned at slotOffset -1.5..1.5,
+  // each a shoulder->elbow->hand two-segment arm that swings to face the aim direction).
   (function () {
     if (typeof THREE === 'undefined') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1340,75 +1343,96 @@
 
     var canvas = document.getElementById('companion-canvas');
     var hint = document.getElementById('companion-hint');
-    var accent = 0x68eee1;
-    var accentWarm = 0xffcd52;
+    var bodyColor = 0x2dc9dc;   // Player.cs BodyColor idle: rgb(45,201,220)
+    var ringColor = 0x114552;   // Player.cs inner ring: rgb(17,69,82)
+    var coreColor = 0x85faf4;   // Player.cs core dot: rgb(133,250,244)
+    var boltColor = 0x70efe5;   // WeaponInventorySystem unequipped-knuckle glow
 
     var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
     var scene = new THREE.Scene();
-    // Orthographic camera mapped 1:1 to CSS pixels, origin top-left, Y down (matches screen space).
+    // Orthographic camera mapped 1:1 to CSS pixels, origin top-left, Y down (matches screen space)
+    // and matches the game's own top-down camera framing.
     var camera = new THREE.OrthographicCamera(0, window.innerWidth, 0, window.innerHeight, -1000, 1000);
     camera.position.z = 500;
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-    var key = new THREE.DirectionalLight(0xffffff, 0.9);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+    var key = new THREE.DirectionalLight(0xffffff, 0.85);
     key.position.set(120, -200, 300);
     scene.add(key);
-    var rim = new THREE.PointLight(accent, 1.1, 400);
-    rim.position.set(0, 0, 160);
-    scene.add(rim);
 
-    // --- Build the turret out of primitives (no external model needed) ---
+    var SCALE = 3.2; // 2D gameplay units feel tiny on screen; blow the rig up for a readable corner mascot
     var unit = new THREE.Group();
 
-    var baseMat = new THREE.MeshStandardMaterial({ color: 0x14202a, metalness: 0.4, roughness: 0.55 });
-    var hullMat = new THREE.MeshStandardMaterial({ color: 0x1c2f3a, metalness: 0.5, roughness: 0.4 });
-    var accentMat = new THREE.MeshStandardMaterial({ color: accent, emissive: accent, emissiveIntensity: 0.6, metalness: 0.2, roughness: 0.3 });
-    var barrelMat = new THREE.MeshStandardMaterial({ color: 0x0d1620, metalness: 0.7, roughness: 0.3 });
+    // --- Body: outer disc / inner ring / bright core, same three-layer read as Player.Draw() ---
+    var outerMat = new THREE.MeshStandardMaterial({ color: bodyColor, metalness: 0.15, roughness: 0.45 });
+    var ringMat = new THREE.MeshStandardMaterial({ color: ringColor, metalness: 0.3, roughness: 0.5 });
+    var coreMat = new THREE.MeshStandardMaterial({ color: coreColor, emissive: coreColor, emissiveIntensity: 0.7, metalness: 0.1, roughness: 0.3 });
 
-    var base = new THREE.Mesh(new THREE.CylinderGeometry(34, 40, 14, 8), baseMat);
-    base.rotation.x = Math.PI / 2;
-    unit.add(base);
+    var outer = new THREE.Mesh(new THREE.CylinderGeometry(18 * SCALE, 18 * SCALE, 6, 24), outerMat);
+    outer.rotation.x = Math.PI / 2;
+    unit.add(outer);
+    var ring = new THREE.Mesh(new THREE.CylinderGeometry(8 * SCALE, 8 * SCALE, 6, 20), ringMat);
+    ring.rotation.x = Math.PI / 2;
+    ring.position.z = 4;
+    unit.add(ring);
+    var core = new THREE.Mesh(new THREE.CylinderGeometry(4 * SCALE, 4 * SCALE, 6, 16), coreMat);
+    core.rotation.x = Math.PI / 2;
+    core.position.z = 8;
+    unit.add(core);
 
-    var pedestal = new THREE.Mesh(new THREE.CylinderGeometry(16, 20, 30, 8), hullMat);
-    pedestal.rotation.x = Math.PI / 2;
-    pedestal.position.z = 18;
-    unit.add(pedestal);
-
-    var eye = new THREE.Mesh(new THREE.RingGeometry(9, 12, 16), accentMat);
-    eye.position.z = 34;
-    unit.add(eye);
-
-    // Rotating turret head (aims at click point)
-    var head = new THREE.Group();
-    head.position.z = 30;
-    var hull = new THREE.Mesh(new THREE.BoxGeometry(30, 20, 20), hullMat);
-    head.add(hull);
-    var visor = new THREE.Mesh(new THREE.BoxGeometry(10, 6, 22), accentMat);
-    visor.position.set(0, 6, 4);
-    head.add(visor);
-
-    var barrelGeo = new THREE.CylinderGeometry(2.6, 2.6, 30, 8);
-    var barrelL = new THREE.Mesh(barrelGeo, barrelMat);
-    barrelL.rotation.x = Math.PI / 2;
-    barrelL.position.set(-7, -2, 24);
-    head.add(barrelL);
-    var barrelR = barrelL.clone();
-    barrelR.position.x = 7;
-    head.add(barrelR);
-
-    unit.add(head);
     scene.add(unit);
 
-    var muzzles = [barrelL, barrelR];
+    // --- 4 arms: reused segment meshes reposition every frame (same trick as the bolts below) ---
+    var armMat = new THREE.MeshStandardMaterial({ color: bodyColor, metalness: 0.2, roughness: 0.4 });
+    var handMat = new THREE.MeshStandardMaterial({ color: 0x0b121d, metalness: 0.5, roughness: 0.4 });
+    var segGeo = new THREE.CylinderGeometry(3 * SCALE, 3 * SCALE, 1, 8);
+    var handGeo = new THREE.CylinderGeometry(4.5 * SCALE, 4.5 * SCALE, 6, 12);
 
-    // Laser bolts pool (zero-allocation-ish: fixed array, reused)
-    var MAX_BOLTS = 12;
+    var SLOTS = [-1.5, -0.5, 0.5, 1.5];
+    var arms = SLOTS.map(function (slotOffset) {
+      var upper = new THREE.Mesh(segGeo, armMat);
+      var lower = new THREE.Mesh(segGeo, armMat);
+      var hand = new THREE.Mesh(handGeo, handMat);
+      hand.rotation.x = Math.PI / 2;
+      scene.add(upper, lower, hand);
+      return { slotOffset: slotOffset, upper: upper, lower: lower, hand: hand };
+    });
+
+    function placeSegment(mesh, ax, ay, az, bx, by) {
+      var dx = bx - ax, dy = by - ay;
+      var len = Math.max(1, Math.hypot(dx, dy));
+      mesh.position.set((ax + bx) / 2, (ay + by) / 2, az);
+      mesh.scale.set(1, len, 1);
+      mesh.rotation.z = Math.atan2(dy, dx) - Math.PI / 2;
+    }
+
+    function layoutArms(ux, uy, aimX, aimY) {
+      var perpX = -aimY, perpY = aimX;
+      for (var i = 0; i < arms.length; i++) {
+        var arm = arms[i];
+        var so = arm.slotOffset;
+        var shoulderX = ux + perpX * so * 14 * SCALE - aimX * 3 * SCALE;
+        var shoulderY = uy + perpY * so * 14 * SCALE - aimY * 3 * SCALE;
+        var elbowX = ux + perpX * so * 19 * SCALE + aimX * 9 * SCALE;
+        var elbowY = uy + perpY * so * 19 * SCALE + aimY * 9 * SCALE;
+        var handX = ux + perpX * so * 19 * SCALE + aimX * 24 * SCALE;
+        var handY = uy + perpY * so * 19 * SCALE + aimY * 24 * SCALE;
+        placeSegment(arm.upper, shoulderX, shoulderY, 3, elbowX, elbowY);
+        placeSegment(arm.lower, elbowX, elbowY, 3, handX, handY);
+        arm.hand.position.set(handX, handY, 5);
+        arm.handX = handX;
+        arm.handY = handY;
+      }
+    }
+
+    // Laser bolts + impact rings pool (fixed arrays, reused — mirrors the game's pooled projectiles)
+    var MAX_BOLTS = 16;
     var bolts = [];
-    var boltGeo = new THREE.CylinderGeometry(1.6, 1.6, 1, 6);
+    var boltGeo = new THREE.CylinderGeometry(1.8, 1.8, 1, 6);
     for (var i = 0; i < MAX_BOLTS; i++) {
-      var mat = new THREE.MeshBasicMaterial({ color: accentWarm, transparent: true, opacity: 0 });
+      var mat = new THREE.MeshBasicMaterial({ color: boltColor, transparent: true, opacity: 0 });
       var mesh = new THREE.Mesh(boltGeo, mat);
       mesh.visible = false;
       scene.add(mesh);
@@ -1417,8 +1441,8 @@
 
     var impactGeo = new THREE.RingGeometry(1, 6, 16);
     var impacts = [];
-    for (var j = 0; j < MAX_BOLTS; j++) {
-      var imat = new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0, side: THREE.DoubleSide });
+    for (var j = 0; j < 4; j++) {
+      var imat = new THREE.MeshBasicMaterial({ color: coreColor, transparent: true, opacity: 0, side: THREE.DoubleSide });
       var imesh = new THREE.Mesh(impactGeo, imat);
       imesh.visible = false;
       scene.add(imesh);
@@ -1426,7 +1450,7 @@
     }
 
     function unitPosition() {
-      return { x: window.innerWidth - 110, y: window.innerHeight - 130 };
+      return { x: window.innerWidth - 130, y: window.innerHeight - 150 };
     }
 
     function resize() {
@@ -1441,35 +1465,36 @@
     window.addEventListener('resize', resize);
     resize();
 
-    var targetYaw = 0, currentYaw = 0;
+    // Smooth the aim as a unit vector (avoids angle wrap-around glitches near +-180deg)
+    var aimX = 1, aimY = 0, targetAimX = 1, targetAimY = 0;
     var recoil = 0;
 
     function aimAt(x, y) {
       var p = unitPosition();
-      targetYaw = Math.atan2(x - p.x, 260);
-      targetYaw = Math.max(-1.15, Math.min(1.15, targetYaw));
+      var dx = x - p.x, dy = y - p.y;
+      var len = Math.max(1, Math.hypot(dx, dy));
+      targetAimX = dx / len;
+      targetAimY = dy / len;
     }
 
     function fireAt(x, y) {
       hint.classList.add('hide');
-      var p = unitPosition();
       aimAt(x, y);
       recoil = 1;
-      for (var m = 0; m < muzzles.length; m++) {
+      for (var m = 0; m < arms.length; m++) {
         var slot = null;
         for (var b = 0; b < bolts.length; b++) { if (bolts[b].life <= 0) { slot = bolts[b]; break; } }
         if (!slot) continue;
-        var muzzleWorld = new THREE.Vector3();
-        muzzles[m].getWorldPosition(muzzleWorld);
-        var dx = x - muzzleWorld.x, dy = y - muzzleWorld.y;
+        var hx = arms[m].handX, hy = arms[m].handY;
+        var dx = x - hx, dy = y - hy;
         var dist = Math.sqrt(dx * dx + dy * dy) || 1;
         slot.mesh.visible = true;
         slot.mesh.material.opacity = 0.95;
         slot.mesh.scale.set(1, dist, 1);
-        slot.mesh.position.set(muzzleWorld.x + dx / 2, muzzleWorld.y + dy / 2, muzzleWorld.z);
+        slot.mesh.position.set(hx + dx / 2, hy + dy / 2, 6);
         slot.mesh.rotation.z = Math.atan2(dy, dx) - Math.PI / 2;
         slot.life = 1;
-        slot.duration = 0.16;
+        slot.duration = 0.14;
       }
       var islot = null;
       for (var ii = 0; ii < impacts.length; ii++) { if (impacts[ii].life <= 0) { islot = impacts[ii]; break; } }
@@ -1487,16 +1512,21 @@
       if (event.target.closest('a, button, .lightbox')) return;
       fireAt(event.clientX, event.clientY);
     });
+    document.addEventListener('mousemove', function (event) { aimAt(event.clientX, event.clientY); });
 
     var clock = new THREE.Clock();
     function tick() {
       var dt = Math.min(clock.getDelta(), 0.05);
 
-      currentYaw += (targetYaw - currentYaw) * Math.min(1, dt * 10);
-      head.rotation.y = currentYaw;
-      var idleBob = Math.sin(performance.now() * 0.0016) * 0.05;
-      unit.rotation.z = idleBob * 0.15;
-      head.position.z = 30 - recoil * 6;
+      aimX += (targetAimX - aimX) * Math.min(1, dt * 10);
+      aimY += (targetAimY - aimY) * Math.min(1, dt * 10);
+      var aimLen = Math.max(0.001, Math.hypot(aimX, aimY));
+
+      var p = unitPosition();
+      layoutArms(p.x, p.y, aimX / aimLen, aimY / aimLen);
+
+      var idleBob = Math.sin(performance.now() * 0.0016) * 1.5;
+      unit.position.z = idleBob - recoil * 4;
       recoil = Math.max(0, recoil - dt * 6);
 
       for (var b = 0; b < bolts.length; b++) {
