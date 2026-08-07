@@ -555,6 +555,39 @@
     border-top: 1px solid var(--border-soft);
   }
 
+  /* Galeri grupları: güncel yapı üstte, ilk yapı arşiv olarak altta korunur. */
+  .gallery-group {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 54px 0 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-soft);
+    font-size: clamp(17px, 1.9vw, 21px);
+  }
+  .gallery-group span {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .gallery-group .tag-now { color: var(--accent); }
+  .gallery-group-note {
+    margin: 12px 0 0;
+    max-width: 720px;
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+  .gallery-group + .gallery,
+  .gallery-group-note + .gallery { margin-top: 22px; }
+  /* Arşiv karelerini hafifçe kısıyoruz ama opaklığı FIGURE'a değil IMG'ye uyguluyoruz:
+     figure zaten .reveal'in opacity 0 -> 1 animasyonunu taşıyor, oraya ikinci bir opacity
+     kuralı koymak scroll animasyonuyla çakışıyordu. */
+  .gallery-archive img { opacity: 0.72; transition: transform 0.4s ease, opacity 0.3s ease; }
+  .gallery-archive figure:hover img { opacity: 1; }
+
   .lightbox {
     display: none;
     position: fixed;
@@ -868,10 +901,10 @@
 </nav>
 
 <header class="hero" id="top">
-  <img class="hero-bg" src="assets/images/qedy/combat-loop.gif" alt="">
+  <img class="hero-bg" src="assets/images/qedy/2026-08/combat-loop.gif" alt="">
   <div class="hero-scrim"></div>
   <div class="hero-inner">
-    <span class="hero-tag"><span class="dot"></span>SISTEMLER YENIDEN BASLATILIYOR</span>
+    <span class="hero-tag"><span class="dot"></span>SISTEMLER YENIDEN BASLATILIYOR &middot; v0.9.0.6 &middot; AGUSTOS 2026</span>
     <h1>Q.E.D.Y.</h1>
     <p class="hero-acronym">Qaos Expeditions &amp; Dispatch: Yttrotantalite</p>
     <p class="hero-motto">Yttrotantalite'yi onar. <span class="accent">Riski</span> seç, ödülü kazan.</p>
@@ -899,16 +932,26 @@
   <div class="container">
     <span class="eyebrow reveal">Fragman</span>
     <h2 class="section-title reveal">Motor içinden <em>gerçek</em> kayıt</h2>
-    <p class="section-lede reveal">Motorun kendi deterministik export aracıyla (<code>--export-trailer-video</code>) üretildi — sahte pazarlama plakası yok; gerçek düşman AI'ı, dört silahlı loadout, dash, boss telegrafı ve otomasyon taretleri canlı simüle ediliyor.</p>
+    <p class="section-lede reveal">Motorun kendi deterministik export aracıyla (<code>--export-trailer-video</code>) üretildi — sahte pazarlama plakası yok; gerçek düşman AI'ı, dört silahlı loadout, dash, boss telegrafı ve otomasyon taretleri canlı simüle ediliyor. Eski kurgu da arşiv olarak duruyor.</p>
     <div class="trailer-grid" style="grid-template-columns: minmax(0, 720px); justify-content: center;">
+      <div class="trailer-card reveal">
+        <video controls preload="metadata" poster="assets/images/qedy/2026-08/mothership-hangarbay-qa.png">
+          <source src="assets/videos/qedy-gameplay-trailer-2026-08.mp4" type="video/mp4">
+        </video>
+        <div class="trailer-meta">
+          <span class="eyebrow" style="font-size:11px;">Mixed 2D/3D Cut &middot; 1080p60 &middot; Ağustos 2026</span>
+          <h4>Gameplay Trailer — güncel yapı</h4>
+          <p>2D çatışma, açılış sinematiği ve yörünge uçuşunu tek kurguda birleştiren 75 saniyelik güncel fragman.</p>
+        </div>
+      </div>
       <div class="trailer-card reveal">
         <video controls preload="metadata" poster="assets/images/qedy/combat-room-cu.png">
           <source src="assets/videos/qedy-gameplay-trailer-epic2d.mp4" type="video/mp4">
         </video>
         <div class="trailer-meta">
-          <span class="eyebrow" style="font-size:11px;">Epic 2D Cut</span>
-          <h4>Gameplay Trailer</h4>
-          <p>2D twin-stick çatışmaya, boss karşılaşmalarına ve fabrika savunmasına ağırlık veren tam kurgu.</p>
+          <span class="eyebrow" style="font-size:11px;">Epic 2D Cut &middot; Arşiv &middot; Temmuz 2026</span>
+          <h4>Gameplay Trailer — ilk kurgu</h4>
+          <p>2D twin-stick çatışmaya, boss karşılaşmalarına ve fabrika savunmasına ağırlık veren ilk tam kurgu. Karşılaştırma için korunuyor.</p>
         </div>
       </div>
     </div>
@@ -1005,7 +1048,7 @@
       <div class="feature-card reveal">
         <span class="feature-tag">ATMOSFER</span>
         <h4>Dinamik 2D Işıklandırma</h4>
-        <p>Loş bir dökümhane ambiyansı üstünde oyuncu, mermi, bina ve neon kablo ışıkları — gerçek zamanlı, additive blend, sabit havuzlanmış ışık kuyruğu.</p>
+        <p>Loş bir dökümhane ambiyansı üstünde oyuncu, mermi, bina ve neon kablo ışıkları — gerçek zamanlı, additive blend, sabit havuzlanmış ışık kuyruğu. Ana geminin aydınlığı artık gücün kendisine bağlı: Elektrik Odası'nda hat kapanınca gemi gözle görülür biçimde ayağa kalkıyor.</p>
       </div>
       <div class="feature-card reveal">
         <span class="feature-tag">TEHLIKE</span>
@@ -1050,8 +1093,80 @@
   <div class="container">
     <span class="eyebrow reveal">Görüntüler</span>
     <h2 class="section-title reveal">Oyun içi <em>gerçek kareler</em></h2>
-    <p class="section-lede reveal">Motor içi 2D ve 3D sahnelerden alınmış geliştirme görüntüleri. Arayüz ve görsel efektler üretim boyunca yenilenmeye devam ediyor.</p>
+    <p class="section-lede reveal">Motor içi 2D ve 3D sahnelerden alınmış geliştirme görüntüleri — hepsi oyunun kendi yakalama araçlarıyla, gerçek oynanış sahnelerinden üretildi. Eski kareler bilerek silinmiyor: aşağıda önce güncel yapıyı, sonra ilk yapıyı yan yana görebilirsiniz.</p>
+
+    <h3 class="gallery-group reveal">Güncel yapı <span class="tag-now">· Ağustos 2026 · v0.9.0.6</span></h3>
+    <p class="gallery-group-note reveal">Ana geminin güç geri geldikten sonraki yeni aydınlatması, yeniden sıralanan uyanış öğreticisi ve menzil sonunda sönümlenen mermilerle güncel yapı.</p>
     <div class="gallery">
+      <figure class="reveal">
+        <img loading="lazy" src="assets/images/qedy/2026-08/mothership-controlroom-qa.png" alt="Ana gemi köprüsü, güç geri geldikten sonra aydınlanmış hâlde">
+        <figcaption>Ana gemi — Köprü, güç geri geldi</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img loading="lazy" src="assets/images/qedy/2026-08/mothership-hangarbay-qa.png" alt="Ana gemi hangarı, aydınlatılmış güverte">
+        <figcaption>Ana gemi — Hangar güvertesi</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img loading="lazy" src="assets/images/qedy/2026-08/mothership-electricalroom-qa.png" alt="Elektrik odası, güç dağıtım hattı">
+        <figcaption>Ana gemi — Elektrik Odası</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img loading="lazy" src="assets/images/qedy/2026-08/mothership-productionroom-qa.png" alt="Üretim odası, otomasyon hattı">
+        <figcaption>Ana gemi — Üretim Odası</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img loading="lazy" src="assets/images/qedy/2026-08/mothership-researchlab-qa.png" alt="Araştırma laboratuvarı">
+        <figcaption>Ana gemi — Araştırma Laboratuvarı</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img loading="lazy" src="assets/images/qedy/2026-08/mothership-damagecontrolbay-qa.png" alt="Hasar kontrol bölümü">
+        <figcaption>Ana gemi — Hasar Kontrol Bölümü</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img loading="lazy" src="assets/images/qedy/2026-08/awakening-security-qa.png" alt="Uyanış öğreticisinin ilk güvenlik dalgası">
+        <figcaption>Uyanış — yeni öğreticinin ilk adımı</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img loading="lazy" src="assets/images/qedy/2026-08/awakening-power-routing-qa.png" alt="Elektrik odasında kablo döşeme adımı">
+        <figcaption>Uyanış — gücü geri getirme adımı</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img loading="lazy" src="assets/images/qedy/2026-08/awakening-hangar-qa.png" alt="Güç geldikten sonra aydınlanan hangar ve kalkış istemi">
+        <figcaption>Uyanış — ışıklar geri geldi, kalkışa hazır</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img loading="lazy" src="assets/images/qedy/2026-08/combat-loop.gif" alt="Güncel yapıda boss telegrafı ve çatışma">
+        <figcaption>Sektör Fe — güncel çatışma döngüsü</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img loading="lazy" src="assets/images/qedy/2026-08/quad-weapon-loop.gif" alt="Dört silah yuvasıyla yoğun çatışma, sönümlenen mermiler">
+        <figcaption>Dört silah — mermiler menzil sonunda sönüyor</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img loading="lazy" src="assets/images/qedy/2026-08/entropic-prime.png" alt="Entropik Prime karşılaşması, güncel yapı">
+        <figcaption>Sektör Ti — Entropik Prime</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img loading="lazy" src="assets/images/qedy/2026-08/automation-factory.png" alt="Güncel otomasyon ağı">
+        <figcaption>Yttrotantalite — otomasyon ağı</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img loading="lazy" src="assets/images/qedy/2026-08/flight-loop.gif" alt="Kalkış ve yörünge uçuşu, güncel yapı">
+        <figcaption>Hangar → Yörünge — kalkış döngüsü</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img loading="lazy" src="assets/images/qedy/2026-08/void-mining-loop.gif" alt="Asteroit madenciliği, güncel yapı">
+        <figcaption>Asteroid alanı — canlı madencilik</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img loading="lazy" src="assets/images/qedy/2026-08/dogfight-flight.png" alt="Kokpit HUD'u ile 3D yörünge uçuşu">
+        <figcaption>Orbital World — kokpit uçuşu</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="gallery-group reveal">Arşiv <span>· ilk yapı · Temmuz 2026</span></h3>
+    <p class="gallery-group-note reveal">Bu kareler bilerek korunuyor — oyunun nereden nereye geldiği görülebilsin diye hiçbiri değiştirilmedi.</p>
+    <div class="gallery gallery-archive">
       <figure class="reveal">
         <img loading="lazy" src="assets/images/qedy/boss-encounter.png" alt="Kaynakçı Overseer ile twin-stick çatışma">
         <figcaption>Sektör Fe — Kaynakçı karşılaşması</figcaption>
@@ -1182,6 +1297,14 @@
       <div class="phase reveal">
         <div class="phase-badge phase-done">HUB</div>
         <div class="phase-body"><h5>Yttrotantalite Ana Gemi</h5><p>Otomasyon/Teknoloji Ağacı/gemi onarımı ana gemiye taşındı; asimetrik Bridge/Factory/Engineering/Hangar yerleşimi ve organik uyanış öğreticisi tamam.</p></div>
+      </div>
+      <div class="phase reveal">
+        <div class="phase-badge phase-done">ONBOARDING</div>
+        <div class="phase-body"><h5>Yeniden Kurgulanan Uyanış Öğreticisi</h5><p>Oyuncu artık elde silahsız uyanıyor: tek silah sırt çantasında bekliyor. Sıra hareket → çantayı aç ve kuşan → ateş et → dash → Almanak → odalar arası geçiş → inşa → kalkış olarak yeniden düzenlendi; her adım bir öncekinin üstüne biniyor.</p></div>
+      </div>
+      <div class="phase reveal">
+        <div class="phase-badge phase-done">IŞIK</div>
+        <div class="phase-body"><h5>Ana Gemide Gücün Geri Gelişi</h5><p>Elektrik Odası'nda kablolar bağlanınca gemi gerçekten aydınlanıyor: ortam ışığı artık öğreticinin bitişine değil güce bağlı ve oda paleti buna göre yeniden dengelendi — ölçülen parlaklık sıçraması 2.6 kat.</p></div>
       </div>
       <div class="phase reveal">
         <div class="phase-badge phase-done">RİSK</div>
