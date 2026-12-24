@@ -7,17 +7,10 @@ addEventListener('pointermove',e=>{const g=e.target.closest?.('.btn,.glass');if(
  const r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')},{passive:true});
 
 // Arka plan: uzay ve içinden ışık kırılan cam Q
-const cv=$('#sky'),gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'});
-const FS=`precision highp float;
+const cv=$('#sky'),gl=cv.getContext('webgl',{antialias:false,powerPreference:'high-performance'});
+const UNI=`precision highp float;
 uniform vec2 R;uniform float T,S,Z,P;uniform vec2 M,O;uniform sampler2D N;uniform vec3 A,B;
-mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
-mat3 Q;
-float map(vec3 p){p=Q*p;
- float ring=length(vec2(length(p.xy)-1.,p.z))-.33;
- vec3 a=vec3(.52,-.52,0.),b=vec3(1.18,-1.2,0.);vec3 pa=p-a,ba=b-a;
- float tail=length(pa-ba*clamp(dot(pa,ba)/dot(ba,ba),0.,1.))-.25;
- float h=clamp(.5+.5*(tail-ring)/.16,0.,1.);return mix(tail,ring,h)-.16*h*(1.-h);}
-vec3 nor(vec3 p){vec2 e=vec2(.002,-.002);return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
+`,LIT=`vec3 nor(vec3 p){vec2 e=vec2(.002,-.002);return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
 float box(vec3 d,vec3 l,float w){return smoothstep(w,1.,dot(d,normalize(l)));}
 // cam nesnenin içinde yansıyan stüdyo
 vec3 env(vec3 d){
@@ -46,7 +39,15 @@ vec3 sky(vec2 p){
  c+=vec3(.52,.16,.85)*ga*gb*(.35+.5*(la+lb));
  c+=mix(A,vec3(1.),.45)*pow(a.a,7.)*ga*(.12+.55*la)+mix(B,vec3(1.),.4)*pow(b.a,7.)*gb*(.08+.45*lb);
  return c*(1.-.72*dust)*mix(.6,1.,smoothstep(-.3,.9,p.x))*(R.x<R.y?.72:1.);} // yazı tarafı daha loş
-float edge;
+`;
+const FS=UNI+`mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+mat3 Q;
+float map(vec3 p){p=Q*p;
+ float ring=length(vec2(length(p.xy)-1.,p.z))-.33;
+ vec3 a=vec3(.52,-.52,0.),b=vec3(1.18,-1.2,0.);vec3 pa=p-a,ba=b-a;
+ float tail=length(pa-ba*clamp(dot(pa,ba)/dot(ba,ba),0.,1.))-.25;
+ float h=clamp(.5+.5*(tail-ring)/.16,0.,1.);return mix(tail,ring,h)-.16*h*(1.-h);}
+`+LIT+`float edge;
 vec3 shade(vec2 uv){
  edge=0.;
  vec3 col=sky(uv);
@@ -84,6 +85,42 @@ void main(){
  col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/160.;
  gl_FragColor=vec4(pow(max(col,0.),vec3(.82)),1.);
 }`;
+// Buton: aynı camdan yatık bir tüp. D: boyut, C: ekrandaki yeri, K: yarı yükseklik, V/Y: cam rengi, G: yoğunluk
+// E: kart için kenar kalınlığı ve köşe yarıçapı (0 ise buton), F: uzun kartlarda parça kaydırması
+const BS=UNI+`uniform vec2 D,C,E;uniform float K,G,F;uniform vec3 V,Y;
+float w,cap;
+float map(vec3 p){p.x=max(abs(p.x)-w,0.);return length(p)-1.;}
+`+LIT+`
+void main(){
+ vec2 px=gl_FragCoord.xy+vec2(0.,F)-D*.5,P=px*2./D.y,l=P,c;cap=1.;w=D.x/D.y-1.;
+ if(E.x>0.){ // kart: yalnız kenarı yuvarlak cam, ortası boş kalır
+  vec2 q=abs(px)-D*.5+E.y;float t=(E.y-length(max(q,0.))-min(max(q.x,q.y),0.))/E.x;
+  if(t>1.){gl_FragColor=vec4(0.);return;}
+  vec2 a=q.x>0.&&q.y>0.?normalize(q):q.x>q.y?vec2(1.,0.):vec2(0.,1.);
+  c=a*sign(px)*clamp(1.-t,0.,.995);l=c;w=0.;cap=.86*(1.-smoothstep(.35,1.,t));
+ }else{c=vec2(sign(l.x)*max(abs(l.x)-w,0.),l.y);c*=min(1.,.995/max(length(c),.001));}
+ vec3 n=vec3(c,sqrt(1.-dot(c,c))),rd=vec3(0.,0.,-1.),r=reflect(rd,n);
+ float f=.04+.96*pow(1.-n.z,4.);
+ vec3 i1=refract(rd,n,.72),q=vec3(l,n.z)-n*.02;float s=0.;
+ for(int i=0;i<24;i++){float k=-map(q+i1*s);if(k<.003)break;s+=max(k,.015);}
+ vec3 m=-nor(q+i1*s),v0=refract(i1,m,1.24),v1=refract(i1,m,1.32),v2=refract(i1,m,1.40),tir=reflect(i1,m);
+ if(dot(v0,v0)<.1)v0=tir;if(dot(v1,v1)<.1)v1=tir;if(dot(v2,v2)<.1)v2=tir;
+ vec3 o=vec3(M*.25,0.),g=vec3(env(v0+o).r,env(v1+o).g,env(v2+o).b);
+ vec2 u=C+P*K;
+ vec3 t=vec3(sky(u+v0.xy*.30).r,sky(u+v1.xy*.33).g,sky(u+v2.xy*.36).b);
+ g=mix(g*.55,t*1.7,.62)*exp(-s*vec3(.16,.08,.05));
+ vec3 k=mix(V,Y,smoothstep(-.7,.7,l.x/(w+1.)));k*=k;
+ g=g*mix(vec3(1.),k*2.2,G)+k*G*(.13+.75*pow(1.-n.z,1.3));
+ g*=1.-.35*smoothstep(.8,.1,abs(l.y)); // yazının arkası loş kalır
+ // tek ışık noktası ekranın sağ üstünde: her buton onu kendi yerinden yansıtır
+ vec2 b=normalize(vec2(1.1,1.3)+M*.3-u);float e=length(c),a=max(dot(c/max(e,.001),b),0.),z=max(dot(c/max(e,.001),-b),0.);
+ vec3 h=(e-vec3(.90,.865,.83))/.035;
+ vec3 col=mix(g,env(r+o),f)+exp(-h*h)*(.75*a*a*a+.35*z*z*z)+vec3(.8,.93,1.)*pow(e,14.)*(.10+.55*a*a+.25*z*z);
+ float x=E.x>0.?(px.x-b.x*D.x*.36)/(E.x*4.):(l.x-b.x*(w+.35))/.55,y=(l.y-.7)/.08;col+=exp(-x*x-y*y)*.7;if(E.x>0.)col*=1.45;
+ col=col/(1.+col*.42);
+ col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/160.;
+ gl_FragColor=vec4(pow(max(col,0.),vec3(.82))*cap,cap);
+}`;
 // Bulutsu gürültüsü: açılışta bir kez dokuya çizilir
 const NS=`precision highp float;
 float h(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -98,7 +135,7 @@ const make=(gl,fs)=>{const pr=gl.createProgram();
   if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(sh));return null}gl.attachShader(pr,sh)}
 gl.bindAttribLocation(pr,0,'p');gl.linkProgram(pr);return gl.getProgramParameter(pr,gl.LINK_STATUS)?pr:null};
 {
-const pr=gl&&make(gl,FS),np=pr&&make(gl,NS);
+const pr=gl&&make(gl,FS),np=pr&&make(gl,NS),bp=np&&make(gl,BS);
 if(!np)cv.remove(); // CSS arka planı devralır
 else{
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
@@ -110,6 +147,7 @@ else{
  const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,gl.getParameter(gl.TEXTURE_BINDING_2D),0);
  gl.viewport(0,0,1024,1024);gl.useProgram(np);gl.drawArrays(gl.TRIANGLES,0,3);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.useProgram(pr);
+ const X={};if(bp)for(const k of 'RTMABPDCKGVYEF')X[k]=gl.getUniformLocation(bp,k);
  const U={};for(const k of 'RTSZMOABP')U[k]=gl.getUniformLocation(pr,k);
  // Bölüm başına iki ışık rengi: [soğuk, sıcak]
  const mood=[['#top',[.16,.62,.95],[1,.36,.18]],['#qedy',[.1,.42,1],[.1,.78,.85]],['#projeler',[.12,.66,.78],[1,.42,.26]],['#deneyim',[.12,.48,.95],[.1,.72,.7]],['#topluluk',[.14,.6,.9],[1,.38,.3]],['#yetkinlik',[.2,.5,.95],[1,.62,.3]],['#trailer',[.1,.42,1],[.1,.78,.85]],['#story',[.2,.45,.95],[1,.36,.18]],['#systems',[.12,.66,.78],[1,.5,.3]],['#sectors',[.16,.5,1],[1,.42,.2]],['#gallery',[.1,.55,.85],[.12,.7,.65]],['#devlog',[.2,.5,.95],[1,.6,.3]],['#iletisim',[.2,.68,1],[1,.34,.24]]]
@@ -118,6 +156,24 @@ else{
  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=1-e.clientY/innerHeight*2},{passive:true});
  const size=()=>{const k=Math.min(devicePixelRatio||1,1.5)*q;cv.width=Math.round(innerWidth*k);cv.height=Math.round(cv.clientHeight*k);gl.viewport(0,0,cv.width,cv.height)};
  const ease=x=>x*x*(3-2*x);
+ // Buton ve kart camları aynı tuvalde çizilip kendi tuvallerine kopyalanır, sonra gökyüzü üstüne yazar
+ const parts=[document.getElementsByClassName('btn'),document.getElementsByClassName('glass')],own=new WeakMap();let odd=0;
+ const rgb=v=>v.trim().split(/\s+/).map(x=>x/255);
+ const glass=(t,p)=>{
+  gl.useProgram(bp);const W=innerWidth,H=cv.clientHeight;
+  gl.uniform2f(X.R,W,H);gl.uniform1f(X.T,t);gl.uniform1f(X.P,p);gl.uniform2f(X.M,mx,my);gl.uniform3fv(X.A,A);gl.uniform3fv(X.B,B);
+  for(const [card,list] of parts.entries())for(const b of list){
+   const r=b.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)continue;
+   let c=own.get(b);if(!c){c=document.createElement('canvas');c.className='lens';c.setAttribute('aria-hidden','true');b.append(c);own.set(b,c=c.getContext('2d'))}
+   const d=Math.min(devicePixelRatio||1,card?1.5:2,cv.width/b.offsetWidth),w=Math.round(b.offsetWidth*d),h=Math.round(b.offsetHeight*d),s=getComputedStyle(b);
+   if(c.canvas.width!==w||c.canvas.height!==h){c.canvas.width=w;c.canvas.height=h}
+   gl.uniform2f(X.D,w,h);gl.uniform2f(X.C,(r.left+r.right-W)/H,(H-r.top-r.bottom)/H);gl.uniform1f(X.K,r.height/H);
+   if(card){gl.uniform2f(X.E,parseFloat(s.getPropertyValue('--e'))*d,Math.min(parseFloat(s.borderTopLeftRadius)*d,h/2));gl.uniform1f(X.G,0)}
+   else{gl.uniform2f(X.E,0,0);gl.uniform3fv(X.V,rgb(s.getPropertyValue('--t')));gl.uniform3fv(X.Y,rgb(s.getPropertyValue('--t2')));gl.uniform1f(X.G,+s.getPropertyValue('--a'))}
+   c.clearRect(0,0,w,h);
+   for(let y=0;y<h;y+=cv.height){const n=Math.min(cv.height,h-y);gl.viewport(0,0,w,n);gl.uniform1f(X.F,h-y-n);gl.drawArrays(gl.TRIANGLES,0,3);c.drawImage(cv,0,cv.height-n,w,n,0,y,w,n)}}
+  gl.viewport(0,0,cv.width,cv.height);gl.useProgram(pr)};
+ if(bp)document.documentElement.classList.add('cam');
  const draw=now=>{
   // kaydırma yumuşatılarak izlenir; vh tuvalden okunur ki telefonda adres çubuğu gizlenince değişmesin
   const vh=cv.clientHeight,max=Math.max(1,document.documentElement.scrollHeight-innerHeight),f=still.matches||!sm?1:1-Math.exp(-(now-last)/110);
@@ -129,6 +185,7 @@ else{
   const k=still.matches?1:.05;for(let i=0;i<3;i++){A[i]+=(m[1][i]-A[i])*k;B[i]+=(m[2][i]-B[i])*k}
   mx+=(tx-mx)*.05;my+=(ty-my)*.05;
   const asp=innerWidth/vh,tall=asp<.9,go=ease(s)*(1-end);
+  if(bp&&(odd^=1)|still.matches)glass(still.matches?2:now/1000,still.matches?0:y/vh);
   // Q açılışta sağda, projelerde kenara çekilir, sonda geri gelir
   const x0=tall?0:asp*.47,y0=tall?.34:.16,z0=tall?asp*.92:.98;
   gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,still.matches?2:now/1000);gl.uniform1f(U.S,ya);
@@ -142,8 +199,8 @@ else{
  let sw=innerWidth,sh=cv.clientHeight;addEventListener('resize',()=>{if(innerWidth===sw&&cv.clientHeight===sh)return;sw=innerWidth;sh=cv.clientHeight;size();draw(still.matches?0:performance.now())});
  addEventListener('scroll',()=>{if(still.matches)draw(0)},{passive:true});
  document.addEventListener('visibilitychange',run);still.addEventListener('change',run);
- cv.addEventListener('webglcontextlost',()=>{cancelAnimationFrame(id);cv.remove()});
- size();run();
+ cv.addEventListener('webglcontextlost',()=>{cancelAnimationFrame(id);cv.remove();document.documentElement.classList.remove('cam')});
+ size();run();for(const k of ['load','click'])addEventListener(k,()=>{if(still.matches)requestAnimationFrame(()=>draw(0))}); // hareket azaltılmışsa yalnız gerektiğinde çizilir
 }
 }
 
