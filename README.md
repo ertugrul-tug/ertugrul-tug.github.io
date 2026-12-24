@@ -1,6 +1,8 @@
-# Q.E.D.Y. Website
+# Ertuğrul Tuğ: kişisel site
 
-Q.E.D.Y. için hazırlanan resmi tanıtım ve geliştirme günlüğü sitesi.
+Portföy ve proje vitrini. Tek dosya: `index.html`, görselleri `assets/portfolio/` altında. Derleme adımı yok.
+
+Yeni proje eklemek için `index.html` içindeki `projects` listesine bir satır ekleyin.
 
 ## Yerel önizleme
 
@@ -14,14 +16,22 @@ Ardından `http://localhost:8080` adresine gidin.
 
 ## Yayın
 
-Site GitHub Pages tarafından `main` dalından yayınlanır. Ana sayfa `index.html`, görsel dosyaları `assets/` altındadır. `old.html` önceki tasarımın arşividir ve değiştirilmemelidir.
+Site GitHub Pages tarafından `main` dalından yayınlanır.
+
+## Arşiv
+
+Eski ana sayfalar silinmez ve değiştirilmez:
+
+- `qedy.html`: Q.E.D.Y. tanıtım ve geliştirme günlüğü sitesi (Aralık 2026'ya kadar ana sayfa)
+- `old.html`: Qedy Studios sitesi (2023)
+
+İkisi de `assets/` altındaki eski dosyaları kullanır, bu dosyaları silmeyin.
 
 ## İçerik ilkeleri
 
-- Oynanış özellikleri mevcut build ile eşleşmelidir.
-- Özel oyun deposuna kaynak kodu bağlantısı verilmemelidir.
-- Galeri görsellerinde açıklayıcı `alt` metni kullanılmalıdır.
-- Hareketli arayüzler `prefers-reduced-motion` tercihini gözetmelidir.
+- Özel depolara bağlantı verilmez.
+- Görsellerde açıklayıcı `alt` metni kullanılır.
+- Hareketli arayüzler `prefers-reduced-motion` tercihini gözetir.
 
 ## Galeri arşivi
 
@@ -30,7 +40,7 @@ Galeri, tarihli klasörlere bölünmüştür: `assets/images/qedy/` ilk yapını
 
 **Eski kareler silinmez veya üzerine yazılmaz.** Amaç oyunun ilerleyişini
 görünür kılmak: yeni bir tur görsel eklerken `assets/images/qedy/<yyyy-aa>/`
-altında yeni bir klasör açın ve `index.html`'deki galeriye yeni bir "Güncel yapı"
+altında yeni bir klasör açın ve `qedy.html`'deki galeriye yeni bir "Güncel yapı"
 grubu ekleyip bir öncekini arşiv grubuna indirin. Görseller oyunun kendi yakalama
 araçlarıyla üretilir (`--capture-marketing-screenshots`, `--capture-mothership-qa`,
 `--capture-awakening-qa`, `--export-trailer-video`).
