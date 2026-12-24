@@ -6,10 +6,10 @@ const still=matchMedia('(prefers-reduced-motion:reduce)');
 addEventListener('pointermove',e=>{const g=e.target.closest?.('.btn,.glass');if(!g)return;
  const r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')},{passive:true});
 
-// Arka plan: ışık alanı ve içinden ışık kırılan cam Q
+// Arka plan: uzay ve içinden ışık kırılan cam Q
 const cv=$('#sky'),gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'});
 const FS=`precision highp float;
-uniform vec2 R;uniform float T,S,Z;uniform vec2 M,O;uniform vec3 A,B;
+uniform vec2 R;uniform float T,S,Z,P;uniform vec2 M,O;uniform sampler2D N;uniform vec3 A,B;
 mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 mat3 Q;
 float map(vec3 p){p=Q*p;
@@ -27,17 +27,30 @@ vec3 env(vec3 d){
  c+=vec3(1.,.98,.95)*3.*box(d,vec3(-.35,.9,.5),.86);
  c+=vec3(.8,.95,1.)*.8*smoothstep(.07,.0,abs(d.y+.18*sin(d.x*3.+T*.25)-.12));
  return c;}
+vec3 h3(vec2 p){vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));q+=dot(q,q.yxz+33.33);return fract((q.xxy+q.yzz)*q.zyx);}
+// n: sıklık, r: yarıçap (piksel), k: görünen oran, v: kaydırma hızı
+vec3 stars(vec2 p,float n,float r,float k,float v){
+ p.y-=P*v;p+=M*v*.12;vec2 g=p*n,i=floor(g);vec3 h=h3(i+n);if(h.z>k)return vec3(0.);
+ vec2 d=(fract(g)-.2-.6*h.xy)/n*R.y*.5;float w=h.z/k,l=dot(d,d)/(r*r);
+ float s=exp(-l)+.06*exp(-l*.05)*step(1.3,r);
+ s+=step(1.6,r)*.5*(exp(-abs(d.x)*2.-abs(d.y)*.22)+exp(-abs(d.y)*2.-abs(d.x)*.22));
+ return mix(vec3(.62,.8,1.),vec3(1.,.8,.62),h.x)*s*(.35+.65*w*w)*(.8+.2*sin(T*(.6+h.y*1.8)+h.x*40.));}
 vec3 sky(vec2 p){
- vec2 q=p+.18*vec2(sin(p.y*1.7+T*.13),cos(p.x*1.4-T*.11));
- vec3 c=vec3(.012,.032,.052);
- c+=A*.62*exp(-1.5*dot(q-vec2(1.05,.62),q-vec2(1.05,.62)));
- c+=B*.60*exp(-1.9*dot(q-vec2(-1.15,-.95),q-vec2(-1.15,-.95)));
- c+=mix(A,B,.5)*.16*exp(-6.*pow(q.y+.35*q.x+.12*sin(q.x*2.2+T*.2),2.));
- return c;}
+ vec2 w=vec2(p.x,p.y-P*.1)*.17+M*.004+vec2(T*.0011,.31);
+ vec4 a=texture2D(N,w),b=texture2D(N,w*2.3+vec2(.37-T*.0016,.11));
+ float ga=smoothstep(.40,.74,a.r*.78+b.r*.22),gb=smoothstep(.42,.74,a.g*.78+b.g*.22),dust=smoothstep(.44,.68,a.b*.7+b.b*.3);
+ float la=exp(-.75*dot(p-vec2(1.05,.5),p-vec2(1.05,.5))),lb=exp(-.95*dot(p-vec2(-1.2,-.9),p-vec2(-1.2,-.9)));
+ vec3 c=vec3(.007,.013,.028);
+ c+=A*ga*(.16+1.05*la);
+ c+=B*gb*(.10+1.05*lb);
+ c+=vec3(.52,.16,.85)*ga*gb*(.35+.5*(la+lb));
+ c+=mix(A,vec3(1.),.45)*pow(a.a,7.)*ga*(.12+.55*la)+mix(B,vec3(1.),.4)*pow(b.a,7.)*gb*(.08+.45*lb);
+ return c*(1.-.72*dust)*mix(.6,1.,smoothstep(-.3,.9,p.x))*(R.x<R.y?.72:1.);} // yazı tarafı daha loş
 float edge;
 vec3 shade(vec2 uv){
  edge=0.;
  vec3 col=sky(uv);
+ col+=stars(uv,34.,.75,.5,.12)*.55+stars(uv,15.,1.05,.42,.22)*.9+stars(uv,4.2,1.9,.3,.36);
  vec3 ro=vec3(0.,0.,6.),rd=normalize(vec3((uv-O)/Z,-3.));
  float b=dot(ro,rd),h=b*b-dot(ro,ro)+4.2;
  if(h>0.){
@@ -56,7 +69,7 @@ vec3 shade(vec2 uv){
    vec3 v0=refract(i1,m,1.26),v1=refract(i1,m,1.32),v2=refract(i1,m,1.38),tir=reflect(i1,m);
    if(dot(v0,v0)<.1)v0=tir;if(dot(v1,v1)<.1)v1=tir;if(dot(v2,v2)<.1)v2=tir;
    vec3 g=vec3(env(v0).r,env(v1).g,env(v2).b);
-   vec3 thru=sky(uv+v1.xy*.55);
+   vec3 thru=sky(uv+v1.xy*.55)*1.25;
    g=mix(g,thru*1.5,.35)*exp(-s*vec3(.30,.12,.07));
    vec3 lit=mix(g,env(r),f)+pow(max(dot(r,normalize(vec3(-.35,.8,.55))),0.),90.)*1.6;
    col=lit;
@@ -71,22 +84,36 @@ void main(){
  col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/160.;
  gl_FragColor=vec4(pow(max(col,0.),vec3(.82)),1.);
 }`;
+// Bulutsu gürültüsü: açılışta bir kez dokuya çizilir
+const NS=`precision highp float;
+float h(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+// k: tekrar aralığı, doku kenarda dikişsiz birleşsin diye
+float n(vec2 p,float k){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(mod(i,k)),h(mod(i+vec2(1,0),k)),f.x),mix(h(mod(i+vec2(0,1),k)),h(mod(i+1.,k)),f.x),f.y);}
+float fbm(vec2 p,float k){float a=.5,s=0.;p=p*k;for(int i=0;i<7;i++){s+=a*n(p,k);p=p*2.+3.3;k*=2.;a*=.5;}return s;}
+void main(){vec2 p=gl_FragCoord.xy/1024.,w=vec2(fbm(p,7.),fbm(p+vec2(.52,.13),7.))*.37;
+ gl_FragColor=vec4(fbm(p+w,7.),fbm(p+.61+w.yx,6.),fbm(p+.27+.8*w,10.),1.-abs(2.*fbm(p+.41+w,9.)-1.));}`;
 const make=(gl,fs)=>{const pr=gl.createProgram();
  for(const [k,s] of [[gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'],[gl.FRAGMENT_SHADER,fs]]){
   const sh=gl.createShader(k);gl.shaderSource(sh,s);gl.compileShader(sh);
   if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(sh));return null}gl.attachShader(pr,sh)}
 gl.bindAttribLocation(pr,0,'p');gl.linkProgram(pr);return gl.getProgramParameter(pr,gl.LINK_STATUS)?pr:null};
 {
-const pr=gl&&make(gl,FS);
-if(!pr)cv.remove(); // CSS arka planı devralır
+const pr=gl&&make(gl,FS),np=pr&&make(gl,NS);
+if(!np)cv.remove(); // CSS arka planı devralır
 else{
- gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
- const U={};for(const k of 'RTSZMOAB')U[k]=gl.getUniformLocation(pr,k);
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1024,1024,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+ for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.REPEAT);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+ const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
+ gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,gl.getParameter(gl.TEXTURE_BINDING_2D),0);
+ gl.viewport(0,0,1024,1024);gl.useProgram(np);gl.drawArrays(gl.TRIANGLES,0,3);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.useProgram(pr);
+ const U={};for(const k of 'RTSZMOABP')U[k]=gl.getUniformLocation(pr,k);
  // Bölüm başına iki ışık rengi: [soğuk, sıcak]
  const mood=[['#top',[.16,.62,.95],[1,.36,.18]],['#qedy',[.1,.42,1],[.1,.78,.85]],['#projeler',[.12,.66,.78],[1,.42,.26]],['#deneyim',[.12,.48,.95],[.1,.72,.7]],['#topluluk',[.14,.6,.9],[1,.38,.3]],['#yetkinlik',[.2,.5,.95],[1,.62,.3]],['#trailer',[.1,.42,1],[.1,.78,.85]],['#story',[.2,.45,.95],[1,.36,.18]],['#systems',[.12,.66,.78],[1,.5,.3]],['#sectors',[.16,.5,1],[1,.42,.2]],['#gallery',[.1,.55,.85],[.12,.7,.65]],['#devlog',[.2,.5,.95],[1,.6,.3]],['#iletisim',[.2,.68,1],[1,.34,.24]]]
-  .map(([s,a,b])=>[$(s),a,b]).filter(m=>m[0]);
+  .map(([s,a,b])=>[$(s+':not(dialog)'),a,b]).filter(m=>m[0]);
  let A=[...mood[0][1]],B=[...mood[0][2]],mx=0,my=0,tx=0,ty=0,q=1,slow=0,last=0,id=0;
  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=1-e.clientY/innerHeight*2},{passive:true});
  const size=()=>{const k=Math.min(devicePixelRatio||1,1.5)*q;cv.width=Math.round(innerWidth*k);cv.height=Math.round(cv.clientHeight*k);gl.viewport(0,0,cv.width,cv.height)};
@@ -100,7 +127,7 @@ else{
   // Q açılışta sağda, projelerde kenara çekilir, sonda geri gelir
   const x0=tall?0:asp*.47,y0=tall?.34:.16,z0=tall?asp*.92:.98;
   gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,still.matches?2:now/1000);gl.uniform1f(U.S,still.matches?0:y/vh*.35*(1-end));
-  gl.uniform1f(U.Z,z0*(1+go*.25));gl.uniform2f(U.M,mx,my);gl.uniform2f(U.O,x0+go*asp*(tall?1.15:.62),y0+go*.1);
+  gl.uniform1f(U.P,still.matches?0:y/vh);gl.uniform1f(U.Z,z0*(1+go*.25));gl.uniform2f(U.M,mx,my);gl.uniform2f(U.O,x0+go*asp*(tall?1.15:.62),y0+go*.1);
   gl.uniform3fv(U.A,A);gl.uniform3fv(U.B,B);gl.drawArrays(gl.TRIANGLES,0,3)};
  const tick=now=>{id=requestAnimationFrame(tick);
   const dt=now-last;if(scrollY>innerHeight&&dt<30)return; // açılıştan sonra 30 fps yeter
