@@ -33,7 +33,7 @@
   <h1>Q.E.D.Y.</h1>
   <div class="row">
     <p>Kendi motorumuzla yazdığımız ilk oyun. 2D çatışma, fabrika otomasyonu ve 3D uzay uçuşu tek dünyada. Artık geliştirilmiyor, burada arşiv olarak duruyor.</p>
-    <div class="cta"><a class="btn solid" href="#trailer">Fragmanı izle</a><a class="btn glass" href="index.html#qedy">Yeni oyuna geç</a></div>
+    <div class="cta"><a class="btn solid" href="#trailer">Fragmanı izle</a><a class="btn" href="index.html#qedy">Yeni oyuna geç</a></div>
   </div>
 </header>
 
@@ -159,7 +159,7 @@
 <section id="iletisim" class="wrap end">
   <h2>Hikâye devam ediyor.</h2>
   <p class="lead">Q.E.D.Y. şimdi Unreal Engine 5 ile sıfırdan geliştiriliyor.</p>
-  <div class="links"><a class="btn solid" href="index.html#qedy">Yeni Q.E.D.Y.</a><a class="btn glass" href="index.html">Ana sayfa</a></div>
+  <div class="links"><a class="btn solid" href="index.html#qedy">Yeni Q.E.D.Y.</a><a class="btn" href="index.html">Ana sayfa</a></div>
 </section>
 </main>
 <footer class="wrap">© 2026 Qedy Studios</footer>
@@ -173,12 +173,6 @@
 <script src="assets/portfolio/site.js"></script>
 <script>
 {
-const all=[...document.querySelectorAll('.shots button')],box=$('#kutu');let at=0;
-const show=i=>{at=(i+all.length)%all.length;const m=all[at].querySelector('img');$('#buyuk').src=m.src;$('#buyuk').alt=m.alt;$('#yazi').textContent=all[at].dataset.cap};
-all.forEach((b,i)=>b.onclick=()=>{show(i);box.showModal()});
-$('#geri').onclick=()=>show(at-1);$('#ileri').onclick=()=>show(at+1);$('#kapat').onclick=()=>box.close();
-box.onclick=e=>{if(e.target===box)box.close()};
-box.onkeydown=e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)};
 // Aynı anda tek fragman oynar
 const films=[...document.querySelectorAll('.cuts video')];films.forEach(v=>v.onplay=()=>films.forEach(o=>o!==v&&o.pause()));
 }

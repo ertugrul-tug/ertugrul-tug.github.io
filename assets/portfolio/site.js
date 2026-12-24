@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s);
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 
 // Cam kenarındaki ışık imleci izler
-addEventListener('pointermove',e=>{const g=e.target.closest?.('.glass');if(!g)return;
+addEventListener('pointermove',e=>{const g=e.target.closest?.('.btn,.glass');if(!g)return;
  const r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')},{passive:true});
 
 // Arka plan: ışık alanı ve içinden ışık kırılan cam Q
@@ -113,4 +113,14 @@ else{
  cv.addEventListener('webglcontextlost',()=>{cancelAnimationFrame(id);cv.remove()});
  size();run();
 }
+}
+
+// Galeri: kareye tıklayınca büyür, ok tuşlarıyla gezilir
+if($('#kutu')){
+const all=[...document.querySelectorAll('.shots button')],box=$('#kutu');let at=0;
+const show=i=>{at=(i+all.length)%all.length;const m=all[at].querySelector('img');$('#buyuk').src=m.src;$('#buyuk').alt=m.alt;$('#yazi').textContent=all[at].dataset.cap};
+all.forEach((b,i)=>b.onclick=()=>{show(i);box.showModal()});
+$('#geri').onclick=()=>show(at-1);$('#ileri').onclick=()=>show(at+1);$('#kapat').onclick=()=>box.close();
+box.onclick=e=>{if(e.target===box)box.close()};
+box.onkeydown=e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)};
 }
