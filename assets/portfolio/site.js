@@ -114,27 +114,32 @@ else{
  // Bölüm başına iki ışık rengi: [soğuk, sıcak]
  const mood=[['#top',[.16,.62,.95],[1,.36,.18]],['#qedy',[.1,.42,1],[.1,.78,.85]],['#projeler',[.12,.66,.78],[1,.42,.26]],['#deneyim',[.12,.48,.95],[.1,.72,.7]],['#topluluk',[.14,.6,.9],[1,.38,.3]],['#yetkinlik',[.2,.5,.95],[1,.62,.3]],['#trailer',[.1,.42,1],[.1,.78,.85]],['#story',[.2,.45,.95],[1,.36,.18]],['#systems',[.12,.66,.78],[1,.5,.3]],['#sectors',[.16,.5,1],[1,.42,.2]],['#gallery',[.1,.55,.85],[.12,.7,.65]],['#devlog',[.2,.5,.95],[1,.6,.3]],['#iletisim',[.2,.68,1],[1,.34,.24]]]
   .map(([s,a,b])=>[$(s+':not(dialog)'),a,b]).filter(m=>m[0]);
- let A=[...mood[0][1]],B=[...mood[0][2]],mx=0,my=0,tx=0,ty=0,q=1,slow=0,last=0,id=0;
+ let A=[...mood[0][1]],B=[...mood[0][2]],mx=0,my=0,tx=0,ty=0,q=1,slow=0,last=0,id=0,sy=scrollY,sm=0,ya=0,busy=false;
  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=1-e.clientY/innerHeight*2},{passive:true});
  const size=()=>{const k=Math.min(devicePixelRatio||1,1.5)*q;cv.width=Math.round(innerWidth*k);cv.height=Math.round(cv.clientHeight*k);gl.viewport(0,0,cv.width,cv.height)};
  const ease=x=>x*x*(3-2*x);
  const draw=now=>{
-  const vh=innerHeight,y=scrollY,s=Math.min(y/vh,1),end=ease(Math.max(0,Math.min(1,1-(document.documentElement.scrollHeight-vh-y)/vh)));
+  // kaydırma yumuşatılarak izlenir; vh tuvalden okunur ki telefonda adres çubuğu gizlenince değişmesin
+  const vh=cv.clientHeight,max=Math.max(1,document.documentElement.scrollHeight-innerHeight),f=still.matches||!sm?1:1-Math.exp(-(now-last)/110);
+  sy+=(scrollY-sy)*f;sm+=(max-sm)*f;// Q sayfa boyunca tam tur atar (2π/2.2), sonda geri sarmaz; uzun atlamada dönüş hızı sınırlı
+  const yt=still.matches?0:sy/sm*Math.max(1,Math.round(sm/vh*.1))*2.856,yd=.0014*Math.min(60,now-last);
+  ya+=still.matches?-ya:Math.max(-yd,Math.min(yd,yt-ya));busy=Math.abs(scrollY-sy)>.5||Math.abs(yt-ya)>.002;
+  const y=Math.max(0,sy),s=Math.min(y/vh,1),end=ease(Math.max(0,Math.min(1,1-(sm-y)/vh)));
   let m=mood[0];for(const k of mood)if(k[0].getBoundingClientRect().top<vh*.5)m=k;
   const k=still.matches?1:.05;for(let i=0;i<3;i++){A[i]+=(m[1][i]-A[i])*k;B[i]+=(m[2][i]-B[i])*k}
   mx+=(tx-mx)*.05;my+=(ty-my)*.05;
   const asp=innerWidth/vh,tall=asp<.9,go=ease(s)*(1-end);
   // Q açılışta sağda, projelerde kenara çekilir, sonda geri gelir
   const x0=tall?0:asp*.47,y0=tall?.34:.16,z0=tall?asp*.92:.98;
-  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,still.matches?2:now/1000);gl.uniform1f(U.S,still.matches?0:y/vh*.35*(1-end));
-  gl.uniform1f(U.P,still.matches?0:y/vh);gl.uniform1f(U.Z,z0*(1+go*.25));gl.uniform2f(U.M,mx,my);gl.uniform2f(U.O,x0+go*asp*(tall?1.15:.62),y0+go*.1);
+  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,still.matches?2:now/1000);gl.uniform1f(U.S,ya);
+  gl.uniform1f(U.P,still.matches?0:y/vh);gl.uniform1f(U.Z,z0*(1+go*.25));gl.uniform2f(U.M,mx,my);gl.uniform2f(U.O,x0+go*asp*(tall?.8:.3),y0+go*.1);
   gl.uniform3fv(U.A,A);gl.uniform3fv(U.B,B);gl.drawArrays(gl.TRIANGLES,0,3)};
  const tick=now=>{id=requestAnimationFrame(tick);
-  const dt=now-last;if(scrollY>innerHeight&&dt<30)return; // açılıştan sonra 30 fps yeter
+  const dt=now-last;if(!busy&&scrollY>innerHeight&&dt<30)return; // açılıştan sonra 30 fps yeter
   if(dt<200&&scrollY<innerHeight){slow+=dt>26?1:-1;slow=Math.max(0,slow);if(slow>30&&q>.45){q*=.75;slow=0;size()}} // yavaş ekran kartında çözünürlük düşer
-  last=now;draw(now)};
+  draw(now);last=now};
  const run=()=>{cancelAnimationFrame(id);if(still.matches)draw(0);else if(!document.hidden)id=requestAnimationFrame(tick)};
- addEventListener('resize',()=>{size();if(still.matches)draw(0)});
+ let sw=innerWidth,sh=cv.clientHeight;addEventListener('resize',()=>{if(innerWidth===sw&&cv.clientHeight===sh)return;sw=innerWidth;sh=cv.clientHeight;size();draw(still.matches?0:performance.now())});
  addEventListener('scroll',()=>{if(still.matches)draw(0)},{passive:true});
  document.addEventListener('visibilitychange',run);still.addEventListener('change',run);
  cv.addEventListener('webglcontextlost',()=>{cancelAnimationFrame(id);cv.remove()});
