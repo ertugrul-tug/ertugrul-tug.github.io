@@ -1,6 +1,6 @@
 # Ertuğrul Tuğ: kişisel site
 
-Portföy ve proje vitrini. Tek dosya: `index.html`, görselleri `assets/portfolio/` altında. Derleme adımı yok.
+Portföy ve proje vitrini. Ana sayfa `index.html`, eski oyunun arşivi `qedy.html`. Ortak tasarım `assets/portfolio/site.css`, cam Q ve arka plan `assets/portfolio/site.js` içinde. Derleme adımı yok.
 
 Yeni proje eklemek için `index.html` içindeki `projects` listesine bir satır ekleyin.
 
@@ -20,9 +20,9 @@ Site GitHub Pages tarafından `main` dalından yayınlanır.
 
 ## Arşiv
 
-Eski ana sayfalar silinmez ve değiştirilmez:
+Eski içerik silinmez:
 
-- `qedy.html`: Q.E.D.Y. tanıtım ve geliştirme günlüğü sitesi (Aralık 2026'ya kadar ana sayfa)
+- `qedy.html`: terk edilen ilk Q.E.D.Y.'nin arşivi. Aralık 2026'da yeni tasarıma geçti, ilk hâli git geçmişinde: `git show 2f21db3:qedy.html`
 - `old.html`: Qedy Studios sitesi (2023)
 
 İkisi de `assets/` altındaki eski dosyaları kullanır, bu dosyaları silmeyin.

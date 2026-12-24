@@ -4,147 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ertuğrul Tuğ</title>
-<meta name="description" content="Ertuğrul Tuğ: oyun ve yazılım geliştirici. Unreal Engine ile geliştirilen uzay oyunu Q.E.D.Y., topluluk platformları, yerel yapay zekâ araçları ve diğer projeler.">
+<meta name="description" content="Ertuğrul Tuğ: full-stack yazılım ve oyun geliştirici. Tersaneler için ERP, Unreal Engine ile geliştirilen uzay oyunu Q.E.D.Y., topluluk platformları, yerel yapay zekâ araçları ve diğer projeler.">
 <meta name="theme-color" content="#04090f">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://ertugrul-tug.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ertugrul-tug.github.io/">
 <meta property="og:title" content="Ertuğrul Tuğ">
-<meta property="og:description" content="Oyun ve yazılım geliştirici. Projeler ve çalışmalar.">
+<meta property="og:description" content="Full-stack yazılım ve oyun geliştirici. Projeler, deneyim ve çalışmalar.">
 <meta property="og:image" content="https://ertugrul-tug.github.io/assets/portfolio/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2304090f'/%3E%3Cg fill='none' stroke='%23bfeaff' stroke-width='8' stroke-linecap='round'%3E%3Ccircle cx='31' cy='30' r='15'/%3E%3Cpath d='M38 38l10 11'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
-<style>
-:root{--ink:#f4f9fc;--dim:#d3dfe7;--hot:#ff8a66;--ice:#9fe3ff;--gut:max(clamp(16px,4vw,56px),env(safe-area-inset-left))}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);font:400 17px/1.5 Geist,-apple-system,"SF Pro Display","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;
-  background:radial-gradient(90vw 70vh at 85% 15%,#1d6d94 0,transparent 65%),radial-gradient(70vw 60vh at 10% 95%,#a3452c 0,transparent 65%),#04090f;background-attachment:fixed}
-h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
-h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
-a{color:inherit;text-decoration:none}img,video{display:block;max-width:100%}
-:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
-.wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--gut)}
-.skip{position:fixed;left:16px;top:-80px;z-index:9;padding:12px 18px;background:#fff;color:#000;border-radius:99px}.skip:focus{top:16px}
-
-/* cam: tek malzeme, her yerde */
-.glass{--mx:50%;--my:0%;position:relative;border-radius:32px;isolation:isolate;
-  background:linear-gradient(145deg,rgb(255 255 255/.15),rgb(255 255 255/.035) 42%,rgb(255 255 255/.08));
-  -webkit-backdrop-filter:blur(20px) saturate(190%) brightness(.68);backdrop-filter:blur(20px) saturate(190%) brightness(.68);
-  box-shadow:inset 0 1px 1px rgb(255 255 255/.5),inset 0 -1px 1px rgb(255 255 255/.12),inset 0 0 32px rgb(255 255 255/.06),0 28px 70px -24px rgb(0 0 0/.65)}
-.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
-  background:radial-gradient(420px circle at var(--mx) var(--my),#fff,rgb(255 255 255/.12) 60%,rgb(159 227 255/.3));
-  -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .4s;
-  background:radial-gradient(480px circle at var(--mx) var(--my),rgb(255 255 255/.16),transparent 70%)}
-.glass:hover::after{opacity:1}
-
-.btn,.btn.glass{border-radius:99px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:99px;font:500 16px/1 inherit;font-family:inherit;color:var(--ink);cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.btn:hover{transform:scale(1.04)}.btn:active{transform:scale(.97)}
-.btn.solid{background:#f4f9fc;color:#06111a}
-
-nav.glass{position:fixed;z-index:5;top:max(16px,env(safe-area-inset-top));left:50%;translate:-50% 0;border-radius:99px;display:flex;align-items:center;gap:4px;padding:6px;white-space:nowrap}
-nav a{padding:0 18px;min-height:44px;display:flex;align-items:center;border-radius:99px;font-size:15px;transition:background .25s}
-nav a:hover{background:rgb(255 255 255/.16)}nav a:first-child{font-weight:600}
-
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-block:120px clamp(32px,7vh,84px)}
-.hero h1{font-size:clamp(60px,12.4vw,196px);letter-spacing:-.06em;line-height:.86;margin-left:-.03em}
-.hero .row{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:end;justify-content:space-between;margin-top:clamp(24px,4vh,44px)}
-.hero p{font-size:clamp(19px,1.75vw,25px);line-height:1.35;max-width:31ch;letter-spacing:-.015em}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-
-section{padding-block:clamp(72px,11vw,160px)}
-h2{font-size:clamp(40px,6.4vw,96px)}
-.lead{font-size:clamp(18px,1.6vw,22px);color:var(--dim);max-width:52ch;margin-top:22px;line-height:1.45}
-
-.film{margin-top:clamp(32px,5vw,64px);padding:clamp(8px,1vw,14px);border-radius:clamp(26px,3.4vw,46px)}
-.film .pic{position:relative;border-radius:clamp(19px,2.6vw,34px);overflow:hidden;aspect-ratio:1440/612;background:#02060a}
-.world canvas{position:absolute;inset:0;width:100%;height:100%}
-.world .about{position:absolute;left:clamp(20px,4vw,56px);top:clamp(20px,4vw,56px);width:min(34ch,42%)}
-.world h3{font-size:clamp(34px,5.4vw,80px)}.world p{margin-top:14px;color:var(--dim);font-size:clamp(16px,1.4vw,20px)}
-.pick{position:absolute;left:clamp(14px,3.4vw,48px);right:14px;bottom:clamp(14px,3vw,40px);display:flex;flex-wrap:wrap;gap:8px}
-.pick .btn{min-height:44px;padding:0 18px;font-size:15px}.pick .btn[aria-pressed=true]{background:#f4f9fc;color:#06111a}
-.note{margin-top:14px;color:var(--dim);font-size:14px}
-.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
-.specs li{padding:24px 26px 26px;border-radius:28px}
-.specs b{display:block;font-weight:400;font-size:clamp(36px,4.3vw,64px);letter-spacing:-.05em;line-height:1}
-.specs span{display:block;margin-top:10px;color:var(--dim);font-size:16px;line-height:1.35}
-
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:clamp(36px,5vw,72px)}
-.card{grid-column:span 2;display:flex;flex-direction:column;padding:30px;min-height:360px;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.card:hover{transform:translateY(-6px)}
-.card.x{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0 40px;padding:14px 14px 14px 30px}
-.card.x>div{display:flex;flex-direction:column;padding:16px 0}
-.card.x video{width:100%;height:100%;min-height:220px;object-fit:cover;border-radius:22px}
-.tag{align-self:start;margin-bottom:18px;padding:6px 14px;border-radius:99px;font-size:14px;background:rgb(255 255 255/.16)}
-.acts{display:flex;flex-wrap:wrap;gap:10px}
-.card h3{font-size:clamp(28px,2.7vw,40px)}
-.card p{margin-top:14px;color:var(--dim);max-width:44ch}
-.card .go{align-self:start;margin-top:20px;min-height:44px;padding:0 20px;font-size:15px;background:rgb(255 255 255/.16)}
-.card .shot{margin:26px -30px 0 0;flex:1 0 200px;border-radius:20px 0 0 0;overflow:hidden;box-shadow:0 0 0 1px rgb(255 255 255/.18)}
-.card .shot+.mix{padding-top:22px}
-.card .shot img{width:100%;height:100%;object-fit:cover;object-position:0 0}
-.mix{margin-top:auto;padding-top:36px}
-.bar{display:flex;gap:3px;height:10px}
-.bar i{border-radius:9px;background:var(--c);box-shadow:inset 0 1px 0 rgb(255 255 255/.6)}
-.mix small{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:14px;color:var(--dim)}
-.mix small span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:9px;background:var(--c);margin-right:7px}
-
-.old{margin-top:18px;padding:14px 30px}
-.old a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) auto;gap:6px 24px;align-items:baseline;padding:20px 0;border-top:1px solid rgb(255 255 255/.14)}
-.old li:first-child a{border:0}
-.old b{font-weight:500;font-size:20px;letter-spacing:-.02em}.old span,.old time{color:var(--dim)}
-.old a:hover b{color:var(--ice)}
-
-.stack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(36px,5vw,64px)}
-.stack li{padding:28px}.stack h3{font-size:22px;letter-spacing:-.02em}.stack p{margin-top:14px;color:var(--dim);line-height:1.7}
-
-.end h2{max-width:11ch}
-.end{min-height:92svh;display:flex;flex-direction:column;justify-content:center}
-.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
-footer{padding-block:0 32px;color:var(--dim);font-size:15px}
-
-dialog{margin:auto;width:min(1200px,94vw);padding:12px;border:0;color:inherit;overflow:visible}
-dialog::backdrop{background:rgb(2 7 12/.6);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
-dialog video{width:100%;border-radius:22px;aspect-ratio:16/9;background:#000}
-dialog .btn{position:absolute;right:0;top:-64px;min-height:48px;background:rgb(255 255 255/.18)}
-
-@media(max-width:960px){.card{grid-column:span 3;min-height:340px}.stack,.specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){
-  .card{grid-column:1/-1;min-height:300px;padding:24px}.card.x{grid-template-columns:minmax(0,1fr);padding:24px 14px 14px 24px;gap:20px}.world .about{width:auto;right:20px}.card .shot{margin-right:-24px}
-  .stack{grid-template-columns:minmax(0,1fr)}.specs li{padding:18px}
-  .film .pic{aspect-ratio:3/5}nav a{padding:0 13px;font-size:14px}
-  .old{padding:8px 22px}.old a{grid-template-columns:minmax(0,1fr) auto}.old span{grid-column:1/-1;grid-row:2}
-  .hero h1{font-size:21vw}.cta .btn{flex:1}.cta{width:100%}
-}
-@media(max-aspect-ratio:9/10){.end{justify-content:flex-end;min-height:96svh;padding-bottom:48px}}
-@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
-  .rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
-  @keyframes rise{from{translate:0 70px;scale:.955}}
-}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media(prefers-reduced-transparency:reduce){.glass{background:#12222e;-webkit-backdrop-filter:none;backdrop-filter:none}}
-</style>
+<link rel="stylesheet" href="assets/portfolio/site.css">
 </head>
 <body>
 <a class="skip" href="#projeler">Projelere geç</a>
 <canvas id="sky" aria-hidden="true"></canvas>
 
 <nav class="glass" aria-label="Ana menü">
-  <a href="#top">Tuğ</a><a href="#qedy">Q.E.D.Y.</a><a href="#projeler">Projeler</a><a href="#iletisim">İletişim</a>
+  <a href="#top">Tuğ</a><a href="#qedy">Q.E.D.Y.</a><a href="#projeler">Projeler</a><a href="#deneyim">Deneyim</a><a href="#iletisim">İletişim</a>
 </nav>
 
 <main id="top">
 <header class="hero wrap">
-  <h1>Ertuğrul<br>Tuğ</h1>
+  <h1>Ertuğrul Tuğ</h1>
   <div class="row">
-    <p>Oyun ve yazılım geliştirici. Oyun motorundan topluluk platformuna, fikri çalışan ürüne dönüştürüyorum.</p>
+    <p>Full-stack yazılım geliştirici. İşte tersaneler için ERP, iş dışında oyunlar, mobil uygulamalar ve yapay zekâ araçları geliştiriyorum.</p>
     <div class="cta"><a class="btn solid" href="#projeler">Projeleri gör</a><a class="btn glass" href="#iletisim">İletişime geç</a></div>
   </div>
 </header>
@@ -182,21 +70,59 @@ dialog .btn{position:absolute;right:0;top:-64px;min-height:48px;background:rgb(2
     </div>
     <video id="loop" muted loop playsinline preload="metadata" poster="assets/portfolio/qedy-loop.webp" src="assets/portfolio/qedy-loop.mp4" aria-label="Eski Q.E.D.Y. oyun içi görüntü: gezegen yörüngesinde uçan gemi"></video>
   </article>
-  <ul class="old glass" aria-label="Diğer açık kaynak çalışmalar">
-    <li><a href="https://github.com/ertugrul-tug/internship_project_uzmar"><b>Artırılmış gerçeklik</b><span>Kamerayla işaret tanıyıp 3B model yerleştiren staj projesi. OpenCV, OpenGL</span><time>2024</time></a></li>
+  <ul class="old glass" aria-label="Diğer çalışmalar">
+    <li><div><b>Orbitrek</b><span>Uzay temalı 3D masa oyunu prototipi. Java, LWJGL ve OpenGL</span><time>Prototip</time></div></li>
+    <li><a href="https://github.com/ertugrul-tug/internship_project_uzmar"><b>Artırılmış gerçeklik</b><span>Üniversite stajı. İşaretleyici ve el hareketi takibi, Android için ARCore prototipi. Python, OpenCV, MediaPipe, Unreal Engine 5</span><time>2024</time></a></li>
     <li><a href="https://github.com/ertugrul-tug/adamasmaca"><b>Adam Asmaca</b><span>Python ve Kivy ile yazılmış mobil kelime oyunu</span><time>2024</time></a></li>
     <li><a href="https://github.com/ertugrul-tug/SortingAlgorithms"><b>Sıralama algoritmaları</b><span>Beş algoritmayı yan yana yarıştıran masaüstü uygulaması</span><time>2023</time></a></li>
     <li><a href="https://github.com/ertugrul-tug/MerchantShipLudumDare53"><b>Merchant Ship</b><span>Ludum Dare 53 için C# ile geliştirilen jam oyunu</span><time>2023</time></a></li>
   </ul>
 </section>
 
+<section id="deneyim" class="wrap">
+  <h2>Deneyim</h2>
+  <article class="job glass rise">
+    <header><h3>Uzmar Technologies</h3><p>Full-stack yazılım geliştirici<br>Ağustos 2024'ten beri</p></header>
+    <ul>
+      <li><b>Gemi emisyonları</b><span>Gemi bazlı karbon ayak izini hesaplayıp raporlayan modülü uçtan uca geliştirdim. ISO 14064-1 uyumlu kurumsal emisyon hesabını da ekledim.</span></li>
+      <li><b>Garanti yönetimi</b><span>Talepten ekipman ve parça takibine, oradan raporlamaya kadar bütün modülü baştan sona geliştirdim.</span></li>
+      <li><b>Varlık ve bakım</b><span>Ekipman zimmeti, arıza takibi, periyodik bakım ve muayene modülleri.</span></li>
+      <li><b>ERP iş akışları</b><span>Satın alma, stok, insan kaynakları ve proje finansmanı süreçleri ile raporları.</span></li>
+      <li><b>Yapay zekâ ve altyapı</b><span>Yapay zekâ destekli ERP raporlamasına, Redux mimarisine ve HikariCP geçişine katkı.</span></li>
+    </ul>
+  </article>
+  <ul class="edu">
+    <li class="glass rise"><b>Kocaeli Üniversitesi</b><span>Bilişim Sistemleri Mühendisliği, lisans. Beklenen mezuniyet 2027.</span></li>
+    <li class="glass rise"><b>ISO 14064-1</b><span>Farkındalık eğitimi, Bureau Veritas, Aralık 2024.</span></li>
+    <li class="glass rise"><b>Diller</b><span>İngilizce: Cambridge English First (FCE). İspanyolca: orta düzey.</span></li>
+  </ul>
+</section>
+
+<section id="topluluk" class="wrap">
+  <h2>Sahne ve topluluk</h2>
+  <ul class="specs" style="margin-top:clamp(36px,5vw,64px)">
+    <li class="glass"><b>5.500+</b><span>saat Twitch yayını, Kaptan Qedy adıyla</span></li>
+    <li class="glass"><b>3</b><span>Mağara Jam, her biri 72 saatte bir oyun</span></li>
+    <li class="glass"><b>5 yıl</b><span>FIRST Robotics takım kaptanlığı</span></li>
+    <li class="glass"><b>2018</b><span>FIRST Dünya Şampiyonası, Houston</span></li>
+  </ul>
+  <ul class="old glass" aria-label="Topluluk çalışmaları">
+    <li><div><b>FIRST Robotics</b><span>Takım kaptanı ve mentor. 2018 İstanbul Bölge Yarışması'nda finalist, Girişimcilik Ödülü ve Dünya Şampiyonası'na katılım hakkı</span><time>2016–2021</time></div></li>
+    <li><div><b>Mağara Jam #5</b><span>Tek başıma 3D kule savunma oyunu, tamamı canlı yayında</span><time>2022</time></div></li>
+    <li><div><b>Mağara Jam #4</b><span>Dört kişilik ekiple 2D izometrik zindan oyunu. Ekip kurma, planlama ve kodlama</span><time>2021</time></div></li>
+    <li><div><b>Mağara Jam #3</b><span>Yedi kişilik ekiple 2D platform oyunu. Karakter çizimleri ve Unity kodu</span><time>2021</time></div></li>
+    <li><div><b>Google Developer Student Clubs</b><span>Kocaeli Üniversitesi, çekirdek ekip üyesi</span><time>2020–2021</time></div></li>
+    <li><div><b>Uluslararası programlar</b><span>International Student Company Festival, Letonya (2016). Business Camp, Özyeğin Üniversitesi (2017)</span><time>2016–2017</time></div></li>
+  </ul>
+</section>
+
 <section id="yetkinlik" class="wrap">
   <h2>Araç kutusu</h2>
   <ul class="stack">
-    <li class="glass rise"><h3>Oyun</h3><p>C#, C++, Unreal Engine, Unity, OpenGL</p></li>
-    <li class="glass rise"><h3>Web ve mobil</h3><p>Java, Spring Boot, Angular, Kotlin, JavaScript, PostgreSQL</p></li>
-    <li class="glass rise"><h3>Yapay zekâ</h3><p>Python, PyTorch, TensorFlow, OpenCV, yerel dil modelleri</p></li>
-    <li class="glass rise"><h3>Altyapı ve donanım</h3><p>Docker, Git, SQL Server, Arduino, Raspberry Pi</p></li>
+    <li class="glass rise"><h3>Oyun</h3><p>Unreal Engine 5, Unity, C++, C#, OpenGL, LWJGL</p></li>
+    <li class="glass rise"><h3>Web ve mobil</h3><p>Java, Spring Boot, Groovy, Grails, Go, Angular, Kotlin, SQL Server, Oracle, PostgreSQL</p></li>
+    <li class="glass rise"><h3>Yapay zekâ</h3><p>MCP araçları, yapay zekâ ajanları, Python, PyTorch, TensorFlow, OpenCV, yerel dil modelleri</p></li>
+    <li class="glass rise"><h3>Altyapı ve donanım</h3><p>Docker, Kubernetes, GitHub Actions, Redis, RabbitMQ, Arduino, Raspberry Pi</p></li>
   </ul>
 </section>
 
@@ -219,16 +145,14 @@ dialog .btn{position:absolute;right:0;top:-64px;min-height:48px;background:rgb(2
   <video controls playsinline preload="none" src="assets/videos/qedy-gameplay-trailer-2026-08.mp4"></video>
 </dialog>
 
+<script src="assets/portfolio/site.js"></script>
 <script>
 {
-const $=s=>document.querySelector(s);
-const still=matchMedia('(prefers-reduced-motion:reduce)');
-
 // Yeni proje eklemek için bu listeye bir satır ekle. mix: [dil, yüzde]
 const projects=[
- {n:'QEDY Topluluk',t:'Oyuncular için sosyal platform: akış, klipler, mesajlar, sesli odalar, ekip bulma ve mini oyunlar. Web uygulaması ve yerel Android uygulaması aynı sunucuyu kullanıyor.',mix:[['Kotlin',33],['Java',24],['HTML',20],['TypeScript',11],['Diğer',12]]},
+ {n:'QEDY Topluluk',t:'Oyuncular için sosyal platform: akış, klipler, mesajlar, sesli odalar, ekip bulma ve mini oyunlar. Web uygulaması ve yerel Android uygulaması aynı sunucuyu kullanıyor. Android sürümü Google Play’de.',u:'https://play.google.com/store/apps/details?id=com.zeldaapp.qedy',l:'Google Play',mix:[['Kotlin',33],['Java',24],['HTML',20],['TypeScript',11],['Diğer',12]]},
  {n:'Qedy Music Maker',t:'Tarayıcıda çalışan müzik stüdyosu. Piyano rulosu, 32 hazır parça, otomatik beste ve WAV, MP3, OGG çıktısı.',img:'music-maker.webp',alt:'Qedy Music Maker arayüzü: piyano rulosu ve klavye',u:'https://github.com/ertugrul-tug/qedy_music_maker',l:'Kaynak kodu',mix:[['JavaScript',82],['CSS',12],['HTML',6]]},
- {n:'Qedy Stream',t:'Kendi yayınlarım için kumanda paneli, OBS katmanları ve 624 oyunluk aranabilir kütüphane.',img:'stream.webp',alt:'Kaptan Qedy yayın sayfası: kedi logosu ve yelkenliler',u:'https://ertugrul-tug.github.io/stream-library/',l:'Canlı sayfa',mix:[['Python',64],['HTML',19],['JavaScript',16],['Diğer',1]]},
+ {n:'Qedy Stream',t:'Twitch yayınlarım için kumanda paneli, OBS katmanları ve 624 oyunluk aranabilir kütüphane.',img:'stream.webp',alt:'Kaptan Qedy yayın sayfası: kedi logosu ve yelkenliler',u:'https://ertugrul-tug.github.io/stream-library/',l:'Canlı sayfa',mix:[['Python',64],['HTML',19],['JavaScript',16],['Diğer',1]]},
  {n:'Zelda',t:'İnternetsiz çalışan yapay zekâ asistanı. Düşünür, araç seçer, sonucu değerlendirir ve hatırlar.',mix:[['Python',34],['HTML',33],['CSS',14],['JavaScript',12],['Diğer',7]]},
  {n:'Qedy Office',t:'Yapay zekâ ajanlarıyla çalışan masaüstü ofisi. Metin üretimi yerelde, her adım insan onayında.',mix:[['JavaScript',60],['Python',33],['Diğer',7]]},
  {n:'PC Monitor',t:'Bilgisayarın sağlığını telefondan canlı izleme. İşlemci, ekran kartı, disk, geçmiş ve bildirimler.',mix:[['Python',64],['HTML',33],['Diğer',3]]},
@@ -241,10 +165,6 @@ $('#grid').innerHTML=projects.map(p=>`<article class="card glass rise"><h3>${p.n
  p.mix.map(([k,v])=>`<span style="--c:${hue[k]}">${k} %${v}</span>`).join('')}</small></div></article>`).join('');
 $('#yil').textContent=new Date().getFullYear();
 
-// Cam kenarındaki ışık imleci izler
-addEventListener('pointermove',e=>{const g=e.target.closest?.('.glass');if(!g)return;
- const r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')},{passive:true});
-
 // Fragman
 const dlg=$('#trailer'),film=dlg.querySelector('video'),loop=$('#loop');
 $('#play').onclick=()=>{dlg.showModal();film.play().catch(()=>{})};
@@ -252,113 +172,6 @@ $('#close').onclick=()=>dlg.close();
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 dlg.onclose=()=>film.pause();
 const seen=new IntersectionObserver(([e])=>e.isIntersecting&&!still.matches?loop.play().catch(()=>{}):loop.pause());seen.observe(loop);
-
-// Arka plan: ışık alanı ve içinden ışık kırılan cam Q
-const cv=$('#sky'),gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'});
-const FS=`precision highp float;
-uniform vec2 R;uniform float T,S,Z;uniform vec2 M,O;uniform vec3 A,B;
-mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
-mat3 Q;
-float map(vec3 p){p=Q*p;
- float ring=length(vec2(length(p.xy)-1.,p.z))-.33;
- vec3 a=vec3(.52,-.52,0.),b=vec3(1.18,-1.2,0.);vec3 pa=p-a,ba=b-a;
- float tail=length(pa-ba*clamp(dot(pa,ba)/dot(ba,ba),0.,1.))-.25;
- float h=clamp(.5+.5*(tail-ring)/.16,0.,1.);return mix(tail,ring,h)-.16*h*(1.-h);}
-vec3 nor(vec3 p){vec2 e=vec2(.002,-.002);return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
-float box(vec3 d,vec3 l,float w){return smoothstep(w,1.,dot(d,normalize(l)));}
-// cam nesnenin içinde yansıyan stüdyo
-vec3 env(vec3 d){
- vec3 c=mix(vec3(.01,.035,.06),A*.38,smoothstep(-.7,.9,d.y));
- c+=A*2.1*box(d,vec3(.9,.55,-.4),.62);
- c+=B*2.3*box(d,vec3(-.8,-.6,-.35),.64);
- c+=vec3(1.,.98,.95)*3.*box(d,vec3(-.35,.9,.5),.86);
- c+=vec3(.8,.95,1.)*.8*smoothstep(.07,.0,abs(d.y+.18*sin(d.x*3.+T*.25)-.12));
- return c;}
-vec3 sky(vec2 p){
- vec2 q=p+.18*vec2(sin(p.y*1.7+T*.13),cos(p.x*1.4-T*.11));
- vec3 c=vec3(.012,.032,.052);
- c+=A*.62*exp(-1.5*dot(q-vec2(1.05,.62),q-vec2(1.05,.62)));
- c+=B*.60*exp(-1.9*dot(q-vec2(-1.15,-.95),q-vec2(-1.15,-.95)));
- c+=mix(A,B,.5)*.16*exp(-6.*pow(q.y+.35*q.x+.12*sin(q.x*2.2+T*.2),2.));
- return c;}
-float edge;
-vec3 shade(vec2 uv){
- edge=0.;
- vec3 col=sky(uv);
- vec3 ro=vec3(0.,0.,6.),rd=normalize(vec3((uv-O)/Z,-3.));
- float b=dot(ro,rd),h=b*b-dot(ro,ro)+4.2;
- if(h>0.){
-  float yw=.55*sin(T*.32)+M.x*.45+S*2.2,pt=-.28+.18*sin(T*.24)+M.y*.3;
-  mat2 y=rot(yw),x=rot(pt);
-  Q=mat3(1.,0.,0.,0.,x[0][0],x[0][1],0.,x[1][0],x[1][1])*mat3(y[0][0],0.,y[0][1],0.,1.,0.,y[1][0],0.,y[1][1]);
-  float t=-b-sqrt(h),d=1.,near=1.;
-  for(int i=0;i<56;i++){d=map(ro+rd*t);near=min(near,d);if(d<.0012||t>9.)break;t+=d;}
-  if(d<.004){
-   vec3 p=ro+rd*t,n=nor(p),r=reflect(rd,n);
-   edge=step(dot(-rd,n),.3);
-   float f=.05+.95*pow(1.-max(dot(-rd,n),0.),4.);
-   vec3 i1=refract(rd,n,.72),q=p-n*.02;float s=0.;
-   for(int i=0;i<30;i++){float k=-map(q+i1*s);if(k<.002)break;s+=max(k,.012);}
-   vec3 e=q+i1*s,m=-nor(e);
-   vec3 v0=refract(i1,m,1.26),v1=refract(i1,m,1.32),v2=refract(i1,m,1.38),tir=reflect(i1,m);
-   if(dot(v0,v0)<.1)v0=tir;if(dot(v1,v1)<.1)v1=tir;if(dot(v2,v2)<.1)v2=tir;
-   vec3 g=vec3(env(v0).r,env(v1).g,env(v2).b);
-   vec3 thru=sky(uv+v1.xy*.55);
-   g=mix(g,thru*1.5,.35)*exp(-s*vec3(.30,.12,.07));
-   vec3 lit=mix(g,env(r),f)+pow(max(dot(r,normalize(vec3(-.35,.8,.55))),0.),90.)*1.6;
-   col=lit;
-  } else {col+=(A+B)*.05*exp(-near*7.);edge=step(near,.02);}
- }
- return col/(1.+col*.42);}
-void main(){
- vec2 uv=(gl_FragCoord.xy*2.-R)/R.y,e=vec2(.25,.75)/R.y,f=vec2(.75,-.25)/R.y;
- vec3 col=shade(uv);
- // yalnız kenar pikselleri dört örnekle yumuşatılır
- if(edge>.5)col=(shade(uv+e)+shade(uv-e)+shade(uv+f)+shade(uv-f))/4.;
- col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/160.;
- gl_FragColor=vec4(pow(max(col,0.),vec3(.82)),1.);
-}`;
-const make=(gl,fs)=>{const pr=gl.createProgram();
- for(const [k,s] of [[gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'],[gl.FRAGMENT_SHADER,fs]]){
-  const sh=gl.createShader(k);gl.shaderSource(sh,s);gl.compileShader(sh);
-  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(sh));return null}gl.attachShader(pr,sh)}
-gl.bindAttribLocation(pr,0,'p');gl.linkProgram(pr);return gl.getProgramParameter(pr,gl.LINK_STATUS)?pr:null};
-const pr=gl&&make(gl,FS);
-if(!pr)cv.remove(); // CSS arka planı devralır
-else{
- gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
- gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
- gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
- const U={};for(const k of 'RTSZMOAB')U[k]=gl.getUniformLocation(pr,k);
- // Bölüm başına iki ışık rengi: [soğuk, sıcak]
- const mood=[['#top',[.16,.62,.95],[1,.36,.18]],['#qedy',[.1,.42,1],[.1,.78,.85]],['#projeler',[.12,.66,.78],[1,.42,.26]],['#yetkinlik',[.2,.5,.95],[1,.62,.3]],['#iletisim',[.2,.68,1],[1,.34,.24]]]
-  .map(([s,a,b])=>[$(s),a,b]);
- let A=[...mood[0][1]],B=[...mood[0][2]],mx=0,my=0,tx=0,ty=0,q=1,slow=0,last=0,id=0;
- addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=1-e.clientY/innerHeight*2},{passive:true});
- const size=()=>{const k=Math.min(devicePixelRatio||1,1.5)*q;cv.width=Math.round(innerWidth*k);cv.height=Math.round(cv.clientHeight*k);gl.viewport(0,0,cv.width,cv.height)};
- const ease=x=>x*x*(3-2*x);
- const draw=now=>{
-  const vh=innerHeight,y=scrollY,s=Math.min(y/vh,1),end=ease(Math.max(0,Math.min(1,1-(document.documentElement.scrollHeight-vh-y)/vh)));
-  let m=mood[0];for(const k of mood)if(k[0].getBoundingClientRect().top<vh*.5)m=k;
-  const k=still.matches?1:.05;for(let i=0;i<3;i++){A[i]+=(m[1][i]-A[i])*k;B[i]+=(m[2][i]-B[i])*k}
-  mx+=(tx-mx)*.05;my+=(ty-my)*.05;
-  const asp=innerWidth/vh,tall=asp<.9,go=ease(s)*(1-end);
-  // Q açılışta sağda, projelerde kenara çekilir, sonda geri gelir
-  const x0=tall?0:asp*.47,y0=tall?.34:.16,z0=tall?asp*.92:.98;
-  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,still.matches?2:now/1000);gl.uniform1f(U.S,still.matches?0:y/vh*.35*(1-end));
-  gl.uniform1f(U.Z,z0*(1+go*.25));gl.uniform2f(U.M,mx,my);gl.uniform2f(U.O,x0+go*asp*(tall?1.15:.62),y0+go*.1);
-  gl.uniform3fv(U.A,A);gl.uniform3fv(U.B,B);gl.drawArrays(gl.TRIANGLES,0,3)};
- const tick=now=>{id=requestAnimationFrame(tick);
-  const dt=now-last;if(scrollY>innerHeight&&dt<30)return; // açılıştan sonra 30 fps yeter
-  if(dt<200&&scrollY<innerHeight){slow+=dt>26?1:-1;slow=Math.max(0,slow);if(slow>30&&q>.45){q*=.75;slow=0;size()}} // yavaş ekran kartında çözünürlük düşer
-  last=now;draw(now)};
- const run=()=>{cancelAnimationFrame(id);if(still.matches)draw(0);else if(!document.hidden)id=requestAnimationFrame(tick)};
- addEventListener('resize',()=>{size();if(still.matches)draw(0)});
- addEventListener('scroll',()=>{if(still.matches)draw(0)},{passive:true});
- document.addEventListener('visibilitychange',run);still.addEventListener('change',run);
- cv.addEventListener('webglcontextlost',()=>{cancelAnimationFrame(id);cv.remove()});
- size();run();
-}
 
 // Gezegenler: [ad, metin, deniz, kara, tepe, atmosfer, ışıma, deniz seviyesi, bulut, pürüz]
 const worlds=[
