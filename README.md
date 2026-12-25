@@ -1,6 +1,6 @@
 # Ertuğrul Tuğ: kişisel site
 
-Portföy ve proje vitrini. Ana sayfa `index.html`, eski oyunun arşivi `qedy.html`. Ortak tasarım `assets/portfolio/site.css`, cam Q ve arka plan `assets/portfolio/site.js` içinde. Derleme adımı yok.
+Portföy ve proje vitrini. Ana sayfa `index.html`, eski oyunun arşivi `qedy.html`. Ortak tasarım `assets/portfolio/site.css`, cam Q ve arka plan `assets/portfolio/site.js` içinde. Derleme adımı yok. İngilizce metinler `assets/portfolio/en.js` sözlüğünde; Türkçe bir metni değiştirince oradaki anahtarı da güncelleyin. `?lang=en` İngilizce açar.
 
 Yeni proje eklemek için `index.html` içindeki `projects` listesine bir satır ekleyin.
 

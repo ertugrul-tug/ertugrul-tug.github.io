@@ -213,3 +213,23 @@ $('#geri').onclick=()=>show(at-1);$('#ileri').onclick=()=>show(at+1);$('#kapat')
 box.onclick=e=>{if(e.target===box)box.close()};
 box.onkeydown=e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)};
 }
+
+// Dil: ?lang=en|tr > kayıtlı seçim > tarayıcı dili. Sözlük en.js içinde; sonradan yazılan metinleri de gözlemci çevirir
+{
+const url=new URL(location),save=v=>{try{localStorage.lang=v}catch{}},ok=v=>v==='en'||v==='tr'?v:0,ATTR=['aria-label','alt','content'];
+let lang=ok(url.searchParams.get('lang'));if(lang)save(lang);else{try{lang=ok(localStorage.lang)}catch{}lang=lang||(navigator.language.startsWith('tr')?'tr':'en')}
+const memo=new WeakMap(); // düğüm → alan → [Türkçesi, son yazdığımız]
+const put=(n,k,get,set)=>{const v=get();if(!v||!v.trim())return;let m=memo.get(n);if(!m)memo.set(n,m={});
+ if(!m[k]||m[k][1]!==v)m[k]=[v,v];
+ const t=m[k][0],key=t.trim().replace(/\s+/g,' '),p=key.match(/^(.+) %(\d+)$/);
+ const out=lang==='tr'?t:p?`${EN[p[1]]||p[1]} ${p[2]}%`:EN[key]?t.match(/^\s*/)[0]+EN[key]+t.match(/\s*$/)[0]:t;
+ m[k][1]=out;if(out!==v)set(out)};
+const walk=n=>{
+ if(n.nodeType===3){if(!n.parentElement?.closest('script,style'))put(n,'t',()=>n.data,v=>n.data=v);return}
+ if(n.nodeType!==1)return;for(const a of ATTR)put(n,a,()=>n.getAttribute(a),v=>n.setAttribute(a,v));n.childNodes.forEach(walk)};
+const sw=document.createElement('button');sw.id='dil';sw.type='button';sw.className='glass';sw.innerHTML='<span>TR</span><span>EN</span>';
+const all=()=>{document.documentElement.lang=lang;sw.setAttribute('aria-label',lang==='tr'?'Switch to English':'Türkçeye geç');walk(document.documentElement)};
+sw.onclick=()=>{lang=lang==='tr'?'en':'tr';save(lang);url.searchParams.delete('lang');url.hash=location.hash;history.replaceState(null,'',url);all()};
+$('nav').after(sw);all();
+new MutationObserver(l=>{for(const m of l)m.type==='childList'?m.addedNodes.forEach(walk):walk(m.target)}).observe(document.documentElement,{childList:true,characterData:true,attributes:true,attributeFilter:ATTR,subtree:true});
+}
