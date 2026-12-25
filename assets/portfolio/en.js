@@ -413,7 +413,9 @@ const EN={
 "Notayı yaz, enstrümanı seç, mikserde dengele, dosya olarak al.":"Write the notes, pick an instrument, balance the mix and export the file.",
 "Kısa bir döngüden orkestraya":"From a short loop to an orchestra",
 "JavaScript ve Tone.js ile, arayüz çatısı kullanmadan yazdım.":"Written in JavaScript with Tone.js, without a UI framework.",
-"Kodu herkese açık.":"The code is open.",
-"İndirip kendi bilgisayarında çalıştırabilirsin.":"Download it and run it on your own computer.",
+"Kendi müziğini yap.":"Make your own music.",
+"Kurulum yok, üyelik yok. Merak edersen kodu da herkese açık.":"No install, no sign-up. The code is open too, if you are curious.",
+"Tarayıcıda dene":"Try it live",
+"Qedy Music Maker: Tarayıcıda dene":"Qedy Music Maker: Try it live",
 "Qedy Music Maker: Proje sayfası":"Qedy Music Maker: Project page"
 };
