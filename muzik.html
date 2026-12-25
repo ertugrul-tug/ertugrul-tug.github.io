@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qedy Music Maker: tarayıcıda müzik stüdyosu</title>
+<meta name="description" content="Qedy Music Maker nasıl yapıldı: piyano rulosu, mikser, gerçek enstrüman kayıtları ve dinleyebileceğin üç parça.">
+<meta name="theme-color" content="#04090f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://ertugrul-tug.github.io/muzik.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ertugrul-tug.github.io/muzik.html">
+<meta property="og:title" content="Qedy Music Maker: tarayıcıda müzik stüdyosu">
+<meta property="og:description" content="Qedy Music Maker nasıl yapıldı: piyano rulosu, mikser, gerçek enstrüman kayıtları ve dinleyebileceğin üç parça.">
+<meta property="og:image" content="https://ertugrul-tug.github.io/assets/portfolio/muzik/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2304090f'/%3E%3Cg fill='none' stroke='%23bfeaff' stroke-width='8' stroke-linecap='round'%3E%3Ccircle cx='31' cy='30' r='15'/%3E%3Cpath d='M38 38l10 11'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
+<link rel="stylesheet" href="assets/portfolio/site.css">
+</head>
+<body>
+<a class="skip" href="#trailer">İçeriğe geç</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav class="glass" aria-label="Ana menü">
+  <a class="back" href="index.html">Ana sayfa</a><a href="#trailer">Dinle</a><a href="#gallery">Ekranlar</a><a href="#systems">Altyapı</a>
+</nav>
+
+<main id="top">
+<header class="hero wrap">
+  <span class="tag">Müzik stüdyosu</span>
+  <h1>Music<br>Maker</h1>
+  <div class="row">
+    <p>Oyun müziği yazmak için geliştirdiğim, tarayıcıda çalışan stüdyo.</p>
+    <div class="cta"><a class="btn solid" href="#trailer">Dinle</a><a class="btn" href="https://github.com/ertugrul-tug/qedy_music_maker">Kaynak kodu</a></div>
+  </div>
+</header>
+
+<section id="trailer" class="wrap">
+  <h2>Önce bir dinle</h2>
+  <p class="lead">Üçü de uygulamanın kendi parçalarından, kendi dışa aktarma düğmesiyle alındı.</p>
+  <ul class="trio">
+    <li class="glass rise"><h3>Epic Boss Battle</h3><p>Özgün parça. Karanlık bir girişten patron savaşına tırmanıyor.</p><audio controls preload="metadata" src="assets/portfolio/muzik/epic-boss-battle.mp3" aria-label="Epic Boss Battle"></audio></li>
+    <li class="glass rise"><h3>Grand Adventure Journey</h3><p>Özgün parça. Köyden yola çıkıyor, savaşıyor ve eve dönüyor.</p><audio controls preload="metadata" src="assets/portfolio/muzik/grand-adventure-journey.mp3" aria-label="Grand Adventure Journey"></audio></li>
+    <li class="glass rise"><h3>Für Elise</h3><p>Beethoven, gerçek piyano kayıtlarıyla. Notaları sadeleştirilmiş hâli.</p><audio controls preload="metadata" src="assets/portfolio/muzik/fur-elise.mp3" aria-label="Für Elise"></audio></li>
+  </ul>
+  <p class="note">Piyano kayıtları: Salamander Grand Piano, Alexander Holm (CC BY 3.0).</p>
+</section>
+
+<section id="gallery" class="wrap">
+  <h2>Stüdyonun içi</h2>
+  <p class="lead">Notayı yaz, enstrümanı seç, mikserde dengele, dosya olarak al.</p>
+  <div class="shots">
+    <figure class="glass"><button type="button" data-cap="Piyano rulosu: notaları tıklayıp sürükleyerek yaz"><img loading="lazy" width="1600" height="900" src="assets/portfolio/muzik/rulo.webp" alt="Für Elise notalarının dizildiği piyano rulosu"></button><figcaption>Piyano rulosu: notaları tıklayıp sürükleyerek yaz</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Mikser: ses, yön, yankı ve gecikme"><img loading="lazy" width="1600" height="900" src="assets/portfolio/muzik/mikser.webp" alt="Üç kanalın ve ana çıkışın seviyelerini gösteren mikser"></button><figcaption>Mikser: ses, yön, yankı ve gecikme</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Canlı klavye: bilgisayar tuşlarıyla orkestra çal"><img loading="lazy" width="1600" height="900" src="assets/portfolio/muzik/klavye.webp" alt="Ekran klavyesinde basılı duran üç tuş"></button><figcaption>Canlı klavye: bilgisayar tuşlarıyla orkestra çal</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Çalarken beyaz çizgi notaları takip ediyor"><img loading="lazy" width="1600" height="900" src="assets/portfolio/muzik/calma.webp" alt="Epic Boss Battle çalarken bas kanalının notaları"></button><figcaption>Çalarken beyaz çizgi notaları takip ediyor</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Otomatik beste: gam seç, gerisi rastgele gelsin"><img loading="lazy" width="1600" height="900" src="assets/portfolio/muzik/otomatik.webp" alt="Otomatik üretilmiş notalarla dolu piyano rulosu"></button><figcaption>Otomatik beste: gam seç, gerisi rastgele gelsin</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Telefonda aynı stüdyo, üç sekmede"><img loading="lazy" width="1600" height="900" src="assets/portfolio/muzik/telefon.webp" alt="Uygulamanın telefondaki üç ekranı yan yana"></button><figcaption>Telefonda aynı stüdyo, üç sekmede</figcaption></figure>
+  </div>
+</section>
+
+<section id="story" class="wrap">
+  <h2>Kısa bir döngüden orkestraya</h2>
+  <article class="job glass rise" style="margin-top:clamp(36px,5vw,64px)">
+    <header><h3>Nasıl büyüdü</h3><p>Temmuz 2026'da başladım.</p></header>
+    <ul>
+      <li><b>Temmuz: kısa döngüler</b><span>İlk sürümde bilgisayarın ürettiği seslerle kısa oyun müzikleri yazılabiliyordu.</span></li>
+      <li><b>Ekim: gerçek bir stüdyo</b><span>Arayüzü baştan tasarladım. Canlı klavye, kayıt, mikser ve geri alma geldi.</span></li>
+      <li><b>Sonra orkestra</b><span>Piyano, yaylılar, nefesliler ve gitarlar gerçek kayıtlardan çalmaya başladı.</span></li>
+    </ul>
+  </article>
+  <ul class="specs" style="margin-top:18px" aria-label="Sayılarla">
+    <li class="glass"><b>32</b><span>hazır parça</span></li>
+    <li class="glass"><b>19</b><span>kayıttan çalan enstrüman</span></li>
+    <li class="glass"><b>204</b><span>enstrüman ses dosyası</span></li>
+    <li class="glass"><b>3</b><span>çıktı biçimi: WAV, MP3, OGG</span></li>
+  </ul>
+</section>
+
+<section id="systems" class="wrap">
+  <h2>Altında ne var</h2>
+  <p class="lead">JavaScript ve Tone.js ile, arayüz çatısı kullanmadan yazdım.</p>
+  <ul class="trio">
+    <li class="glass rise"><h3>Sunucu yok</h3><p>Ses üretimi, kayıt ve dışa aktarma tarayıcının içinde yapılıyor. Yazdığın müzik bilgisayarından çıkmıyor.</p></li>
+    <li class="glass rise"><h3>Az sesten bütün klavye</h3><p>Her nota için ayrı kayıt gerekmiyor. En yakın ses inceltilip kalınlaştırılarak aradaki notalar tamamlanıyor.</p></li>
+    <li class="glass rise"><h3>Gerektiğinde yüklenen sesler</h3><p>Kayıtlar yaklaşık 36 MB. Hepsi baştan inmiyor, yalnızca seçtiğin enstrüman yükleniyor.</p></li>
+    <li class="glass rise"><h3>Duyduğun gibi kaydeder</h3><p>Dışa aktarırken parça, çalarken kullanılan enstrüman ve efektlerle baştan işleniyor.</p></li>
+    <li class="glass rise"><h3>MIDI klavye desteği</h3><p>Gerçek bir klavye bağlanabiliyor. Tuşa basış sertliği ve sustain pedalı da algılanıyor.</p></li>
+    <li class="glass rise"><h3>Emeğin kaybolmaz</h3><p>Proje tarayıcıda kendiliğinden saklanıyor. Notalarda yüz adım geri alınabiliyor, dosya olarak da kaydediliyor.</p></li>
+  </ul>
+</section>
+
+<section id="iletisim" class="wrap end">
+  <h2>Kodu herkese açık.</h2>
+  <p class="lead">İndirip kendi bilgisayarında çalıştırabilirsin.</p>
+  <div class="links"><a class="btn solid" href="https://github.com/ertugrul-tug/qedy_music_maker">Kaynak kodu</a><a class="btn" href="index.html#projeler">Diğer projeler</a></div>
+</section>
+</main>
+<footer class="wrap">© 2026 Qedy Studios</footer>
+
+<dialog id="kutu" class="glass" aria-label="Galeri görseli">
+  <button class="btn" type="button" id="kapat">Kapat</button>
+  <img id="buyuk" alt="">
+  <div class="alt"><button class="btn" type="button" id="geri">Önceki</button><p id="yazi"></p><button class="btn" type="button" id="ileri">Sonraki</button></div>
+</dialog>
+
+<script src="assets/portfolio/en.js"></script>
+<script src="assets/portfolio/site.js"></script>
+<script>
+{
+// Aynı anda tek parça çalar
+const s=[...document.querySelectorAll('audio')];s.forEach(a=>a.onplay=()=>s.forEach(o=>o!==a&&o.pause()));
+}
+</script>
+</body>
+</html>

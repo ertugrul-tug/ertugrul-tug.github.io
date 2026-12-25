@@ -153,6 +153,7 @@ dialog .btn{position:absolute;right:0;top:-64px;min-height:48px}
 .cuts figcaption{padding:20px 18px 14px}.cuts h3{font-size:clamp(22px,2vw,30px)}.cuts p{margin-top:10px;color:var(--dim)}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(36px,5vw,64px)}
 .trio li,.trio article{padding:28px}.trio h3{font-size:23px;letter-spacing:-.02em;line-height:1.15}.trio p,.trio li li{margin-top:12px;color:var(--dim)}
+.trio audio{display:block;width:100%;margin-top:20px;color-scheme:dark}
 .trio li li{padding:14px 0 0;margin:14px 0 0;border-top:1px solid rgb(255 255 255/.14)}.trio li li b{display:block;font-weight:500;color:var(--ink)}
 .atoms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:clamp(36px,5vw,64px)}
 .atoms li{padding:26px 24px;display:flex;flex-direction:column}.atoms b{font-weight:400;font-size:clamp(56px,6vw,96px);letter-spacing:-.06em;line-height:.9;color:var(--c)}
