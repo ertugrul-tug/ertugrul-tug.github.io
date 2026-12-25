@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PC Monitor: bilgisayarı telefondan canlı izleme</title>
+<meta name="description" content="PC Monitor nasıl yapıldı: işlemci, ekran kartı, disk ve elektrik gideri telefonda canlı, bilgisayar aniden kapanınca nedenini arayan bir dedektif.">
+<meta name="theme-color" content="#04090f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://ertugrul-tug.github.io/monitor.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ertugrul-tug.github.io/monitor.html">
+<meta property="og:title" content="PC Monitor: bilgisayarı telefondan canlı izleme">
+<meta property="og:description" content="PC Monitor nasıl yapıldı: işlemci, ekran kartı, disk ve elektrik gideri telefonda canlı, bilgisayar aniden kapanınca nedenini arayan bir dedektif.">
+<meta property="og:image" content="https://ertugrul-tug.github.io/assets/portfolio/monitor/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2304090f'/%3E%3Cg fill='none' stroke='%23bfeaff' stroke-width='8' stroke-linecap='round'%3E%3Ccircle cx='31' cy='30' r='15'/%3E%3Cpath d='M38 38l10 11'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
+<link rel="stylesheet" href="assets/portfolio/site.css">
+</head>
+<body>
+<a class="skip" href="#gallery">İçeriğe geç</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav class="glass" aria-label="Ana menü">
+  <a class="back" href="index.html">Ana sayfa</a><a href="#gallery">Ekranlar</a><a href="#story">Hikâye</a><a href="#systems">Altyapı</a>
+</nav>
+
+<main id="top">
+<header class="hero wrap">
+  <span class="tag">Telefondan izleme</span>
+  <h1>PC<br>Monitor</h1>
+  <div class="row">
+    <p>Bilgisayarım ne yapıyor, ne kadar ısındı, neden kapandı? Cevabı telefonumda canlı duruyor.</p>
+    <div class="cta"><a class="btn solid" href="#story">Nasıl yapıldı</a><a class="btn" href="#gallery">Ekranlar</a></div>
+  </div>
+</header>
+
+<section id="gallery" class="wrap">
+  <h2>Bilgisayar cebinde</h2>
+  <p class="lead">Telefona kurulan bir uygulama. Rakamlar sen bakarken değişiyor.</p>
+  <div class="shots tel">
+    <figure class="glass"><button type="button" data-cap="Ana ekran: her bölüm bir dokunuş uzakta"><img loading="lazy" width="720" height="1600" src="assets/portfolio/monitor/ana.webp" alt="Bilgisayar kullanımı, yol haritası ve not defteri düğmeleri"></button><figcaption>Ana ekran: her bölüm bir dokunuş uzakta</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Canlı kullanım: iki saniyede bir yenileniyor"><img loading="lazy" width="720" height="1600" src="assets/portfolio/monitor/canli.webp" alt="İşlemci, bellek ve ekran kartı grafikleri"></button><figcaption>Canlı kullanım: iki saniyede bir yenileniyor</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Programlar: ekran kartını kim yoruyor"><img loading="lazy" width="720" height="1600" src="assets/portfolio/monitor/program.webp" alt="Disk doluluğu ve ekran kartı kullanımına göre sıralı programlar"></button><figcaption>Programlar: ekran kartını kim yoruyor</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Geçmiş: son yedi günün grafiği"><img loading="lazy" width="720" height="1600" src="assets/portfolio/monitor/hafta.webp" alt="Yedi günlük işlemci, bellek ve ekran kartı grafikleri"></button><figcaption>Geçmiş: son yedi günün grafiği</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Kapanma dedektifi: neden kapandığını arıyor"><img loading="lazy" width="720" height="1600" src="assets/portfolio/monitor/kapanma.webp" alt="Beklenmedik kapanma raporu: ekran kartı çok sıcaktı"></button><figcaption>Kapanma dedektifi: neden kapandığını arıyor</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Elektrik: bugün ne kadar yaktı"><img loading="lazy" width="720" height="1600" src="assets/portfolio/monitor/elektrik.webp" alt="Günlük elektrik gideri ve otuz günlük grafik"></button><figcaption>Elektrik: bugün ne kadar yaktı</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Güvenlik: kim bağlandı, kim engellendi"><img loading="lazy" width="720" height="1600" src="assets/portfolio/monitor/guvenlik.webp" alt="Koruma durumu, gelen bağlantılar ve engellenen denemeler"></button><figcaption>Güvenlik: kim bağlandı, kim engellendi</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Resim üret: telefondan yaz, bilgisayar çizsin"><img loading="lazy" width="720" height="1600" src="assets/portfolio/monitor/uret.webp" alt="Resim tarifi kutusu ve sıradaki iki iş"></button><figcaption>Resim üret: telefondan yaz, bilgisayar çizsin</figcaption></figure>
+  </div>
+  <p class="note">Ekranlar uygulamanın kendisinden, içindeki değerler örnek. Benim bilgisayarımın kayıtları değil.</p>
+</section>
+
+<section id="story" class="wrap">
+  <h2>Başında beklememek için</h2>
+  <p class="lead">Uzun işler bilgisayarda sürerken durumuna telefondan bakıyorum.</p>
+  <article class="job glass rise">
+    <header><h3>Nasıl kuruldu</h3><p>Aralık 2026'da başladım.</p></header>
+    <ul>
+      <li><b>23 Aralık: ilk canlı sayfa</b><span>İşlemciyi, belleği ve ekran kartını telefonda gösteren sayfayı kurdum. Aynı gün bildirimleri ekledim.</span></li>
+      <li><b>24 Aralık: geçmiş ve güvenlik</b><span>Yedi günlük grafikler, elektrik gideri, güvenlik kaydı ve telefondan resim üretme geldi.</span></li>
+      <li><b>Aynı gün: kapanma dedektifi</b><span>Son dakikaların ölçümü artık diskte kalıyor. Bilgisayar aniden kapanırsa rapor buradan çıkıyor.</span></li>
+      <li><b>Sonra: bu sitenin camı</b><span>Arayüzü bu siteyle aynı dile geçirdim: canlı gökyüzü, cam Q ve cam kartlar.</span></li>
+    </ul>
+  </article>
+  <ul class="specs" style="margin-top:18px" aria-label="Sayılarla">
+    <li class="glass"><b>2</b><span>saniyede bir canlı ölçüm</span></li>
+    <li class="glass"><b>5</b><span>saniyede bir kara kutu kaydı</span></li>
+    <li class="glass"><b>7</b><span>günlük grafik geçmişi</span></li>
+    <li class="glass"><b>10</b><span>ayrı bildirim türü</span></li>
+  </ul>
+</section>
+
+<section id="systems" class="wrap">
+  <h2>Altında ne var</h2>
+  <p class="lead">Ölçümü Python yapıyor, telefondaki arayüz çerçevesiz HTML ve JavaScript.</p>
+  <ul class="trio">
+    <li class="glass rise"><h3>Kara kutu</h3><p>Uçaklardaki gibi: son ölçümler sürekli diske yazılıyor, elektrik gitse bile kayıt duruyor.</p></li>
+    <li class="glass rise"><h3>Emin değilse söylüyor</h3><p>Dedektif mavi ekran, ısı, bellek ve güç izlerine bakıyor. Kanıt yoksa neden uydurmuyor.</p></li>
+    <li class="glass rise"><h3>Kendisi yük olmuyor</h3><p>Sayfa kapalıyken grafik ölçümü 15 saniyede bire iniyor, ayrıntılı program listesi duruyor.</p></li>
+    <li class="glass rise"><h3>Haberi telefona geliyor</h3><p>Uzun iş bitince, ekran kartı ısınınca ya da disk dolunca bildirim geliyor. Gece sessiz kalabiliyor.</p></li>
+    <li class="glass rise"><h3>İnternete açık değil</h3><p>Sayfa yalnızca benim cihazlarımın olduğu özel bir ağdan açılıyor.</p></li>
+    <li class="glass rise"><h3>Sıra bekleyen resimler</h3><p>Bilgisayarda ağır bir iş varsa resim üretimi bekliyor, iş bitince kendiliğinden başlıyor.</p></li>
+  </ul>
+</section>
+
+<section id="iletisim" class="wrap end">
+  <h2>Şimdilik yalnız benim için.</h2>
+  <p class="lead">PC Monitor kendi bilgisayarıma göre kurulu ve herkese açık bir sürümü yok.</p>
+  <div class="links"><a class="btn solid" href="index.html#projeler">Diğer projeler</a><a class="btn" href="index.html#iletisim">Bana ulaş</a></div>
+</section>
+</main>
+<footer class="wrap">© 2026 Qedy Studios</footer>
+
+<dialog id="kutu" class="glass dar" aria-label="Galeri görseli">
+  <button class="btn" type="button" id="kapat">Kapat</button>
+  <img id="buyuk" alt="">
+  <div class="alt"><button class="btn" type="button" id="geri">Önceki</button><p id="yazi"></p><button class="btn" type="button" id="ileri">Sonraki</button></div>
+</dialog>
+
+<script src="assets/portfolio/en.js"></script>
+<script src="assets/portfolio/site.js"></script>
+</body>
+</html>

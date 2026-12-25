@@ -1,6 +1,6 @@
 # Ertuğrul Tuğ: kişisel site
 
-Portföy ve proje vitrini. Ana sayfa `index.html`, eski oyunun arşivi `qedy.html`, QEDY Topluluk proje sayfası `topluluk.html`, Qedy Music Maker proje sayfası `muzik.html`, Qedy Stream proje sayfası `yayin.html`, Zelda proje sayfası `zelda.html`, Qedy Office proje sayfası `ofis.html`. Çalışan stüdyo `studyo/`: qedy_music_maker deposunda `npx vite build --base=/studyo/` çıktısı, elle düzenlenmez. Ortak tasarım `assets/portfolio/site.css`, cam Q ve arka plan `assets/portfolio/site.js` içinde. Derleme adımı yok. İngilizce metinler `assets/portfolio/en.js` sözlüğünde; Türkçe bir metni değiştirince oradaki anahtarı da güncelleyin. `?lang=en` İngilizce açar.
+Portföy ve proje vitrini. Ana sayfa `index.html`, eski oyunun arşivi `qedy.html`, QEDY Topluluk proje sayfası `topluluk.html`, Qedy Music Maker proje sayfası `muzik.html`, Qedy Stream proje sayfası `yayin.html`, Zelda proje sayfası `zelda.html`, Qedy Office proje sayfası `ofis.html`, PC Monitor proje sayfası `monitor.html`. Çalışan stüdyo `studyo/`: qedy_music_maker deposunda `npx vite build --base=/studyo/` çıktısı, elle düzenlenmez. Ortak tasarım `assets/portfolio/site.css`, cam Q ve arka plan `assets/portfolio/site.js` içinde. Derleme adımı yok. İngilizce metinler `assets/portfolio/en.js` sözlüğünde; Türkçe bir metni değiştirince oradaki anahtarı da güncelleyin. `?lang=en` İngilizce açar.
 
 Yeni proje eklemek için `index.html` içindeki `projects` listesine bir satır ekleyin.
 
