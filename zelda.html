@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zelda: kendi bilgisayarımda çalışan yapay zekâ asistanı</title>
+<meta name="description" content="Zelda nasıl yapıldı: yerel yapay zekâ modeli, kendi seçtiği araçlar, uzun süreli hafıza ve 12 uzman ajan.">
+<meta name="theme-color" content="#04090f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://ertugrul-tug.github.io/zelda.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ertugrul-tug.github.io/zelda.html">
+<meta property="og:title" content="Zelda: kendi bilgisayarımda çalışan yapay zekâ asistanı">
+<meta property="og:description" content="Zelda nasıl yapıldı: yerel yapay zekâ modeli, kendi seçtiği araçlar, uzun süreli hafıza ve 12 uzman ajan.">
+<meta property="og:image" content="https://ertugrul-tug.github.io/assets/portfolio/zelda/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2304090f'/%3E%3Cg fill='none' stroke='%23bfeaff' stroke-width='8' stroke-linecap='round'%3E%3Ccircle cx='31' cy='30' r='15'/%3E%3Cpath d='M38 38l10 11'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
+<link rel="stylesheet" href="assets/portfolio/site.css">
+</head>
+<body>
+<a class="skip" href="#gallery">İçeriğe geç</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav class="glass" aria-label="Ana menü">
+  <a class="back" href="index.html">Ana sayfa</a><a href="#gallery">Ekranlar</a><a href="#story">Hikâye</a><a href="#systems">Altyapı</a>
+</nav>
+
+<main id="top">
+<header class="hero wrap">
+  <span class="tag">Yapay zekâ asistanı</span>
+  <h1>Zelda</h1>
+  <div class="row">
+    <p>Kendi bilgisayarımda çalışan asistan. Düşünüyor, doğru aracı seçiyor, sonucu kontrol ediyor ve hatırlıyor.</p>
+    <div class="cta"><a class="btn solid" href="#story">Nasıl yapıldı</a><a class="btn" href="#gallery">Ekranlar</a></div>
+  </div>
+</header>
+
+<section id="gallery" class="wrap">
+  <h2>Aklından geçenler</h2>
+  <p class="lead">Zelda bir işi yaparken ne düşündüğünü ve neye dokunduğunu gösteriyor.</p>
+  <div class="shots">
+    <figure class="glass"><button type="button" data-cap="Zihin paneli: her düşünce ve her araç açıkta"><img loading="lazy" width="1600" height="900" src="assets/portfolio/zelda/zihin.webp" alt="Düşünme, araç çağrısı, gözlem ve cevap adımlarını sırayla gösteren panel"></button><figcaption>Zihin paneli: her düşünce ve her araç açıkta</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Ajan ofisi: kim çalışıyor, kim bekliyor"><img loading="lazy" width="1600" height="900" src="assets/portfolio/zelda/ofis.webp" alt="Uzman ajanların masaları ve sağda canlı etkinlik akışı"></button><figcaption>Ajan ofisi: kim çalışıyor, kim bekliyor</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Genel bakış: soru, proje ve son işler tek ekranda"><img loading="lazy" width="1600" height="900" src="assets/portfolio/zelda/genel.webp" alt="Karşılama, soru kutusu ve sayaçlarla ana ekran"></button><figcaption>Genel bakış: soru, proje ve son işler tek ekranda</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Proje: hedefi ver, işi adımlara bölsün"><img loading="lazy" width="1600" height="900" src="assets/portfolio/zelda/proje.webp" alt="Hedef, aşama ve tamamlanan görevlerle proje ekranı"></button><figcaption>Proje: hedefi ver, işi adımlara bölsün</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Hafıza: ne hatırladığını görür, istersen silersin"><img loading="lazy" width="1600" height="900" src="assets/portfolio/zelda/hafiza.webp" alt="Kayıtlı notların kartlar hâlinde listesi"></button><figcaption>Hafıza: ne hatırladığını görür, istersen silersin</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Meows: ajanlar bitirdikleri işi paylaşıyor"><img loading="lazy" width="1600" height="900" src="assets/portfolio/zelda/meows.webp" alt="Ajanların sosyal medya benzeri paylaşım akışı"></button><figcaption>Meows: ajanlar bitirdikleri işi paylaşıyor</figcaption></figure>
+  </div>
+  <p class="note">Ekranlar uygulamanın kendisinden. Konuşma, görevler ve sayılar örnek olarak hazırlandı.</p>
+</section>
+
+<section id="story" class="wrap">
+  <h2>Üçüncü denemede oldu</h2>
+  <p class="lead">Aynı fikre üç kez başladım. Her seferinde biraz daha fazlasını kendi bilgisayarıma taşıdım.</p>
+  <article class="job glass rise">
+    <header><h3>Nasıl kuruldu</h3><p>2023’ten bugüne.</p></header>
+    <ul>
+      <li><b>2023: adı Umay’dı</b><span>Türkçe konuşan, sesle yanıt veren ilk deneme. Zekâsı buluttaki bir servisten geliyordu.</span></li>
+      <li><b>2024: model eve taşındı</b><span>Yapay zekâ modelini kendi bilgisayarımda çalıştırdım. Tek pencerelik, basit bir sohbetti.</span></li>
+      <li><b>Nisan 2026: iş yapmaya başladı</b><span>Zelda’yı baştan yazdım. Artık yalnızca cevap vermiyor; araç seçiyor, dosya okuyor, sonucu hatırlıyor.</span></li>
+      <li><b>Temmuz 2026: yeni yüz</b><span>Tüm ekranları yeniden tasarladım, sunucuyu da küçük parçalara ayırdım.</span></li>
+    </ul>
+  </article>
+  <ul class="specs" style="margin-top:18px" aria-label="Sayılarla">
+    <li class="glass"><b>88</b><span>kullanabildiği araç</span></li>
+    <li class="glass"><b>12</b><span>uzman ajan</span></li>
+    <li class="glass"><b>14</b><span>hazır Windows betiği</span></li>
+    <li class="glass"><b>3</b><span>yıldır süren bir fikir</span></li>
+  </ul>
+</section>
+
+<section id="systems" class="wrap">
+  <h2>Altında ne var</h2>
+  <p class="lead">Beyni ve sunucusu Python, ekranları HTML ve JavaScript.</p>
+  <ul class="trio">
+    <li class="glass rise"><h3>Düşün, yap, bak</h3><p>Zelda her adımda düşünüyor, bir araç çalıştırıyor ve sonucuna bakıyor. İş bitene kadar bunu tekrarlıyor.</p></li>
+    <li class="glass rise"><h3>Uydurmaya karşı fren</h3><p>Hiç araç çalıştırmadan “dosyayı kaydettim” derse cevap geri çevriliyor. Aynı yerde dönerse döngü kırılıyor.</p></li>
+    <li class="glass rise"><h3>Uzun süreli hafıza</h3><p>Notlar kelimeye göre değil, anlama göre aranıyor. Hepsi bilgisayardaki bir veritabanında duruyor.</p></li>
+    <li class="glass rise"><h3>Uzmanlardan oluşan ekip</h3><p>Büyük işler adımlara bölünüyor. Araştırmacı, yazar, kodcu ve eleştirmen sırayla çalışıyor, Zelda sonucu birleştiriyor.</p></li>
+    <li class="glass rise"><h3>Bilgisayardan çıkmayan zekâ</h3><p>Model, hafıza ve ses tanıma yerelde çalışıyor. İnternet yalnızca web araması ve hava durumu gibi işler için gerekiyor.</p></li>
+    <li class="glass rise"><h3>Asistandan fazlası</h3><p>Aynı arayüzde film ve müzik oynatıcısı, mesajlaşma, zamanlanmış görevler ve birlikte oynanan küçük oyunlar da var.</p></li>
+  </ul>
+</section>
+
+<section id="iletisim" class="wrap end">
+  <h2>Asistanım evde kalıyor.</h2>
+  <p class="lead">Zelda kişisel bir proje, bu yüzden herkese açık bir adresi yok. Diğer projelerden bazılarını hemen deneyebilirsin.</p>
+  <div class="links"><a class="btn solid" href="index.html#projeler">Diğer projeler</a><a class="btn" href="index.html#iletisim">Bana ulaş</a></div>
+</section>
+</main>
+<footer class="wrap">© 2026 Qedy Studios</footer>
+
+<dialog id="kutu" class="glass" aria-label="Galeri görseli">
+  <button class="btn" type="button" id="kapat">Kapat</button>
+  <img id="buyuk" alt="">
+  <div class="alt"><button class="btn" type="button" id="geri">Önceki</button><p id="yazi"></p><button class="btn" type="button" id="ileri">Sonraki</button></div>
+</dialog>
+
+<script src="assets/portfolio/en.js"></script>
+<script src="assets/portfolio/site.js"></script>
+</body>
+</html>
