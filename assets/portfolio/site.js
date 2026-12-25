@@ -286,3 +286,6 @@ sw.onclick=()=>{lang=lang==='tr'?'en':'tr';save(lang);url.searchParams.delete('l
 $('nav').after(sw);all();
 new MutationObserver(l=>{for(const m of l)m.type==='childList'?m.addedNodes.forEach(walk):walk(m.target)}).observe(document.documentElement,{childList:true,characterData:true,attributes:true,attributeFilter:ATTR,subtree:true});
 }
+
+// Ziyaretçi sayacı (GoatCounter, çerezsiz; localhost'ta saymaz)
+{const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://ertugrul-tug.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.append(s)}
