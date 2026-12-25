@@ -40,7 +40,8 @@ vec3 sky(vec2 p){
  c+=mix(A,vec3(1.),.45)*pow(a.a,7.)*ga*(.12+.55*la)+mix(B,vec3(1.),.4)*pow(b.a,7.)*gb*(.08+.45*lb);
  return c*(1.-.72*dust)*mix(.6,1.,smoothstep(-.3,.9,p.x))*(R.x<R.y?.72:1.);} // yazı tarafı daha loş
 `;
-const FS=UNI+`mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+const FS=UNI+`uniform float V;
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 mat3 Q;
 float map(vec3 p){p=Q*p;
  float ring=length(vec2(length(p.xy)-1.,p.z))-.33;
@@ -56,8 +57,8 @@ vec3 shade(vec2 uv){
  float b=dot(ro,rd),h=b*b-dot(ro,ro)+4.2;
  if(h>0.){
   float yw=.55*sin(T*.32)+M.x*.45+S*2.2,pt=-.28+.18*sin(T*.24)+M.y*.3;
-  mat2 y=rot(yw),x=rot(pt);
-  Q=mat3(1.,0.,0.,0.,x[0][0],x[0][1],0.,x[1][0],x[1][1])*mat3(y[0][0],0.,y[0][1],0.,1.,0.,y[1][0],0.,y[1][1]);
+  mat2 y=rot(yw),x=rot(pt),v=rot(V);
+  Q=mat3(1.,0.,0.,0.,x[0][0],x[0][1],0.,x[1][0],x[1][1])*mat3(y[0][0],0.,y[0][1],0.,1.,0.,y[1][0],0.,y[1][1])*mat3(1.,0.,0.,0.,v[0][0],v[0][1],0.,v[1][0],v[1][1]);
   float t=-b-sqrt(h),d=1.,near=1.;
   for(int i=0;i<56;i++){d=map(ro+rd*t);near=min(near,d);if(d<.0012||t>9.)break;t+=d;}
   if(d<.004){
@@ -148,12 +149,25 @@ else{
  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,gl.getParameter(gl.TEXTURE_BINDING_2D),0);
  gl.viewport(0,0,1024,1024);gl.useProgram(np);gl.drawArrays(gl.TRIANGLES,0,3);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.useProgram(pr);
  const X={};if(bp)for(const k of 'RTMABPDCKGVYEF')X[k]=gl.getUniformLocation(bp,k);
- const U={};for(const k of 'RTSZMOABP')U[k]=gl.getUniformLocation(pr,k);
+ const U={};for(const k of 'RTSZMOABPV')U[k]=gl.getUniformLocation(pr,k);
  // Bölüm başına iki ışık rengi: [soğuk, sıcak]
  const mood=[['#top',[.16,.62,.95],[1,.36,.18]],['#qedy',[.1,.42,1],[.1,.78,.85]],['#projeler',[.12,.66,.78],[1,.42,.26]],['#deneyim',[.12,.48,.95],[.1,.72,.7]],['#topluluk',[.14,.6,.9],[1,.38,.3]],['#yetkinlik',[.2,.5,.95],[1,.62,.3]],['#trailer',[.1,.42,1],[.1,.78,.85]],['#story',[.2,.45,.95],[1,.36,.18]],['#systems',[.12,.66,.78],[1,.5,.3]],['#sectors',[.16,.5,1],[1,.42,.2]],['#gallery',[.1,.55,.85],[.12,.7,.65]],['#devlog',[.2,.5,.95],[1,.6,.3]],['#iletisim',[.2,.68,1],[1,.34,.24]]]
   .map(([s,a,b])=>[$(s+':not(dialog)'),a,b]).filter(m=>m[0]);
  let A=[...mood[0][1]],B=[...mood[0][2]],mx=0,my=0,tx=0,ty=0,q=1,slow=0,last=0,id=0,sy=scrollY,sm=0,ya=0,busy=false;
  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=1-e.clientY/innerHeight*2},{passive:true});
+ // Q tutulup çevrilir: yaw/pit açı (radyan), vy/vp hız (radyan/sn), at: ekrandaki yeri [x, y, yarıçap]
+ let yaw=0,pit=0,vy=0,vp=0,hold=null,at=[0,0,0];const root=document.documentElement;
+ const onQ=e=>Math.hypot(e.clientX-at[0],e.clientY-at[1])<at[2]&&!e.target.closest?.('a,button,dialog,video,.glass,h1,h2,h3,p,footer');
+ addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button||!onQ(e))return;hold={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp};vy=vp=0;root.classList.add('tut')});
+ addEventListener('pointermove',e=>{
+  if(!hold){if(e.pointerType==='mouse')root.classList.toggle('ust',!!onQ(e));return}if(e.pointerId!==hold.id)return;
+  const k=1.2/at[2],a=(e.clientX-hold.x)*k,b=(e.clientY-hold.y)*k,dt=Math.max(4,e.timeStamp-hold.t)/1000,lim=v=>Math.max(-14,Math.min(14,v));
+  yaw+=a;pit=Math.max(-1.3,Math.min(1.3,pit+b));vy+=(lim(a/dt)-vy)*.4;vp+=(lim(b/dt)-vp)*.4;hold.x=e.clientX;hold.y=e.clientY;hold.t=e.timeStamp;if(still.matches)draw(0)},{passive:true});
+ for(const k of ['pointerup','pointercancel'])addEventListener(k,e=>{if(e.pointerId!==hold?.id)return;if(still.matches||e.timeStamp-hold.t>90)vy=vp=0;hold=null;root.classList.remove('tut')});
+ // bırakınca savrulur, yavaşlayınca en yakın düz duruşa yaylanır
+ const spin=d=>{if(hold||still.matches)return;
+  vy*=Math.exp(-d*1.1);if(Math.abs(vy)<1.6)vy-=((yaw-Math.round(yaw/6.28319)*6.28319)*4+vy*2.6)*d;yaw+=vy*d;
+  vp-=(pit*9+vp*4)*d;pit+=vp*d};
  const size=()=>{const k=Math.min(devicePixelRatio||1,1.5)*q;cv.width=Math.round(innerWidth*k);cv.height=Math.round(cv.clientHeight*k);gl.viewport(0,0,cv.width,cv.height)};
  const ease=x=>x*x*(3-2*x);
  // Buton ve kart camları aynı tuvalde çizilip kendi tuvallerine kopyalanır, sonra gökyüzü üstüne yazar
@@ -179,7 +193,7 @@ else{
   const vh=cv.clientHeight,max=Math.max(1,document.documentElement.scrollHeight-innerHeight),f=still.matches||!sm?1:1-Math.exp(-(now-last)/110);
   sy+=(scrollY-sy)*f;sm+=(max-sm)*f;// Q sayfa boyunca tam tur atar (2π/2.2), sonda geri sarmaz; uzun atlamada dönüş hızı sınırlı
   const yt=still.matches?0:sy/sm*Math.max(1,Math.round(sm/vh*.1))*2.856,yd=.0014*Math.min(60,now-last);
-  ya+=still.matches?-ya:Math.max(-yd,Math.min(yd,yt-ya));busy=Math.abs(scrollY-sy)>.5||Math.abs(yt-ya)>.002;
+  ya+=still.matches?-ya:Math.max(-yd,Math.min(yd,yt-ya));spin(Math.min(.05,Math.max(0,now-last)/1000));busy=!!hold||Math.abs(scrollY-sy)>.5||Math.abs(yt-ya)>.002||Math.abs(vy)+Math.abs(vp)>.05;
   const y=Math.max(0,sy),s=Math.min(y/vh,1),end=ease(Math.max(0,Math.min(1,1-(sm-y)/vh)));
   let m=mood[0];for(const k of mood)if(k[0].getBoundingClientRect().top<vh*.5)m=k;
   const k=still.matches?1:.05;for(let i=0;i<3;i++){A[i]+=(m[1][i]-A[i])*k;B[i]+=(m[2][i]-B[i])*k}
@@ -188,8 +202,9 @@ else{
   if(bp&&(odd^=1)|still.matches)glass(still.matches?2:now/1000,still.matches?0:y/vh);
   // Q açılışta sağda, projelerde kenara çekilir, sonda geri gelir
   const x0=tall?0:asp*.47,y0=tall?.34:.16,z0=tall?asp*.92:.98;
-  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,still.matches?2:now/1000);gl.uniform1f(U.S,ya);
-  gl.uniform1f(U.P,still.matches?0:y/vh);gl.uniform1f(U.Z,z0*(1+go*.25));gl.uniform2f(U.M,mx,my);gl.uniform2f(U.O,x0+go*asp*(tall?.8:.3),y0+go*.1);
+  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,still.matches?2:now/1000);gl.uniform1f(U.S,ya-yaw/2.2);gl.uniform1f(U.V,pit);
+  gl.uniform1f(U.P,still.matches?0:y/vh);const ox=x0+go*asp*(tall?.8:.3),oy=y0+go*.1,oz=z0*(1+go*.25);at=[(ox/asp+1)*innerWidth/2,(1-oy)*vh/2,oz*vh*.4];
+  gl.uniform1f(U.Z,oz);gl.uniform2f(U.M,mx,my);gl.uniform2f(U.O,ox,oy);
   gl.uniform3fv(U.A,A);gl.uniform3fv(U.B,B);gl.drawArrays(gl.TRIANGLES,0,3)};
  const tick=now=>{id=requestAnimationFrame(tick);
   const dt=now-last;if(!busy&&scrollY>innerHeight&&dt<30)return; // açılıştan sonra 30 fps yeter
@@ -214,6 +229,36 @@ box.onclick=e=>{if(e.target===box)box.close()};
 box.onkeydown=e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)};
 }
 
+// Baloncuk: set() yerini değiştirir; yolda uzar, varınca kenara yaslanıp ezilir, titreyip eski hâline döner
+const glide=(b,set)=>{
+ const at=()=>{const s=getComputedStyle(b);return [s.left,s.top,s.width,s.height].map(parseFloat)},a=at();
+ b.getAnimations().forEach(x=>x.cancel());set();const z=at(),m=Math.abs(z[0]-a[0])>=Math.abs(z[1]-a[1])?0:1,d=z[m]-a[m];
+ if(still.matches||Math.abs(d)<1)return;
+ const q=Math.min(z[m+2]*.38,16),st=Math.min(Math.abs(d)*.55,z[m+2]*1.1,70);
+ b.animate([[0,0,0,0],[.2,.42,st,-.2],[.38,1,-q,.2],[.54,1,q*.42,-.1],[.7,1,-q*.2,.06],[.85,1,q*.08,-.02],[1,1,0,0]].map(([offset,k,w,h])=>{
+  const v=a.map((x,i)=>x+(z[i]-x)*k),n=1-m;h*=z[n+2];
+  v[m+2]+=w;v[m]-=k<1?w/2:d>0?w:0;v[n+2]+=h;v[n]-=h/2;
+  return {offset,easing:'ease-in-out',left:v[0]+'px',top:v[1]+'px',width:v[2]+'px',height:v[3]+'px'}}),820)};
+// Kutuya baloncuk ekler; dönen işlev onu verilen öğenin üstüne götürür (öğe yoksa gizler)
+const rider=(box,pad=0)=>{
+ const b=document.createElement('i');b.className='bal';b.style.opacity=0;let el=null;
+ const put=()=>{if(!el?.offsetWidth){b.style.opacity=0;return}
+  Object.assign(b.style,{opacity:1,left:el.offsetLeft-pad+'px',top:el.offsetTop-pad+'px',width:el.offsetWidth+2*pad+'px',height:el.offsetHeight+2*pad+'px'})};
+ const ro=new ResizeObserver(put);for(const c of box.children)ro.observe(c);box.append(b);
+ return e=>{if(e===el)return;const hop=el?.offsetWidth&&e?.offsetWidth;el=e;hop?glide(b,put):put()}};
+
+// Menü: baloncuk bulunulan bölümde durur, fareyle gezilen başlığa gider
+{
+const nav=$('nav'),go=rider(nav),links=[...nav.querySelectorAll('a[href^="#"]')].map(a=>[a,$(a.getAttribute('href'))]);let cur=null,over=null,aim=null;
+const set=()=>go(over||aim||cur);
+const spy=()=>{let n=null;for(const [a,s] of links)if(s.getBoundingClientRect().top<innerHeight*.5)n=a;
+ if(n!==cur){cur?.removeAttribute('aria-current');n?.setAttribute('aria-current','true');cur=n}if(aim===cur)aim=null;set()};
+nav.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'){over=e.target.closest('a')||over;set()}});
+nav.addEventListener('pointerleave',()=>{over=null;set()});
+for(const k of ['wheel','pointerdown','keydown'])addEventListener(k,()=>{aim=null},{passive:true}); // kullanıcı kendisi kaydırırsa hedef bırakılır
+for(const [a] of links)a.addEventListener('click',()=>{aim=a;set()});
+addEventListener('scroll',spy,{passive:true});spy();
+}
 // Dil: ?lang=en|tr > kayıtlı seçim > tarayıcı dili. Sözlük en.js içinde; sonradan yazılan metinleri de gözlemci çevirir
 {
 const url=new URL(location),save=v=>{try{localStorage.lang=v}catch{}},ok=v=>v==='en'||v==='tr'?v:0,ATTR=['aria-label','alt','content'];
@@ -227,9 +272,9 @@ const put=(n,k,get,set)=>{const v=get();if(!v||!v.trim())return;let m=memo.get(n
 const walk=n=>{
  if(n.nodeType===3){if(!n.parentElement?.closest('script,style'))put(n,'t',()=>n.data,v=>n.data=v);return}
  if(n.nodeType!==1)return;for(const a of ATTR)put(n,a,()=>n.getAttribute(a),v=>n.setAttribute(a,v));n.childNodes.forEach(walk)};
-const sw=document.createElement('button');sw.id='dil';sw.type='button';sw.className='glass';sw.innerHTML='<span>TR</span><span>EN</span>';
+const sw=document.createElement('button');sw.id='dil';sw.type='button';sw.className='glass';sw.innerHTML=`<span><svg viewBox="0 0 24 24"><path fill="#e30a17" d="M0 0h24v24H0z"/><circle cx="10.6" cy="12" r="6" fill="#fff"/><circle cx="12.1" cy="12" r="4.8" fill="#e30a17"/><path fill="#fff" transform="translate(15.6 12)" d="M-3 0L2.427-1.763-.927 2.853V-2.853L2.427 1.763z"/></svg></span><span><svg viewBox="15 0 30 30"><clipPath id="uk"><path d="M30 15h30v15zv15H0zH0V15zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v30H0z"/><path stroke="#fff" stroke-width="6" d="M0 0l60 30M60 0L0 30"/><path clip-path="url(#uk)" stroke="#c8102e" stroke-width="4" d="M0 0l60 30M60 0L0 30"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#c8102e" stroke-width="6" d="M30 0v30M0 15h60"/></svg></span><i></i>`;
 const all=()=>{document.documentElement.lang=lang;sw.setAttribute('aria-label',lang==='tr'?'Switch to English':'Türkçeye geç');walk(document.documentElement)};
-sw.onclick=()=>{lang=lang==='tr'?'en':'tr';save(lang);url.searchParams.delete('lang');url.hash=location.hash;history.replaceState(null,'',url);all()};
+sw.onclick=()=>{lang=lang==='tr'?'en':'tr';save(lang);url.searchParams.delete('lang');url.hash=location.hash;history.replaceState(null,'',url);glide(sw.querySelector('i'),all)};
 $('nav').after(sw);all();
 new MutationObserver(l=>{for(const m of l)m.type==='childList'?m.addedNodes.forEach(walk):walk(m.target)}).observe(document.documentElement,{childList:true,characterData:true,attributes:true,attributeFilter:ATTR,subtree:true});
 }

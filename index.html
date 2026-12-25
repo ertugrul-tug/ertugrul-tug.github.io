@@ -238,10 +238,10 @@ void main(){
 const pc=$('#planet'),g2=pc.getContext('webgl',{antialias:false,alpha:false}),pp=g2&&make(g2,PS);
 let cur=0,now=worlds[0].slice(2).flat(),pid=0;
 const choose=i=>{cur=i;$('#wname').textContent=worlds[i][0];$('#wtext').textContent=worlds[i][1];
- [...$('#pick').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));if(still.matches)paint(0)};
+ picks.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));ride(picks[i]);if(still.matches)paint(0)};
 let paint=()=>{};
 $('#pick').innerHTML=worlds.map((w,i)=>`<button class="btn" type="button" style="--t:${tint[i][0]};--t2:${tint[i][1]}">${w[0]}</button>`).join('');
-[...$('#pick').children].forEach((b,i)=>b.onclick=()=>choose(i));
+const picks=[...$('#pick').children],ride=rider($('#pick'),5);picks.forEach((b,i)=>b.onclick=()=>choose(i));
 if(pp){
  g2.useProgram(pp);g2.bindBuffer(g2.ARRAY_BUFFER,g2.createBuffer());g2.bufferData(g2.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g2.STATIC_DRAW);
  g2.enableVertexAttribArray(0);g2.vertexAttribPointer(0,2,g2.FLOAT,false,0,0);
