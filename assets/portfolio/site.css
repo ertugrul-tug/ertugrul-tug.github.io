@@ -134,6 +134,16 @@ dialog .btn{position:absolute;right:0;top:-64px;min-height:48px}
   .rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
   @keyframes rise{from{translate:0 70px;scale:.955}}
 }}
+@media(prefers-reduced-motion:no-preference){
+  .giris body{background:#04090f}.hero{overflow-anchor:none}
+  .giris:not(.basla) :is(#sky,nav,#dil,.hero *){animation-play-state:paused!important}
+  .giris #sky{animation:bel .7s both}
+  .giris .hero h1{animation:bel 1s .95s cubic-bezier(.2,.8,.2,1) both,cik 1s .95s cubic-bezier(.2,.8,.2,1) both}
+  .giris .hero p{animation:bel .9s 1.2s both,cik .9s 1.2s cubic-bezier(.2,.8,.2,1) both}
+  .giris .hero .cta{animation:bel .9s 1.4s both,cik .9s 1.4s cubic-bezier(.2,.8,.2,1) both}
+  .giris nav,.giris #dil{animation:bel .8s 1.6s both}
+  @keyframes bel{from{opacity:0}}@keyframes cik{from{translate:0 36px}}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media(prefers-reduced-transparency:reduce){.glass,.btn{background:#12222e;-webkit-backdrop-filter:none;backdrop-filter:none}}
 

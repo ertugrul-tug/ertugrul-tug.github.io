@@ -19,6 +19,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
 <link rel="stylesheet" href="assets/portfolio/site.css">
+<script>
+// Açılış animasyonu: siteye ilk girişte ve yenilemede oynar; arşivden dönüşte, geri tuşunda ve bölüm linkinde oynamaz
+{const t=performance.getEntriesByType('navigation')[0]?.type;if(!location.hash&&(t==='reload'||t!=='back_forward'&&!document.referrer.startsWith(location.origin))){const c=document.documentElement.classList;c.add('giris');setTimeout(()=>c.remove('giris'),7000)}} // site.js gelmezse yazılar yine görünür
+</script>
 </head>
 <body>
 <a class="skip" href="#projeler">Projelere geç</a>

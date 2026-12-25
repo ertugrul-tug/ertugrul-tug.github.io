@@ -6,10 +6,13 @@ const still=matchMedia('(prefers-reduced-motion:reduce)');
 addEventListener('pointermove',e=>{const g=e.target.closest?.('.btn,.glass');if(!g)return;
  const r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')},{passive:true});
 
+// Açılış yazıları .basla gelince akar: Q'nun ilk karesi hazır olunca, WebGL yoksa hemen
+const basla=()=>{const c=document.documentElement.classList;if(c.contains('basla'))return;c.add('basla');setTimeout(()=>c.remove('giris'),3200)};
+
 // Arka plan: uzay ve içinden ışık kırılan cam Q
 const cv=$('#sky'),gl=cv.getContext('webgl',{antialias:false,powerPreference:'high-performance'});
 const UNI=`precision highp float;
-uniform vec2 R;uniform float T,S,Z,P;uniform vec2 M,O;uniform sampler2D N;uniform vec3 A,B;
+uniform vec2 R;uniform float T,S,Z,P,W;uniform vec2 M,O;uniform sampler2D N;uniform vec3 A,B;
 `,LIT=`vec3 nor(vec3 p){vec2 e=vec2(.002,-.002);return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
 float box(vec3 d,vec3 l,float w){return smoothstep(w,1.,dot(d,normalize(l)));}
 // cam nesnenin içinde yansıyan stüdyo
@@ -24,7 +27,7 @@ vec3 h3(vec2 p){vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));q+=dot(q,q.yxz+33.33
 // n: sıklık, r: yarıçap (piksel), k: görünen oran, v: kaydırma hızı
 vec3 stars(vec2 p,float n,float r,float k,float v){
  p.y-=P*v;p+=M*v*.12;vec2 g=p*n,i=floor(g);vec3 h=h3(i+n);if(h.z>k)return vec3(0.);
- vec2 d=(fract(g)-.2-.6*h.xy)/n*R.y*.5;float w=h.z/k,l=dot(d,d)/(r*r);
+ vec2 d=(fract(g)-.2-.6*h.xy)/n*R.y*.5,o=normalize(p+.001);d-=o*dot(d,o)*min(W*1.4,.97);float w=h.z/k,l=dot(d,d)/(r*r);
  float s=exp(-l)+.06*exp(-l*.05)*step(1.3,r);
  s+=step(1.6,r)*.5*(exp(-abs(d.x)*2.-abs(d.y)*.22)+exp(-abs(d.y)*2.-abs(d.x)*.22));
  return mix(vec3(.62,.8,1.),vec3(1.,.8,.62),h.x)*s*(.35+.65*w*w)*(.8+.2*sin(T*(.6+h.y*1.8)+h.x*40.));}
@@ -52,7 +55,7 @@ float map(vec3 p){p=Q*p;
 vec3 shade(vec2 uv){
  edge=0.;
  vec3 col=sky(uv);
- col+=stars(uv,34.,.75,.5,.12)*.55+stars(uv,15.,1.05,.42,.22)*.9+stars(uv,4.2,1.9,.3,.36);
+ col+=stars(uv*(1.+W*.5),34.,.75,.5,.12)*.55+stars(uv*(1.+W*1.1),15.,1.05,.42,.22)*.9+stars(uv*(1.+W*2.),4.2,1.9,.3,.36);
  vec3 ro=vec3(0.,0.,6.),rd=normalize(vec3((uv-O)/Z,-3.));
  float b=dot(ro,rd),h=b*b-dot(ro,ro)+4.2;
  if(h>0.){
@@ -149,7 +152,7 @@ else{
  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,gl.getParameter(gl.TEXTURE_BINDING_2D),0);
  gl.viewport(0,0,1024,1024);gl.useProgram(np);gl.drawArrays(gl.TRIANGLES,0,3);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.useProgram(pr);
  const X={};if(bp)for(const k of 'RTMABPDCKGVYEF')X[k]=gl.getUniformLocation(bp,k);
- const U={};for(const k of 'RTSZMOABPV')U[k]=gl.getUniformLocation(pr,k);
+ const U={};for(const k of 'RTSZMOABPVW')U[k]=gl.getUniformLocation(pr,k);
  // Bölüm başına iki ışık rengi: [soğuk, sıcak]
  const mood=[['#top',[.16,.62,.95],[1,.36,.18]],['#qedy',[.1,.42,1],[.1,.78,.85]],['#projeler',[.12,.66,.78],[1,.42,.26]],['#deneyim',[.12,.48,.95],[.1,.72,.7]],['#topluluk',[.14,.6,.9],[1,.38,.3]],['#yetkinlik',[.2,.5,.95],[1,.62,.3]],['#trailer',[.1,.42,1],[.1,.78,.85]],['#story',[.2,.45,.95],[1,.36,.18]],['#systems',[.12,.66,.78],[1,.5,.3]],['#sectors',[.16,.5,1],[1,.42,.2]],['#gallery',[.1,.55,.85],[.12,.7,.65]],['#devlog',[.2,.5,.95],[1,.6,.3]],['#iletisim',[.2,.68,1],[1,.34,.24]]]
   .map(([s,a,b])=>[$(s+':not(dialog)'),a,b]).filter(m=>m[0]);
@@ -168,6 +171,8 @@ else{
  const spin=d=>{if(hold||still.matches)return;
   vy*=Math.exp(-d*1.1);if(Math.abs(vy)<1.6)vy-=((yaw-Math.round(yaw/6.28319)*6.28319)*4+vy*2.6)*d;yaw+=vy*d;
   vp-=(pit*9+vp*4)*d;pit+=vp*d};
+ // Açılış: Q uzaktan dönerek gelir, yerine hafif yaylanarak oturur. geç: animasyonda geçen süre (takılan kare atlatmaz)
+ let gec=root.classList.contains('giris')&&scrollY<9&&!still.matches?0:9999,kare=0;
  const size=()=>{const k=Math.min(devicePixelRatio||1,1.5)*q;cv.width=Math.round(innerWidth*k);cv.height=Math.round(cv.clientHeight*k);gl.viewport(0,0,cv.width,cv.height)};
  const ease=x=>x*x*(3-2*x);
  // Buton ve kart camları aynı tuvalde çizilip kendi tuvallerine kopyalanır, sonra gökyüzü üstüne yazar
@@ -202,9 +207,10 @@ else{
   if(bp&&(odd^=1)|still.matches)glass(still.matches?2:now/1000,still.matches?0:y/vh);
   // Q açılışta sağda, projelerde kenara çekilir, sonda geri gelir
   const x0=tall?0:asp*.47,y0=tall?.34:.16,z0=tall?asp*.92:.98;
-  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,still.matches?2:now/1000);gl.uniform1f(U.S,ya-yaw/2.2);gl.uniform1f(U.V,pit);
-  gl.uniform1f(U.P,still.matches?0:y/vh);const ox=x0+go*asp*(tall?.8:.3),oy=y0+go*.1,oz=z0*(1+go*.25);at=[(ox/asp+1)*innerWidth/2,(1-oy)*vh/2,oz*vh*.4];
-  gl.uniform1f(U.Z,oz);gl.uniform2f(U.M,mx,my);gl.uniform2f(U.O,ox,oy);
+  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,still.matches?2:now/1000);gl.uniform1f(U.V,pit);
+  gl.uniform1f(U.P,still.matches?0:y/vh);if(kare++)basla();if(kare>1)gec+=Math.max(0,Math.min(50,now-last));const a=still.matches?1:Math.min(1,gec/2800)**1.3,far=(1-a)**4,k0=1-Math.exp(-4.4*a)*Math.cos(5*a)*(1-a);
+  const ox=(x0+go*asp*(tall?.8:.3))*(1-far),oy=(y0+go*.1)*(1-far)+far*.12,oz=z0*(1+go*.25)*Math.max(.03,k0);at=[(ox/asp+1)*innerWidth/2,(1-oy)*vh/2,oz*vh*.4];
+  gl.uniform1f(U.S,ya-yaw/2.2-far*4.3);gl.uniform1f(U.W,(1-a)**3);gl.uniform1f(U.Z,oz);gl.uniform2f(U.M,mx,my);gl.uniform2f(U.O,ox,oy);
   gl.uniform3fv(U.A,A);gl.uniform3fv(U.B,B);gl.drawArrays(gl.TRIANGLES,0,3)};
  const tick=now=>{id=requestAnimationFrame(tick);
   const dt=now-last;if(!busy&&scrollY>innerHeight&&dt<30)return; // açılıştan sonra 30 fps yeter
@@ -214,10 +220,12 @@ else{
  let sw=innerWidth,sh=cv.clientHeight;addEventListener('resize',()=>{if(innerWidth===sw&&cv.clientHeight===sh)return;sw=innerWidth;sh=cv.clientHeight;size();draw(still.matches?0:performance.now())});
  addEventListener('scroll',()=>{if(still.matches)draw(0)},{passive:true});
  document.addEventListener('visibilitychange',run);still.addEventListener('change',run);
- cv.addEventListener('webglcontextlost',()=>{cancelAnimationFrame(id);cv.remove();document.documentElement.classList.remove('cam')});
+ cv.addEventListener('webglcontextlost',()=>{cancelAnimationFrame(id);cv.remove();document.documentElement.classList.remove('cam');basla()});
  size();run();for(const k of ['load','click'])addEventListener(k,()=>{if(still.matches)requestAnimationFrame(()=>draw(0))}); // hareket azaltılmışsa yalnız gerektiğinde çizilir
 }
 }
+
+if(!document.documentElement.classList.contains('cam'))basla();
 
 // Galeri: kareye tıklayınca büyür, ok tuşlarıyla gezilir
 if($('#kutu')){
