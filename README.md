@@ -1,6 +1,6 @@
 # Ertuğrul Tuğ: kişisel site
 
-Portföy ve proje vitrini. Ana sayfa `index.html`, eski oyunun arşivi `qedy.html`, QEDY Topluluk proje sayfası `topluluk.html`, Qedy Music Maker proje sayfası `muzik.html`, Qedy Stream proje sayfası `yayin.html`, Zelda proje sayfası `zelda.html`, Qedy Office proje sayfası `ofis.html`, PC Monitor proje sayfası `monitor.html`. Çalışan stüdyo `studyo/`: qedy_music_maker deposunda `npx vite build --base=/studyo/` çıktısı, elle düzenlenmez. Ortak tasarım `assets/portfolio/site.css`, cam Q ve arka plan `assets/portfolio/site.js` içinde. Derleme adımı yok. İngilizce metinler `assets/portfolio/en.js` sözlüğünde; Türkçe bir metni değiştirince oradaki anahtarı da güncelleyin. `?lang=en` İngilizce açar.
+Portföy ve proje vitrini. Ana sayfa `index.html`, eski oyunun arşivi `qedy.html`, QEDY Topluluk proje sayfası `topluluk.html`, Qedy Music Maker proje sayfası `muzik.html`, Qedy Stream proje sayfası `yayin.html`, Zelda proje sayfası `zelda.html`, Qedy Office proje sayfası `ofis.html`, PC Monitor proje sayfası `monitor.html`. Özgeçmiş `cv.html`, bulunamayan adresler `404.html`. Çalışan stüdyo `studyo/`: qedy_music_maker deposunda `npx vite build --base=/studyo/` çıktısı, elle düzenlenmez. Ortak tasarım `assets/portfolio/site.css`, cam Q ve arka plan `assets/portfolio/site.js` içinde. Derleme adımı yok. İngilizce metinler `assets/portfolio/en.js` sözlüğünde; Türkçe bir metni değiştirince oradaki anahtarı da güncelleyin. `?lang=en` İngilizce açar.
 
 Yeni proje eklemek için `index.html` içindeki `projects` listesine bir satır ekleyin.
 
@@ -50,3 +50,7 @@ silinmez, Fragman bölümünde güncel kurgunun altında arşiv olarak kalır. H
 export (1080p60) web için yeniden sıkıştırılır — `-crf 25 -preset slow
 -movflags +faststart` ile ~44 MB'tan ~15 MB'a iniyor, çözünürlük/kare hızı aynı
 kalıyor.
+
+Yeni sayfa eklenince `sitemap.xml` dosyasına da bir satır eklenir. `cv.html` değişince PDF'ler yenilenir (site `python -m http.server 8941` ile açıkken, İngilizcesi için `?lang=en` ve `ertugrul-tug-cv.pdf`):
+
+    chrome --headless --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=assets/portfolio/cv/ertugrul-tug-ozgecmis.pdf "http://127.0.0.1:8941/cv.html?lang=tr"

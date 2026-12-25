@@ -633,5 +633,24 @@ const EN={
 "Şimdilik yalnız benim için.":"Just for me, for now.",
 "PC Monitor kendi bilgisayarıma göre kurulu ve herkese açık bir sürümü yok.":"PC Monitor is set up for my own computer and has no public release.",
 "PC Monitor: Proje sayfası":"PC Monitor: Project page",
-"PC Monitor: ana ekran, canlı kullanım ve kapanma raporu üç telefonda":"PC Monitor: home, live usage and a shutdown report on three phones"
+"PC Monitor: ana ekran, canlı kullanım ve kapanma raporu üç telefonda":"PC Monitor: home, live usage and a shutdown report on three phones",
+
+// cv.html ve 404.html
+"Uzayda kayboldun: Ertuğrul Tuğ":"Lost in space: Ertuğrul Tuğ",
+"Aradığın sayfa burada değil.":"The page you are looking for is not here.",
+"Hata 404":"Error 404",
+"Uzayda":"Lost in",
+"kayboldun":"space",
+"Bu adreste bir sayfa yok. Dönmeden önce Q’yu tutup çevirebilirsin.":"There is no page at this address. Before you head back, grab the Q and give it a spin.",
+"Eve dön":"Go home",
+"Yıldız sistemini keşfettiğin, fabrika ve gemi kurduğun uzay oyunu. Geliştiriliyor.":"A space game where you explore a star system and build factories and ships. In development.",
+"Oyuncular için sosyal platform. Web ve Android uygulaması aynı sunucuyu kullanıyor, Android sürümü Google Play’de.":"A social platform for gamers. The web and Android apps share one server, and the Android version is on Google Play.",
+"Üç oyun yarışması, her birinde 72 saatte bir oyun. Tek başıma ve ekiple.":"Three game jams, one game in 72 hours each. Solo and in teams.",
+"Özgeçmiş: Ertuğrul Tuğ":"CV: Ertuğrul Tuğ",
+"Ertuğrul Tuğ’un özgeçmişi: full-stack yazılım geliştirme, oyun, yapay zekâ araçları, eğitim ve projeler. PDF olarak indirilebilir.":"Ertuğrul Tuğ’s CV: full-stack development, games, AI tools, education and projects. Available as a PDF.",
+"PDF indir":"Get PDF",
+"Özgeçmiş":"CV",
+"Kocaeli, Türkiye":"Kocaeli, Türkiye",
+"Eğitim ve diller":"Education and languages",
+"Özgeçmişi aç":"Open my CV"
 };
