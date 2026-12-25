@@ -175,9 +175,9 @@
 <script src="assets/portfolio/site.js"></script>
 <script>
 {
-// Yeni proje eklemek için bu listeye bir satır ekle. mix: [dil, yüzde]
+// Yeni proje eklemek için bu listeye bir satır ekle. mix: [dil, yüzde], s: proje sayfası
 const projects=[
- {n:'QEDY Topluluk',t:'Oyuncular için sosyal platform: akış, klipler, mesajlar, sesli odalar, ekip bulma ve mini oyunlar. Web uygulaması ve yerel Android uygulaması aynı sunucuyu kullanıyor. Android sürümü Google Play’de.',u:'https://play.google.com/store/apps/details?id=com.zeldaapp.qedy',l:'Google Play',mix:[['Kotlin',33],['Java',24],['HTML',20],['TypeScript',11],['Diğer',12]]},
+ {n:'QEDY Topluluk',t:'Oyuncular için sosyal platform: akış, klipler, mesajlar, sesli odalar, ekip bulma ve mini oyunlar. Web uygulaması ve yerel Android uygulaması aynı sunucuyu kullanıyor. Android sürümü Google Play’de.',s:'topluluk.html',img:'topluluk/town.webp',alt:'Taş yollu, evli bir sahil kasabasında duran oyuncu karakteri',u:'https://play.google.com/store/apps/details?id=com.zeldaapp.qedy',l:'Google Play',mix:[['Kotlin',33],['Java',24],['HTML',20],['TypeScript',11],['Diğer',12]]},
  {n:'Qedy Music Maker',t:'Tarayıcıda çalışan müzik stüdyosu. Piyano rulosu, 32 hazır parça, otomatik beste ve WAV, MP3, OGG çıktısı.',img:'music-maker.webp',alt:'Qedy Music Maker arayüzü: piyano rulosu ve klavye',u:'https://github.com/ertugrul-tug/qedy_music_maker',l:'Kaynak kodu',mix:[['JavaScript',82],['CSS',12],['HTML',6]]},
  {n:'Qedy Stream',t:'Twitch yayınlarım için kumanda paneli, OBS katmanları ve 624 oyunluk aranabilir kütüphane.',img:'stream.webp',alt:'Kaptan Qedy yayın sayfası: kedi logosu ve yelkenliler',u:'https://ertugrul-tug.github.io/stream-library/',l:'Canlı sayfa',mix:[['Python',64],['HTML',19],['JavaScript',16],['Diğer',1]]},
  {n:'Zelda',t:'İnternetsiz çalışan yapay zekâ asistanı. Düşünür, araç seçer, sonucu değerlendirir ve hatırlar.',mix:[['Python',34],['HTML',33],['CSS',14],['JavaScript',12],['Diğer',7]]},
@@ -186,7 +186,7 @@ const projects=[
 ];
 const hue={'C++':'#6fb7ff',Python:'#ffd479',Kotlin:'#ff8a66',Java:'#ffb27a',HTML:'#ff6f7d',TypeScript:'#5fd0ff',JavaScript:'#ffe9a8',CSS:'#8df0d2','Diğer':'#dfe8ee'};
 $('#grid').innerHTML=projects.map(p=>`<article class="card glass rise"><h3>${p.n}</h3><p>${p.t}</p>${
- p.u?`<a class="btn go" href="${p.u}" aria-label="${p.n}: ${p.l}">${p.l}</a>`:''}${
+ p.u||p.s?`<div class="acts">${p.s?`<a class="btn go" href="${p.s}" aria-label="${p.n}: Proje sayfası">Proje sayfası</a>`:''}${p.u?`<a class="btn go" href="${p.u}" aria-label="${p.n}: ${p.l}">${p.l}</a>`:''}</div>`:''}${
  p.img?`<div class="shot"><img loading="lazy" src="assets/portfolio/${p.img}" alt="${p.alt}"></div>`:''}<div class="mix"><div class="bar" aria-hidden="true">${
  p.mix.map(([k,v])=>`<i style="flex:${v};--c:${hue[k]}"></i>`).join('')}</div><small>${
  p.mix.map(([k,v])=>`<span style="--c:${hue[k]}">${k} %${v}</span>`).join('')}</small></div></article>`).join('');

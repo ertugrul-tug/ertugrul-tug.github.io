@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QEDY Topluluk: oyuncular için sosyal platform</title>
+<meta name="description" content="QEDY Topluluk nasıl yapıldı: akış, mesajlar, sesli odalar, gezilen bir kasaba ve mini oyunlar. Web ve Android aynı sunucuda.">
+<meta name="theme-color" content="#04090f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://ertugrul-tug.github.io/topluluk.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ertugrul-tug.github.io/topluluk.html">
+<meta property="og:title" content="QEDY Topluluk: oyuncular için sosyal platform">
+<meta property="og:description" content="QEDY Topluluk nasıl yapıldı: akış, mesajlar, sesli odalar, gezilen bir kasaba ve mini oyunlar. Web ve Android aynı sunucuda.">
+<meta property="og:image" content="https://ertugrul-tug.github.io/assets/portfolio/topluluk/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2304090f'/%3E%3Cg fill='none' stroke='%23bfeaff' stroke-width='8' stroke-linecap='round'%3E%3Ccircle cx='31' cy='30' r='15'/%3E%3Cpath d='M38 38l10 11'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
+<link rel="stylesheet" href="assets/portfolio/site.css">
+</head>
+<body>
+<a class="skip" href="#gallery">İçeriğe geç</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav class="glass" aria-label="Ana menü">
+  <a class="back" href="index.html">Ana sayfa</a><a href="#gallery">Ekranlar</a><a href="#story">Hikâye</a><a href="#systems">Altyapı</a>
+</nav>
+
+<main id="top">
+<header class="hero wrap">
+  <span class="tag">Topluluk platformu</span>
+  <h1>QEDY</h1>
+  <div class="row">
+    <p>Oyuncuların paylaştığı, konuştuğu ve birlikte oynadığı sosyal alan. Sunucusunu, web sitesini ve Android uygulamasını ben geliştirdim.</p>
+    <div class="cta"><a class="btn solid" href="https://play.google.com/store/apps/details?id=com.zeldaapp.qedy">Google Play</a><a class="btn" href="#story">Nasıl yapıldı</a></div>
+  </div>
+</header>
+
+<section id="gallery" class="wrap">
+  <h2>Uygulamanın içi</h2>
+  <p class="lead">Akıştan çıkıp kasabada geziyor, çiftliğine uğruyor, arkadaşınla masaya oturuyorsun.</p>
+  <div class="shots tel">
+    <figure class="glass"><button type="button" data-cap="Meydan: karakterinle gezdiğin sahil kasabası"><img loading="lazy" width="720" height="1600" src="assets/portfolio/topluluk/town.webp" alt="Taş yollu, evli bir sahil kasabasında duran oyuncu karakteri"></button><figcaption>Meydan: karakterinle gezdiğin sahil kasabası</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Çiftlik: ek, sula, hasat et"><img loading="lazy" width="720" height="1600" src="assets/portfolio/topluluk/farm.webp" alt="Çitle çevrili tarlalarda duran oyuncu karakteri"></button><figcaption>Çiftlik: ek, sula, hasat et</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Olta: gerilimi dengede tut"><img loading="lazy" width="720" height="1600" src="assets/portfolio/topluluk/fishing.webp" alt="İskelede balık tutan karakter ve olta kolu"></button><figcaption>Olta: gerilimi dengede tut</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Ev: içinde gezilen odalar"><img loading="lazy" width="720" height="1600" src="assets/portfolio/topluluk/home.webp" alt="Ahşap zeminli evin içinde oyuncu karakteri"></button><figcaption>Ev: içinde gezilen odalar</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Butik: kıyafeti almadan önce dene"><img loading="lazy" width="720" height="1600" src="assets/portfolio/topluluk/boutique.webp" alt="Kıyafet deneme penceresi ve karakterin görünümü"></button><figcaption>Butik: kıyafeti almadan önce dene</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Bulmaca dergisi: sudoku, kelime ve daha fazlası"><img loading="lazy" width="720" height="1600" src="assets/portfolio/topluluk/magazine.webp" alt="Oyun listesi: Kristal Eşleştirme, Sudoku, Kelime Bulma, Adam Asmaca, Mahjong"></button><figcaption>Bulmaca dergisi: sudoku, kelime ve daha fazlası</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Mahjong: aynı iki taşı bul"><img loading="lazy" width="720" height="1600" src="assets/portfolio/topluluk/mahjong.webp" alt="Mahjong tahtası ve taşları"></button><figcaption>Mahjong: aynı iki taşı bul</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Mesajlar: arkadaşların ve ekiplerin aynı yerde"><img loading="lazy" width="720" height="1600" src="assets/portfolio/topluluk/messages.webp" alt="Sohbet listesi"></button><figcaption>Mesajlar: arkadaşların ve ekiplerin aynı yerde</figcaption></figure>
+  </div>
+  <p class="note">Ekranlardaki isimler ve mesajlar örnektir. Kasaba, çiftlik ve ev çizimleri yapay zekâ ile üretildi.</p>
+</section>
+
+<section id="story" class="wrap">
+  <h2>Küçük bir merkezden kasabaya</h2>
+  <p class="lead">Kaptan Qedy topluluğu için başladı, adım adım büyüdü.</p>
+  <article class="job glass rise">
+    <header><h3>Nasıl büyüdü</h3><p>Temmuz 2026'da başladım.</p></header>
+    <ul>
+      <li><b>Tek merkez</b><span>İlk hâli, ayrı ayrı yazılmış küçük uygulamaları tek yerde toplayan bir siteydi.</span></li>
+      <li><b>Topluluk</b><span>Üzerine akış, klipler, mesajlar, ekipler ve sesli odalar geldi.</span></li>
+      <li><b>Gerçek Android uygulaması</b><span>İlk Android sürümü siteyi Chrome üzerinden açıyordu. Kotlin ve Jetpack Compose ile baştan yazdım.</span></li>
+      <li><b>Gezilen bir dünya</b><span>Oyunların yanına karakterinle dolaştığın bir kasaba, çiftlik, ev ve olta kıyısı ekledim.</span></li>
+    </ul>
+  </article>
+  <ul class="specs" style="margin-top:18px" aria-label="Sayılarla">
+    <li class="glass"><b>805</b><span>kod kaydı (commit)</span></li>
+    <li class="glass"><b>297</b><span>otomatik test dosyası</span></li>
+    <li class="glass"><b>3</b><span>kod tabanı: sunucu, web ve Android</span></li>
+    <li class="glass"><b>8</b><span>farklı görünüm teması</span></li>
+  </ul>
+</section>
+
+<section id="systems" class="wrap">
+  <h2>Altında ne var</h2>
+  <ul class="trio">
+    <li class="glass rise"><h3>Tek sunucu, iki uygulama</h3><p>Web sitesini Angular, Android uygulamasını Kotlin ile yazdım. İkisi de aynı Spring Boot sunucusunu ve PostgreSQL veritabanını kullanıyor.</p></li>
+    <li class="glass rise"><h3>Güvenilir oyun parası</h3><p>Oyunlardan kazanılan inciyi yalnızca sunucu hesaplıyor. Bağlantı kopup aynı istek iki kez gelse de ödül bir kez veriliyor. İnci gerçek parayla satılmıyor.</p></li>
+    <li class="glass rise"><h3>Sesli odalar</h3><p>Oyuncular LiveKit üzerinden canlı konuşuyor. Kasabada karşılaşanlar da aynı sesli odada buluşabiliyor.</p></li>
+    <li class="glass rise"><h3>Her ekranda aynı hız</h3><p>Animasyonlar kare sayısıyla değil saniyeyle ölçülüyor. Telefon zorlanırsa görüntü kalitesi kendiliğinden düşüyor.</p></li>
+    <li class="glass rise"><h3>Herkes için okunur</h3><p>Oyunlardaki yazı kontrastı bütün temalarda otomatik testlerden geçiyor. Hareketi azaltma seçeneği animasyonları kapatıyor.</p></li>
+    <li class="glass rise"><h3>Takılıp çıkarılan modüller</h3><p>Yeni bir mini uygulama eklemek için ana koda dokunmak gerekmiyor. Sunucu açılışta modülleri kendisi buluyor.</p></li>
+  </ul>
+</section>
+
+<section id="iletisim" class="wrap end">
+  <h2>Meydan'da görüşürüz.</h2>
+  <p class="lead">QEDY Google Play'de ve gelişmeye devam ediyor.</p>
+  <div class="links"><a class="btn solid" href="https://play.google.com/store/apps/details?id=com.zeldaapp.qedy">Google Play</a><a class="btn" href="index.html#projeler">Diğer projeler</a></div>
+</section>
+</main>
+<footer class="wrap">© 2026 Qedy Studios</footer>
+
+<dialog id="kutu" class="glass dar" aria-label="Galeri görseli">
+  <button class="btn" type="button" id="kapat">Kapat</button>
+  <img id="buyuk" alt="">
+  <div class="alt"><button class="btn" type="button" id="geri">Önceki</button><p id="yazi"></p><button class="btn" type="button" id="ileri">Sonraki</button></div>
+</dialog>
+
+<script src="assets/portfolio/en.js"></script>
+<script src="assets/portfolio/site.js"></script>
+</body>
+</html>

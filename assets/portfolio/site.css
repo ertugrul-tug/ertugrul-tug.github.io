@@ -161,10 +161,12 @@ dialog .btn{position:absolute;right:0;top:-64px;min-height:48px}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
 .shots button{display:block;width:100%;padding:0;border:0;border-radius:23px;overflow:hidden;background:#02060a;cursor:zoom-in}
 .shots img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.shots button:hover img{transform:scale(1.04)}
+.tel{grid-template-columns:repeat(4,minmax(0,1fr))}.tel img{aspect-ratio:9/20}.dar{width:min(460px,94vw)}
 .shots figcaption{padding:14px 14px 8px;font-size:15px;color:var(--dim)}
 #kutu img{width:100%;max-height:74vh;object-fit:contain;border-radius:22px;background:#02060a}
+#kutu.dar img{background:none;max-height:min(74vh,100vh - 230px)}
 #kutu .alt{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 6px 2px}#kutu .alt .btn{position:relative;top:auto;right:auto;padding:0 20px}#kutu .alt p{text-align:center}
 .team{display:flex;flex-wrap:wrap;gap:18px;margin-top:40px}.team li{display:flex;align-items:center;gap:20px;padding:18px 34px 18px 18px;border-radius:99px}.team img{width:76px;height:76px;border-radius:50%;object-fit:cover}
 .team b{display:block;font-weight:500;font-size:20px}.team span{color:var(--dim)}
-@media(max-width:960px){.trio,.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.atoms{grid-template-columns:repeat(2,minmax(0,1fr))}.cuts{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.trio{grid-template-columns:minmax(0,1fr)}.shots{gap:10px}.shots figure{padding:6px;border-radius:22px}.shots button{border-radius:17px}.shots figcaption{padding:9px 8px 6px;font-size:14px}.atoms li{padding:20px 18px}.team li{width:100%}#kutu .alt p{font-size:14px}}
+@media(max-width:960px){.trio,.shots:not(.tel){grid-template-columns:repeat(2,minmax(0,1fr))}.atoms{grid-template-columns:repeat(2,minmax(0,1fr))}.cuts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.trio{grid-template-columns:minmax(0,1fr)}.tel{grid-template-columns:repeat(2,minmax(0,1fr))}.shots{gap:10px}.shots figure{padding:6px;border-radius:22px}.shots button{border-radius:17px}.shots figcaption{padding:9px 8px 6px;font-size:14px}.atoms li{padding:20px 18px}.team li{width:100%}#kutu .alt p{font-size:14px}}
