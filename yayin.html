@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qedy Stream: yayın kumandası ve sohbet oyunları</title>
+<meta name="description" content="Qedy Stream nasıl yapıldı: yayın kumandası, OBS katmanları, Twitch ve Kick için ortak sohbet, izleyicinin oynadığı mini oyunlar.">
+<meta name="theme-color" content="#04090f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://ertugrul-tug.github.io/yayin.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ertugrul-tug.github.io/yayin.html">
+<meta property="og:title" content="Qedy Stream: yayın kumandası ve sohbet oyunları">
+<meta property="og:description" content="Qedy Stream nasıl yapıldı: yayın kumandası, OBS katmanları, Twitch ve Kick için ortak sohbet, izleyicinin oynadığı mini oyunlar.">
+<meta property="og:image" content="https://ertugrul-tug.github.io/assets/portfolio/yayin/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2304090f'/%3E%3Cg fill='none' stroke='%23bfeaff' stroke-width='8' stroke-linecap='round'%3E%3Ccircle cx='31' cy='30' r='15'/%3E%3Cpath d='M38 38l10 11'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
+<link rel="stylesheet" href="assets/portfolio/site.css">
+</head>
+<body>
+<a class="skip" href="#gallery">İçeriğe geç</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav class="glass" aria-label="Ana menü">
+  <a class="back" href="index.html">Ana sayfa</a><a href="#gallery">Ekranlar</a><a href="#story">Hikâye</a><a href="#systems">Altyapı</a>
+</nav>
+
+<main id="top">
+<header class="hero wrap">
+  <span class="tag">Yayın sistemi</span>
+  <h1>Qedy<br>Stream</h1>
+  <div class="row">
+    <p>Twitch ve Kick yayınlarımın arkasındaki sistem: kumanda, ekran katmanları ve sohbetten oynanan oyunlar.</p>
+    <div class="cta"><a class="btn solid" href="https://ertugrul-tug.github.io/stream-library/">Canlı sayfa</a><a class="btn" href="#story">Nasıl yapıldı</a></div>
+  </div>
+</header>
+
+<section id="gallery" class="wrap">
+  <h2>Yayının içi</h2>
+  <p class="lead">İzleyici yalnızca seyretmiyor. Yazıyor, saldırıyor, oyunu seçiyor.</p>
+  <div class="shots">
+    <figure class="glass"><button type="button" data-cap="Kraken: sohbet hep birlikte saldırıyor"><img loading="lazy" width="1600" height="900" src="assets/portfolio/yayin/kraken.webp" alt="Oyun görüntüsünün üstünde Kraken savaşı, oylama ve ortak sohbet"></button><figcaption>Kraken: sohbet hep birlikte saldırıyor</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Kumanda: sahneler, oyunlar ve yayın sağlığı tek ekranda"><img loading="lazy" width="1600" height="900" src="assets/portfolio/yayin/kumanda.webp" alt="Sahne düğmeleri ve mini oyunları başlatan kumanda ekranı"></button><figcaption>Kumanda: sahneler, oyunlar ve yayın sağlığı tek ekranda</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Kütüphane çarkı: sıradaki oyunu şans seçiyor"><img loading="lazy" width="1600" height="900" src="assets/portfolio/yayin/cark.webp" alt="On iki oyunun yazdığı dönen çark"></button><figcaption>Kütüphane çarkı: sıradaki oyunu şans seçiyor</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Yayın Başlıyor: beklerken de oyun oynanıyor"><img loading="lazy" width="1600" height="900" src="assets/portfolio/yayin/basla.webp" alt="Geri sayım, kedi logosu ve yelkenlilerle açılış ekranı"></button><figcaption>Yayın Başlıyor: beklerken de oyun oynanıyor</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Yayın Bitti: gecenin özeti ekrana geliyor"><img loading="lazy" width="1600" height="900" src="assets/portfolio/yayin/bitti.webp" alt="Mesaj, takip ve maç sayılarını gösteren kapanış ekranı"></button><figcaption>Yayın Bitti: gecenin özeti ekrana geliyor</figcaption></figure>
+    <figure class="glass"><button type="button" data-cap="Kütüphane: 627 oyun içinde anında arama"><img loading="lazy" width="1600" height="900" src="assets/portfolio/yayin/kutuphane.webp" alt="Arama kutusu ve oyun kapaklarıyla kütüphane sayfası"></button><figcaption>Kütüphane: 627 oyun içinde anında arama</figcaption></figure>
+  </div>
+  <p class="note">Oyun görüntüsü temsili. İsimler, mesajlar ve sayılar örnektir.</p>
+</section>
+
+<section id="story" class="wrap">
+  <h2>Yayına dönüş için</h2>
+  <p class="lead">Uzun bir aradan sonra yayına dönerken ihtiyacım olan araçları kendim yazdım.</p>
+  <article class="job glass rise">
+    <header><h3>Nasıl kuruldu</h3><p>Eylül 2026'da başladım.</p></header>
+    <ul>
+      <li><b>Önce yayın sayfası</b><span>Haftalık programı, kanalları ve oyun kütüphanesini tek adreste topladım.</span></li>
+      <li><b>Sonra ekrandaki katmanlar</b><span>Açılış, oyun, sohbet, mola ve kapanış sahnelerini aynı tasarım diliyle çizdim.</span></li>
+      <li><b>Kumanda ve köprü</b><span>OBS, sohbet botu ve oyunlar arasında haber taşıyan bir program yazdım. Hepsini tek kumandadan yönetiyorum.</span></li>
+      <li><b>28 Eylül: ilk gerçek sınav</b><span>İlk canlı yayında sohbet bağlantısı koptu, köprü de bir kez kapandı. Artık kopmayı kendisi haber veriyor, kapanırsa yeniden açılıyor.</span></li>
+    </ul>
+  </article>
+  <ul class="specs" style="margin-top:18px" aria-label="Sayılarla">
+    <li class="glass"><b>2</b><span>platform, tek sohbet: Twitch ve Kick</span></li>
+    <li class="glass"><b>8</b><span>sohbetten oynanan mini oyun</span></li>
+    <li class="glass"><b>5</b><span>yayın sahnesi</span></li>
+    <li class="glass"><b>627</b><span>oyunluk aranabilir kütüphane</span></li>
+  </ul>
+</section>
+
+<section id="systems" class="wrap">
+  <h2>Altında ne var</h2>
+  <p class="lead">Köprüyü Python, ekranları JavaScript ile yazdım.</p>
+  <ul class="trio">
+    <li class="glass rise"><h3>İki platform, tek ekran</h3><p>Twitch ve Kick mesajları aynı kutuya düşüyor. Oylar, oyunlar ve bildirimler iki tarafta da çalışıyor.</p></li>
+    <li class="glass rise"><h3>Sohbetten oynanan oyunlar</h3><p>İzleyici bir komut yazıyor, sonucu yayında görüyor. Kraken’in canı o an kaç kişinin yazdığına göre ayarlanıyor.</p></li>
+    <li class="glass rise"><h3>Maçı kendisi takip ediyor</h3><p>League of Legends maçının başladığını ve bittiğini oyundan okuyor. Tahmini açıyor, sonucu yazıyor, puanları dağıtıyor.</p></li>
+    <li class="glass rise"><h3>Kliplere hazır kayıt</h3><p>Önemli anlar yayın sırasında işaretleniyor. Yayından sonra bu anlar kayıttan dikey videolar olarak kesiliyor.</p></li>
+    <li class="glass rise"><h3>Yayını kollayan kumanda</h3><p>Kapalı mikrofonu, kare kaybını ve kopan bağlantıyı ekranda uyarıyor. Uzun yayında su içmeyi bile hatırlatıyor.</p></li>
+    <li class="glass rise"><h3>Yayına çıkmadan sınanıyor</h3><p>Testler sahte sohbet, sahte OBS ve sahte oyunla baştan sona çalışıyor. Gerçek kanala hiçbir şey gitmiyor.</p></li>
+  </ul>
+</section>
+
+<section id="iletisim" class="wrap end">
+  <h2>Güvertede görüşürüz.</h2>
+  <p class="lead">Program, kanallar ve oyun kütüphanesi yayın sayfasında.</p>
+  <div class="links"><a class="btn solid" href="https://ertugrul-tug.github.io/stream-library/">Canlı sayfa</a><a class="btn" href="index.html#projeler">Diğer projeler</a></div>
+</section>
+</main>
+<footer class="wrap">© 2026 Qedy Studios</footer>
+
+<dialog id="kutu" class="glass" aria-label="Galeri görseli">
+  <button class="btn" type="button" id="kapat">Kapat</button>
+  <img id="buyuk" alt="">
+  <div class="alt"><button class="btn" type="button" id="geri">Önceki</button><p id="yazi"></p><button class="btn" type="button" id="ileri">Sonraki</button></div>
+</dialog>
+
+<script src="assets/portfolio/en.js"></script>
+<script src="assets/portfolio/site.js"></script>
+</body>
+</html>
