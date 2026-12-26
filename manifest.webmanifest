@@ -10,8 +10,8 @@
   "background_color": "#04090f",
   "theme_color": "#04090f",
   "icons": [
-    { "src": "/assets/portfolio/simge/192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/assets/portfolio/simge/512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/assets/portfolio/simge/maske-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/assets/portfolio/simge/q2-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/portfolio/simge/q2-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/portfolio/simge/q2-maske.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
