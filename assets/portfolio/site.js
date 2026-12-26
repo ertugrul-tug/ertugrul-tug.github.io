@@ -289,3 +289,6 @@ new MutationObserver(l=>{for(const m of l)m.type==='childList'?m.addedNodes.forE
 
 // Ziyaretçi sayacı (GoatCounter, çerezsiz; localhost'ta saymaz)
 {const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://ertugrul-tug.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.append(s)}
+
+// Uygulama olarak yükleme ve çevrimdışı açılış (sw.js)
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
