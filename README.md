@@ -1,8 +1,15 @@
 # Ertuğrul Tuğ: kişisel site
 
-Portföy ve proje vitrini. Ana sayfa `index.html`, eski oyunun arşivi `qedy.html`, QEDY Topluluk proje sayfası `topluluk.html`, Qedy Music Maker proje sayfası `muzik.html`, Qedy Stream proje sayfası `yayin.html`, Zelda proje sayfası `zelda.html`, Qedy Office proje sayfası `ofis.html`, PC Monitor proje sayfası `monitor.html`. Özgeçmiş `cv.html`, bulunamayan adresler `404.html`. Çalışan stüdyo `studyo/`: qedy_music_maker deposunda `npx vite build --base=/studyo/` çıktısı, elle düzenlenmez. Ortak tasarım `assets/portfolio/site.css`, cam Q ve arka plan `assets/portfolio/site.js` içinde. Derleme adımı yok. İngilizce metinler `assets/portfolio/en.js` sözlüğünde; Türkçe bir metni değiştirince oradaki anahtarı da güncelleyin. `?lang=en` İngilizce açar.
+Portföy ve proje vitrini. Ana sayfa `index.html`, oyunun sürüm geçmişi `oyun.html`, eski oyunun arşivi `qedy.html`, QEDY Topluluk proje sayfası `topluluk.html`, Qedy Music Maker proje sayfası `muzik.html`, Qedy Stream proje sayfası `yayin.html`, Zelda proje sayfası `zelda.html`, Qedy Office proje sayfası `ofis.html`, PC Monitor proje sayfası `monitor.html`. Özgeçmiş `cv.html`, bulunamayan adresler `404.html`. Çalışan stüdyo `studyo/`: qedy_music_maker deposunda `npx vite build --base=/studyo/` çıktısı, elle düzenlenmez. Ortak tasarım `assets/portfolio/site.css`, cam Q ve arka plan `assets/portfolio/site.js` içinde. Derleme adımı yok. İngilizce metinler `assets/portfolio/en.js` sözlüğünde; Türkçe bir metni değiştirince oradaki anahtarı da güncelleyin. `?lang=en` İngilizce açar.
 
 Yeni proje eklemek için `index.html` içindeki `projects` listesine bir satır ekleyin.
+
+## Oyunun yeni sürümü çıkınca
+
+1. `oyun.html`: son `surum` bloğunu kopyala, numarayı, tarihi, maddeleri ve kareleri yaz. Üstteki numara düğmelerine ekle, "Son sürüm" etiketini ve "Son sürüme git" bağlantısını yenile. Çıkan işleri "Sırada" bölümünden kaldır. Yalnız düzeltme getiren sürüm (ör. 0.13.3) kendi ana sürümünün bloğuna bir satır olarak girer.
+2. `index.html`: "Son sürümde ne var" kartını ve gerekiyorsa "Oyunun içinden" karelerini yenile.
+3. Kareler `assets/portfolio/oyun/surum/` altına `<sürüm>-<ad>.webp` olarak girer (1280×720). Eski kareler silinmez.
+4. Yeni metinlerin İngilizcesini `en.js` içine ekle.
 
 ## Yerel önizleme
 

@@ -171,3 +171,11 @@ dialog .btn{position:absolute;right:0;top:-64px;min-height:48px}
 .team b{display:block;font-weight:500;font-size:20px}.team span{color:var(--dim)}
 @media(max-width:960px){.trio,.shots:not(.tel){grid-template-columns:repeat(2,minmax(0,1fr))}.atoms{grid-template-columns:repeat(2,minmax(0,1fr))}.cuts{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.trio{grid-template-columns:minmax(0,1fr)}.tel{grid-template-columns:repeat(2,minmax(0,1fr))}.shots{gap:10px}.shots figure{padding:6px;border-radius:22px}.shots button{border-radius:17px}.shots figcaption{padding:9px 8px 6px;font-size:14px}.atoms li{padding:20px 18px}.team li{width:100%}#kutu .alt p{font-size:14px}}
+
+/* oyun.html */
+.uzun h1{font-size:clamp(44px,7vw,132px)}
+.shots.iki{grid-template-columns:repeat(2,minmax(0,1fr))}
+.no{margin-top:32px}.no .btn{--a:.4;min-height:44px;padding:0 18px;font-size:15px;flex:none}
+.surum{scroll-margin-top:96px}.surum .tag{display:inline-block}.surum header .btn{margin-top:26px}
+.surum+.shots{margin-top:18px}
+@media(max-width:640px){.uzun h1{font-size:13vw}}
