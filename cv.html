@@ -27,7 +27,7 @@
 @media screen{section>ul.old,section>ul.edu{margin-top:clamp(36px,5vw,64px)}}
 /* kâğıt: A4'e sade siyah beyaz özgeçmiş */
 @page{size:A4;margin:12mm 14mm}
-@media print{
+@media print{:root{color-scheme:only light}
   *,*::before,*::after{animation:none!important;background:none!important;box-shadow:none!important;text-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#111!important}
   #sky,.lens,nav,#dil,.skip,.tag,.cta,.lead,.end,footer{display:none!important}
   html,body{background:#fff!important}body{font-size:8.9pt;line-height:1.34}.wrap{max-width:none;padding:0}.glass{border-radius:0;padding:0!important}.glass::before,.glass::after{display:none!important}
@@ -75,7 +75,7 @@
 <section id="projeler" class="wrap">
   <h2>Projeler</h2>
   <ul class="old glass">
-    <li><div><b>Q.E.D.Y.</b><span>Yıldız sistemini keşfettiğin, fabrika ve gemi kurduğun uzay oyunu. Geliştiriliyor.</span><time>Unreal Engine 5, C++</time></div></li>
+    <li><div><b>Anchored by the Warden</b><span>Yıldız sistemini keşfettiğin, fabrika ve gemi kurduğun uzay oyunu. Geliştiriliyor.</span><time>Unreal Engine 5, C++</time></div></li>
     <li><div><b>QEDY Topluluk</b><span>Oyuncular için sosyal platform. Web ve Android uygulaması aynı sunucuyu kullanıyor, Android sürümü Google Play’de.</span><time>Kotlin, Java</time></div></li>
     <li><div><b>Zelda</b><span>İnternetsiz çalışan yapay zekâ asistanı. Düşünür, araç seçer, sonucu değerlendirir ve hatırlar.</span><time>Python</time></div></li>
     <li><div><b>Qedy Office</b><span>Yapay zekâ ajanlarıyla çalışan masaüstü ofisi. Planı sen onaylarsın; ekip yazar, dener ve düzeltir.</span><time>JavaScript, Python</time></div></li>
